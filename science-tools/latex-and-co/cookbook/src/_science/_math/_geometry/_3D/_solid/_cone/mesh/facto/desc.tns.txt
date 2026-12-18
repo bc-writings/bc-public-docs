@@ -12,5 +12,5 @@ Quand des lignes de code se répètent, il est temps de se souvenir de l'acronym
 )).
 Cette recette propose une solution élégante et généralisable à énormément de situations
 ((
-    Il est possible d'utiliser la solution proposée pour créeer des animations, un sujet non abordé dans la présente recette allégée en fonctionnalités pour votre bien-être.
+    Il est possible d'utiliser la solution proposée pour créer des animations, un sujet non abordé dans la présente recette allégée en fonctionnalités pour votre bien-être.
 )).

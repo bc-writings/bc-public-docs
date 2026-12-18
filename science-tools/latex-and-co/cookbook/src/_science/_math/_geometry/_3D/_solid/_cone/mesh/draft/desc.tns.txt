@@ -1,0 +1,9 @@
+this::
+    date = 2026-12-18
+
+
+==================================
+Une première version non optimisée
+==================================
+
+Commençons par prendre nos aises en faisant les choses à les mains et dans la boue.
