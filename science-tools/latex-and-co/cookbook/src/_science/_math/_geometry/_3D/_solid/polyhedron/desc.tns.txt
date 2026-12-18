@@ -4,4 +4,4 @@ Polyèdres
 
 content::
     ./regular/\desc
-    ./diamond/\desc    ??
+    ./diamond/\desc

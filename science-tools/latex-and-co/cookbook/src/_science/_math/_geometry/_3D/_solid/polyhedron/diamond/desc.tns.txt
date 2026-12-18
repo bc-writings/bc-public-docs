@@ -1,0 +1,13 @@
+this::
+    date = 2026-12-18
+
+
+=======================
+Des diamants sur mesure
+=======================
+
+Cette recette illustre le tracé de diamants (bipyramides régulières) de hauteur `h` et de rayon `r`, obtenus en accolant deux pyramides régulières identiques comme suit.
+
+    1. Les deux sommets ont pour coordonnées `(0, 0, +/- h/2)`.
+
+    1. La base polygonale régulière commune est inscrite, dans le plan `(xOy)`, dans un cercle de centre `O` et de rayon `r`, le premier point étant de coordonnées `(r, 0, 0)`.
