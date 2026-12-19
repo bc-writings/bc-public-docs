@@ -33,8 +33,6 @@ local ld = luadraw
 local Origin = ld.pt3d.Origin
 local M      = ld.pt3d.M
 
-local vecI = ld.pt3d.vecI
-local vecJ = ld.pt3d.vecJ
 local vecK = ld.pt3d.vecK
 
 ------
@@ -66,7 +64,9 @@ local graphview = ld.graph3d:new{
 -- Réglages liés aux lignes.
 ------
 graphview:Linewidth(5)
-Hiddenlinestyle = "dashed"
+
+ld.Hiddenlinestyle = "dashed"
+ld.Hiddenlines     = true
 
 ------
 -- Nous voulons aussi voir les silouhettes des cônes.

@@ -47,16 +47,24 @@ local vect_in_plane = 3*vecJ + cone_up_vect
 local pdim_1        = 12
 local pdim_2        = 9
 
-local width_line  =  9
+local width_line       =  9
+
 local side_col    = "black"
+local section_col = "red"
+
+local plane_col        = "blue!75!black!45"
+local plane_border_col = "Navy"
+
+local cone_under_plane_col = "gray"
+local cone_upon_plane_col  = "ForestGreen"
+local cone_upon_all_col    = "orange"
 
 ------
 -- ¨Def de la zone graphique.
 ------
 local graphview = ld.graph3d:new{
-  window  = {-5, 5, -9.5, 6},
+  window  = {-height, height, -height - 4.5, height + 1},
   viewdir = {5, 60},
-  size    = {14, 14},
   bbox    = true
 }
 
@@ -71,6 +79,9 @@ local function save_step()
     .. tostring(NB_STEP)
     .. ".tkz"
   )
+
+-- ''Savetofile'' calls ''Defaultattr()'' every time.
+  graphview:Lineoptions(ld.solid, side_col, width_line)
 end
 -- :dev
 
@@ -135,8 +146,8 @@ local cfacet_up, cfacet_down = ld.cutfacet(cfacet, plane)
 ------
 graphview:Dpolyline3d(
   ld.border(cfacet_down),
-     "left color = white, "
-  .. "right color = ForestGreen"
+     "left color  = white, "
+  .. "right color = " .. cone_under_plane_col
 )
 
 -- dev:
@@ -169,8 +180,8 @@ save_step()
 graphview:Dplane(
   plane,
   vect_in_plane, pdim_1, pdim_2,
-     "Navy, "
-  .. "fill = blue!75!black!45"
+     plane_border_col .. ", "
+  .. "fill = " .. plane_col
 )
 
 -- dev:
@@ -182,8 +193,8 @@ save_step()
 ------
 graphview:Dpolyline3d(
   ld.border(cfacet_up),
-     "left color = white, "
-  .. "right color = gray"
+     "left color  = white, "
+  .. "right color = " .. cone_upon_plane_col
 )
 
 -- dev:
@@ -195,7 +206,7 @@ save_step()
 ------
 graphview:Dcone(
   Origin, cone_up_vect, 3,
-  {color = "orange"}
+  {color = cone_upon_all_col}
 )
 
 -- dev:
@@ -208,7 +219,7 @@ save_step()
 graphview:Dedges(
   section,
   {
-    color  = "red",
+    color  = section_col,
     width  = width_line
   }
 )
@@ -223,7 +234,8 @@ save_step()
 graphview:Dplane(
   plane,
   vect_in_plane, pdim_1, pdim_2,
-  "Navy, dashed"
+     plane_border_col .. ", "
+  .. "dashed"
 )
 
 -- dev:

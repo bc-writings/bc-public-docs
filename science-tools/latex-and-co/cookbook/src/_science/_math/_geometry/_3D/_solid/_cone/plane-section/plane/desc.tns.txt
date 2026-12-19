@@ -13,8 +13,14 @@ En plus du calcul et du tracé de l’intersection entre un plan et un cône, no
 Voici comment est construite la figure étape par étape.
 
 
+?????
+
 steps::
     ????  besoin papier + hetml !!! + liste auto ou indiqué ????
+
+
+
+
 
 
 
