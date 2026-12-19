@@ -1,0 +1,8 @@
+# The special folder ''show-steps'' doesn'('t contain any receipe.
+atoc:
+  - desc.tns.txt
+
+
+cmd:
+  - cd "show-steps"
+  - bash "show-steps"

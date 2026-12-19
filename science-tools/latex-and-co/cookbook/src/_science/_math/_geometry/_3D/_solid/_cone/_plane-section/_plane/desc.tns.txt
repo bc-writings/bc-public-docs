@@ -10,6 +10,14 @@ En plus du calcul et du tracé de l’intersection entre un plan et un cône, no
 ((
     Grâce à la surimpression, cela ne modifie pas les contours visibles pleins.
 )).
+Voici comment est construite la figure étape par étape.
+
+
+steps::
+    ????  besoin papier + hetml !!! + liste auto ou indiqué ????
+
+
+
 
 
 note::

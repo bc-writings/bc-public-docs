@@ -1,0 +1,16 @@
+\documentclass{article}
+\usepackage{tikz}
+\usetikzlibrary{external}
+
+\usepackage[svgnames]{xcolor}
+
+\tikzexternalize % produit figures-out/parabola-section-step-1.pdf, etc.
+
+\begin{document}
+\foreach \i in {1,...,8}{%
+  \IfFileExists{parabola-section-step-\i.tkz}{%
+    \tikzsetnextfilename{parabola-section-step-\i}%
+    \input{parabola-section-step-\i.tkz}%
+  }{}%
+}
+\end{document}

@@ -54,11 +54,25 @@ local side_col    = "black"
 -- ¨Def de la zone graphique.
 ------
 local graphview = ld.graph3d:new{
-  window  = {-5, 5, -9, 5.5},
+  window  = {-5, 5, -9.5, 6},
   viewdir = {5, 60},
   size    = {14, 14},
-  bbox    = false
+  bbox    = true
 }
+
+-- dev:
+local NB_STEP = 0
+
+local function save_step()
+  NB_STEP = NB_STEP + 1
+
+  graphview:Savetofile(
+       "show-steps/parabola-section-step-"
+    .. tostring(NB_STEP)
+    .. ".tkz"
+  )
+end
+-- :dev
 
 ------
 -- Réglages liés aux lignes.
@@ -124,6 +138,10 @@ graphview:Dpolyline3d(
   .. "right color = ForestGreen"
 )
 
+-- dev:
+save_step()
+-- :dev
+
 ------
 -- Le plan de coupe est obtenu via les paramètres de construction
 -- suivants.
@@ -155,6 +173,10 @@ graphview:Dplane(
   .. "fill opacity = .9"
 )
 
+-- dev:
+save_step()
+-- :dev
+
 ------
 -- Partie du cône du bas au-dessus du plan.
 ------
@@ -164,6 +186,10 @@ graphview:Dpolyline3d(
   .. "right color = gray"
 )
 
+-- dev:
+save_step()
+-- :dev
+
 ------
 -- Le cône au-dessus.
 ------
@@ -171,6 +197,10 @@ graphview:Dcone(
   Origin, cone_up_vect, 3,
   {color = "orange"}
 )
+
+-- dev:
+save_step()
+-- :dev
 
 ------
 -- La ligne polygonale de la section.
@@ -184,11 +214,19 @@ graphview:Dedges(
   }
 )
 
+-- dev:
+save_step()
+-- :dev
+
 ------
 -- Tous les traits à venir sont en pointillés : nous entrons du
 -- côté obscur du graphisme 3D...
 ------
 graphview:Linestyle(ld.Hiddenlinestyle)
+
+-- dev:
+save_step()
+-- :dev
 
 ------
 -- Ajout à la main du bord caché du plan.
@@ -199,10 +237,18 @@ graphview:Dplane(
   "Navy"
 )
 
+-- dev:
+save_step()
+-- :dev
+
 ------
 -- Ajout à la main du bord caché du cône du bas.
 ------
 graphview:Dcone(Origin, -cone_up_vect, radius)
+
+-- dev:
+save_step()
+-- :dev
 
 ------
 -- Montrons le résultat de notre oeuvre.
@@ -211,16 +257,3 @@ graphview:Show()
 \end{luadraw*}
 
 \end{document}
-
-
-
-
-
-
-
-
-
-
-
-
-
