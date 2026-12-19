@@ -84,6 +84,7 @@ graphview:Lineoptions(
 )
 
 ld.Hiddenlinestyle = "dashed"
+ld.Hiddenlines     = true
 
 ------
 -- Création de deux polyèdres coniques ouverts pour les raisons
@@ -169,8 +170,7 @@ graphview:Dplane(
   plane,
   vect_in_plane, pdim_1, pdim_2,
      "Navy, "
-  .. "fill = blue!75!black!45, "
-  .. "fill opacity = .9"
+  .. "fill = blue!75!black!45"
 )
 
 -- dev:
@@ -208,21 +208,10 @@ save_step()
 graphview:Dedges(
   section,
   {
-    hidden = true,
     color  = "red",
-    width  = 12
+    width  = width_line
   }
 )
-
--- dev:
-save_step()
--- :dev
-
-------
--- Tous les traits à venir sont en pointillés : nous entrons du
--- côté obscur du graphisme 3D...
-------
-graphview:Linestyle(ld.Hiddenlinestyle)
 
 -- dev:
 save_step()
@@ -234,7 +223,7 @@ save_step()
 graphview:Dplane(
   plane,
   vect_in_plane, pdim_1, pdim_2,
-  "Navy"
+  "Navy, dashed"
 )
 
 -- dev:
@@ -244,7 +233,10 @@ save_step()
 ------
 -- Ajout à la main du bord caché du cône du bas.
 ------
-graphview:Dcone(Origin, -cone_up_vect, radius)
+graphview:Dcone(
+  Origin, -cone_up_vect, radius,
+  {edgestyle = ld.Hiddenlinestyle}
+)
 
 -- dev:
 save_step()

@@ -88,6 +88,7 @@ graphview:Lineoptions(
 )
 
 ld.Hiddenlinestyle = "dashed"
+ld.Hiddenlines     = true
 
 ------
 -- Comme ''ld.cone'' nous fournit un cône solide usuel, nous devons
@@ -143,18 +144,12 @@ graphview:Dcone(
 ------
 graphview:Dedges(
   section_1,
-  {
-    hidden = true,
-    color  = section_col
-  }
+  {color = section_col}
 )
 
 graphview:Dedges(
   section_2,
-  {
-    hidden = true,
-    color  = section_col
-  }
+  {color = section_col}
 )
 
 ------
