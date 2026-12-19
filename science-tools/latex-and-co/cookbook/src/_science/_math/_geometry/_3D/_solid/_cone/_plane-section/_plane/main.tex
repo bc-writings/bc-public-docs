@@ -37,12 +37,18 @@ local vecK   = ld.pt3d.vecK
 ------
 -- Quelques variables bien nommées pour un usage local.
 ------
-local vec_cone  = 4*vecK
-local radius  = 3
-local plane   = {M(0, 0, -3), -12*vecJ + 9*vecK}
-local vec_plane = 3*vecJ + vec_cone
-local pdim_1  = 12
-local pdim_2  = 9
+local height       = 5
+local radius       = 3
+local cone_up_vect = height*vecK
+local nb_facets    = 60
+
+local plane         = {M(0, 0, -3), -12*vecJ + 9*vecK}
+local vect_in_plane = 3*vecJ + cone_up_vect
+local pdim_1        = 12
+local pdim_2        = 9
+
+local width_line  =  9
+local side_col    = "black"
 
 ------
 -- ¨Def de la zone graphique.
@@ -57,9 +63,13 @@ local graphview = ld.graph3d:new{
 ------
 -- Réglages liés aux lignes.
 ------
-graphview:Lineoptions(solid, "black", 16)
+graphview:Lineoptions(
+  ld.solid,
+  side_col,
+  width_line
+)
 
-Hiddenlinestyle = "dashed"
+ld.Hiddenlinestyle = "dashed"
 
 ------
 -- Création de deux polyèdres coniques ouverts pour les raisons
@@ -72,14 +82,14 @@ Hiddenlinestyle = "dashed"
 --     est inutile de calculer son "couvercle".
 ------
 local cone_up = ld.cone(
-  Origin, vec_cone, radius,
-  35,
+  Origin, cone_up_vect, radius,
+  nb_facets,
   true
 )
 
 local cone_down = ld.cone(
-  Origin, -vec_cone, radius,
-  35,
+  Origin, -cone_up_vect, radius,
+  nb_facets,
   true
 )
 
@@ -87,12 +97,11 @@ local cone_down = ld.cone(
 -- Calcul de l'unique section plane (nous sommes dans le cas
 -- d'une parabole).
 ------
-local plane   = {M(0, 0, -3), -12*vecJ + 9*vecK}
 local section = graphview:Intersection3d(cone_down, plane)
 
 ------
 -- La variable ''cfacet'' contient la liste des facettes visibles,
--- et celle des facettes cachées. À parit-r de cette variable,
+-- et celle des facettes cachées. À partir de cette variable,
 -- nous obtenons ''cfacet_up'' et ''cfacet_down'' qui sont deux
 -- listes de facettes construites comme suit.
 --
@@ -111,18 +120,19 @@ local cfacet_up, cfacet_down = ld.cutfacet(cfacet, plane)
 ------
 graphview:Dpolyline3d(
   ld.border(cfacet_down),
-  "left color = white, right color = ForestGreen"
+     "left color = white, "
+  .. "right color = ForestGreen"
 )
 
 ------
 -- Le plan de coupe est obtenu via les paramètres de construction
 -- suivants.
 --
---     1) En premier vient la modélisation du plan par un
+--     1) En premier, vient la modélisation du plan par un
 --     point `A` et un vecteur normal `vect(N)`.
 --
 --     1) Ensuite, nous fournissons un vecteur `vect(U)` non
---     nul "appartenant" au plan (en toute rigoureux, `vect(U)`
+--     nul "appartenant" au plan (en toute rigeur, `vect(U)`
 --     doit appartenir au plan directeur du plan affine).
 --
 --     1) Le plan est matérialisé par le parallélogramme `P` qui
@@ -139,8 +149,10 @@ graphview:Dpolyline3d(
 ------
 graphview:Dplane(
   plane,
-  vec_plane, pdim_1, pdim_2,
-  "Navy, fill = blue!75!black!45, fill opacity = .9"
+  vect_in_plane, pdim_1, pdim_2,
+     "Navy, "
+  .. "fill = blue!75!black!45, "
+  .. "fill opacity = .9"
 )
 
 ------
@@ -148,17 +160,16 @@ graphview:Dplane(
 ------
 graphview:Dpolyline3d(
   ld.border(cfacet_up),
-  "left color = white, right color = gray"
+     "left color = white, "
+  .. "right color = gray"
 )
 
 ------
 -- Le cône au-dessus.
 ------
 graphview:Dcone(
-  Origin, vec_cone, 3,
-  {
-    color = "orange"
-  }
+  Origin, cone_up_vect, 3,
+  {color = "orange"}
 )
 
 ------
@@ -167,7 +178,9 @@ graphview:Dcone(
 graphview:Dedges(
   section,
   {
-    hidden = true, color = "red", width = 12
+    hidden = true,
+    color  = "red",
+    width  = 12
   }
 )
 
@@ -175,21 +188,21 @@ graphview:Dedges(
 -- Tous les traits à venir sont en pointillés : nous entrons du
 -- côté obscur du graphisme 3D...
 ------
-graphview:Linestyle(Hiddenlinestyle)
+graphview:Linestyle(ld.Hiddenlinestyle)
 
 ------
 -- Ajout à la main du bord caché du plan.
 ------
 graphview:Dplane(
   plane,
-  vec_plane, pdim_1, pdim_2,
+  vect_in_plane, pdim_1, pdim_2,
   "Navy"
 )
 
 ------
 -- Ajout à la main du bord caché du cône du bas.
 ------
-graphview:Dcone(Origin, -vec_cone, 3)
+graphview:Dcone(Origin, -cone_up_vect, radius)
 
 ------
 -- Montrons le résultat de notre oeuvre.
@@ -198,3 +211,16 @@ graphview:Show()
 \end{luadraw*}
 
 \end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+

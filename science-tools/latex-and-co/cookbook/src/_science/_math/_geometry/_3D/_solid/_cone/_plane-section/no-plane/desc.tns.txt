@@ -1,0 +1,9 @@
+this::
+    date = 2026-12-19
+
+
+============================================
+Section hyperbolique (sans le plan de coupe)
+============================================
+
+Nous expliquons ici comment calculer l'intersection d'un plan avec un cône, puis ensuite obtenir un rendu concrétisant les calculs faits en coulisse.

@@ -1,0 +1,166 @@
+% !TEX TS-program = lualatex
+
+% FORCE-CROP
+
+%%%
+% src::
+%     url = https://tex.stackexchange.com/a/748102
+%%%
+
+\documentclass{standalone}
+
+%%%
+% Des couleurs faciles d'emploi via le package \xcolor.
+%%%
+\usepackage[svgnames]{xcolor}
+
+%%%
+% La bibliothèque \luadraw allie une facilité d’utilisation
+% à un rendu particulièrement soigné.
+%%%
+\usepackage[3d]{luadraw}
+
+% dev:
+%
+% Nous devons rendre ''pairs'' déterministe. Ceci est géré par
+% le fichier 'deterministic.lua' qui se trouve dans le dossier
+% bc-public-docs/science-tools/latex-and-co/cookbook/src/config
+\begin{luacode*}
+local home = os.getenv("HOME") or os.getenv("USERPROFILE") or ""
+home = home:gsub("\\", "/")
+dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
+\end{luacode*}
+% :dev
+
+%%%
+% Nous définissons deux nouvelles couleurs.
+%%%
+\colorlet{coneXCol}{blue!50!black!75}
+\colorlet{sideXCol}{blue!75!black}
+
+\begin{document}
+
+\begin{luadraw*}{name = hyperbola-section}
+local ld = luadraw
+
+local Origin = ld.pt3d.Origin
+local M      = ld.pt3d.M
+
+local vecI = ld.pt3d.vecI
+local vecK = ld.pt3d.vecK
+
+------
+-- Quelques variables bien nommées pour un usage local.
+------
+local height       = 5
+local radius       = 3
+local cone_up_vect = height*vecK
+local nb_facets    = 60
+
+local plane = {M(1, 0, 0), vecI}
+
+local width_line  =  9
+local section_col = "red"
+local cone_col    = "coneXCol"
+local side_col    = "sideXCol"
+
+------
+-- ¨Def de la zone graphique.
+--
+--
+-- note::
+--     La symétrie de la figure vis à vis des axes du repère permet
+--     de passer directement via ''window'' sans ''window3d''.
+------
+local graphview = ld.graph3d:new{
+  window  = {-radius - 1, radius + 1, -height - 1, height + 1},
+  viewdir = {120, 60},
+  bbox    = false
+}
+
+------
+-- Réglage du style des lignes.
+------
+graphview:Lineoptions(
+  ld.solid,
+  side_col,
+  width_line
+)
+
+ld.Hiddenlinestyle = "dashed"
+
+------
+-- Comme ''ld.cone'' nous fournit un cône solide usuel, nous devons
+-- en construire deux pour obtenir une surface conique mathématique.
+--
+--
+-- note::
+--     Via un ¨4e ¨param booléen réglé à ''true'', il est possible
+--     "d'ouvrir" les cônes, ¨cad de les avoir sans base circulaire.
+------
+local cone_up = ld.cone(
+  Origin,        -- Sommet du cone.
+  cone_up_vect,  -- Vecteur directeur du demi-axe orienté du cône.
+  radius,        -- Rayon du cône.
+  nb_facets      -- ¨Nbre de facettes utilisés pour le tracé.
+                 -- Ce ¨param agit sur le calcul de la section avec
+                 -- le plan : pour voir ce que cela signifie, changer
+                 -- `100` en `3`.
+)
+
+local cone_down = ld.cone(
+  Origin,
+  -cone_up_vect, -- Cône pointant à l'opposé du précédent.
+  radius,
+  nb_facets
+)
+
+------
+-- warning::
+--     Chaque intersection obtenue est une ligne polygonale, et non
+--     une surface plane.
+------
+local section_1 = graphview:Intersection3d(cone_up, plane)
+local section_2 = graphview:Intersection3d(cone_down, plane)
+
+------
+-- Malheureusement, le tracé des cônes ne se fait pas directement
+-- via les ¨vars ''cone_up'' et ''cone_down''.
+------
+graphview:Dcone(
+  Origin, cone_up_vect, radius,
+  {color = cone_col}
+)
+
+graphview:Dcone(
+  Origin, -cone_up_vect, radius,
+  {color = cone_col}
+)
+
+------
+-- Nous traçons les bords des sections calculées plus haut tout
+-- en affichant les lignes cachées via ''hidden = true''.
+------
+graphview:Dedges(
+  section_1,
+  {
+    hidden = true,
+    color  = section_col
+  }
+)
+
+graphview:Dedges(
+  section_2,
+  {
+    hidden = true,
+    color  = section_col
+  }
+)
+
+------
+-- Montrons le résultat de notre oeuvre.
+------
+graphview:Show()
+\end{luadraw*}
+
+\end{document}
