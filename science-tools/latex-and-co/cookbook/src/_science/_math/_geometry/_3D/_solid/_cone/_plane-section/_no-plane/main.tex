@@ -66,13 +66,6 @@ local side_col    = "sideCol"
 ------
 -- ¨Def de la zone graphique.
 --
---     1) La fenêtre ''window'' est un objet 2D relatif au plan de
---     projection calculé par latex::\luadraw.
---
---     1) ''viewdir'' permet de définir les deux angles de vue (en
---     degrés) pour la projection orthographique.
---
---     1) ''size'' impose les dimensions en cm dans le document.
 --
 -- note::
 --     La symétrie de la figure vis à vis des axes du repère permet
@@ -85,9 +78,13 @@ local graphview = ld.graph3d:new{
 }
 
 ------
--- Nous changeons l'épaisseur et la couleur des lignes.
+-- Réglage du style des lignes.
 ------
-graphview:Lineoptions(ld.solid, side_col, width_line)
+graphview:Lineoptions(
+  ld.solid,
+  side_col,
+  width_line
+)
 
 ------
 -- Nous changeons la valeur de ''Hiddenlinestyle'' qui par défaut
