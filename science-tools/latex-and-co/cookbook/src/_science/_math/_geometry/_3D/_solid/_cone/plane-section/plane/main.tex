@@ -81,7 +81,7 @@ local function save_step()
   )
 
 -- ''Savetofile'' calls ''Defaultattr()'' every time.
-  graphview:Lineoptions(ld.solid, side_col, width_line)
+  graphview:Lineoptions("solid", side_col, width_line)
 end
 -- :dev
 
@@ -89,7 +89,7 @@ end
 -- Réglages liés aux lignes.
 ------
 graphview:Lineoptions(
-  ld.solid,
+  "solid",
   side_col,
   width_line
 )
