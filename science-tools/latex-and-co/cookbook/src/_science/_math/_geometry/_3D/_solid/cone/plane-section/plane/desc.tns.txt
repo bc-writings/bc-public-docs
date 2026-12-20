@@ -10,21 +10,13 @@ En plus du calcul et du tracé de l’intersection entre un plan et un cône, no
 ((
     Grâce à la surimpression, cela ne modifie pas les contours visibles pleins.
 )).
-Voici comment est construite la figure étape par étape.
 
 
 ?????
 
+Voici comment est construite la figure étape par étape où le design multicolore immonde a le mérite d'être pédagogique.
+
 steps::
     ????  besoin papier + hetml !!! + liste auto ou indiqué ????
 
-
-
-
-
-
-
-
-
-note::
-    Pour faciliter la compréhension du code, nous avons choisi un design multicolore immonde, mais très pédagogique.
+    parabola-section-step-*.pdf

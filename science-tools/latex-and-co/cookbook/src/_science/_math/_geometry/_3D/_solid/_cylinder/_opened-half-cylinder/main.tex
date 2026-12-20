@@ -54,8 +54,8 @@ local graphview = ld.graph3d:new{
 ------
 -- Réglages liés aux lignes.
 ------
-Hiddenlines     = true
-Hiddenlinestyle = "dashed"
+ld.Hiddenlines     = true
+ld.Hiddenlinestyle = "dashed"
 
 ------
 -- prototype::
@@ -86,15 +86,17 @@ function ld.graph3d:addHalfCyl(A, r, B, n, options)
   local B2     = 2*B - B1
   local A1, A2 = B1 - w, B2 - w
 
-  local ret = {}
+  local rep = {}
 
+-- Ajout de la surface du demi-cylindre.
   ld.insert(
-    ret,
+    rep,
     self:addPoly(cyl, options)
   )
 
+-- Ajout des bords du demi-cylindre.
   ld.insert(
-    ret,
+    rep,
     self:addPolyline(
       L,
       {
@@ -105,12 +107,12 @@ function ld.graph3d:addHalfCyl(A, r, B, n, options)
   )
 
   ld.insert(
-    ret,
+    rep,
     graphview:addArc(B1, B, B2, r, 1, w)
   )
 
   ld.insert(
-    ret,
+    rep,
     graphview:addArc(A1, A, A2, r, 1, w)
   )
 

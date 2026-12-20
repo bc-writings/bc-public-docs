@@ -1,0 +1,10 @@
+this::
+    date = 2026-12-20
+
+
+=========================
+Deux cônes s'intersectant
+=========================
+
+warning::
+    Le lecteur attentif notera un petit souci à l'intérieur du cône vert.

@@ -49,6 +49,7 @@ local cone_2 = ld.cone(T, h*vecK, r2, 50, true)
 ------
 -- ¨Def de la zone graphique.
 --
+--
 -- note::
 --     La symétrie de la figure vis à vis des axes du repère permet
 --     de passer directement via ''window'' sans ''window3d''.
@@ -57,7 +58,7 @@ local graphview = ld.graph3d:new{
   window  = {-r1 - 2, r1 + 3, 0, h + 1},
   viewdir = {270, 65},
   size    = {10, 10},
-  bbox = false
+  bbox    = false
 }
 
 ------
@@ -65,8 +66,8 @@ local graphview = ld.graph3d:new{
 ------
 graphview:Linewidth(5)
 
-ld.Hiddenlinestyle = "dashed"
 ld.Hiddenlines     = true
+ld.Hiddenlinestyle = "dashed"
 
 ------
 -- Nous voulons aussi voir les silouhettes des cônes.
@@ -93,9 +94,7 @@ graphview:Dscene3d(
   ),
   graphview:addPoly(
     cone_2,
-    {
-      color = "green"
-    }
+    {color = "green"}
   ),
 -- Les bords cachés.
   graphview:addPolyline(
