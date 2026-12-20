@@ -12,14 +12,9 @@ En plus du calcul et du tracé de l’intersection entre un plan et un cône, no
 )).
 
 
-?????
-
-Voici comment est construite la figure étape par étape où le design multicolore immonde a le mérite d'être pédagogique.
+Voici les étapes de construction de la figure (le code couleur multicolore pique un peu les yeux, mais il a le mérite d'être pédagogique).
 
 steps::
-    ---
-    grid = (2, *)
-    ---
-    ????  besoin papier + hetml !!! + liste auto ou indiqué ????
-
-    show/steps/parabola-section-step-*.pdf
+    raw-steps  = show-steps/parabola-section-step-*.pdf
+    subtitles  = Etape \step_nb
+    paper-grid = 2 cols
