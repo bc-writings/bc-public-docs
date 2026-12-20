@@ -28,9 +28,7 @@ dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
 local ld = luadraw
 
 local Origin = ld.pt3d.Origin
-local M      = ld.pt3d.M
 
-local vecI = ld.pt3d.vecI
 local vecJ = ld.pt3d.vecJ
 local vecK = ld.pt3d.vecK
 
@@ -39,17 +37,23 @@ local graphview = ld.graph3d:new{
   bbox    = false
 }
 
-local sin, cos = math.sin, math.cos
-local sqrt, pi = math.sqrt, math.pi
+local sin  = math.sin
+local cos  = math.cos
+local sqrt = math.sqrt
+local pi   = math.pi
 
-local O, R = Origin, 4
-local A, r = R / 2 * vecJ, R / 2
+local O = Origin
+local R = 4
+
+local r = R / 2
+local A = r * vecJ
 
 ------
 -- Nous partons d'un cylindre de révolution.
 ------
-local base = ld.circle3d(A, r, vecK)
-local base = base[1]
+local base = ld.circle3d(A, r, vecK)  -- Composantes connexes.
+local base = base[1]                  -- Une seule composante
+                                      -- (une liste de points).
 
 ------
 -- La "trace" du cylindre est obtenu en projetant chaque point
@@ -57,7 +61,7 @@ local base = base[1]
 ------
 local cyl_border = {}
 
-for _, C in ipairs(base) do
+for _ , C in ipairs(base) do
   table.insert(
     cyl_border,
     C + sqrt(R^2 - ld.pt3d.abs2(C)) * vecK
@@ -65,7 +69,7 @@ for _, C in ipairs(base) do
 end
 
 ------
--- Ce qui suit est similaire au code de la recette précédente.
+-- Ce qui suit est similaire au code fait "à la main".
 ------
 local cyl = ld.prism(ld.reverse(cyl_border), -4*vecK, true)
 

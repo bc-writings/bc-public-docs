@@ -4,4 +4,4 @@ Extruder un \cyl d'une demi sphère
 
 content::
     - handmade/\desc    ????
-    - automate/\desc    ??
+    - automate/\desc
