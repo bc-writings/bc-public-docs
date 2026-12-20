@@ -56,20 +56,22 @@ local graphview = ld.graph3d:new{
 -- Construction de notre solide.
 ------
 local C1 = ld.cylinder(
-  Origin,  -- ????
-  1,       -- ????
-  3*vecI,  -- ????
-  100,     -- ????
-  true     -- ????
+  Origin,  -- Centre d'une base du cylindre.
+  1,       -- Rayon de la base du cylindre.
+  3*vecI,  -- ''Origin + 3*vecI'' est le centre de l'autre base.
+  100,     -- Nombre de facettes latérales.
+  true     -- On veut un cylindre ouvert.
 )
 
 local C2 = ld.cylinder(Origin, 1, 3*vecJ, 100, true)
 
 -- Demi-cylindres.
 C1 = ld.cutpoly(
-  C1,              -- ????
-  {Origin, vecJ},  -- ????
-  true             -- ????
+  C1,              -- Polyèdre à découper.
+  {Origin, vecJ},  -- Plan de coupe.
+  true             -- La section est renvoyée en plus des deux
+                   -- polyèdres de part et d'autre du plan de
+                   -- coupe.
 )
 
 C2 = ld.cutpoly(C2, {Origin, vecI}, true)
@@ -83,7 +85,14 @@ C1 = ld.cutpoly(C1, {Origin, vecI-vecJ})
 C2 = ld.cutpoly(C2, {Origin, -vecI+vecJ})
 
 ------
--- Tracé de notre solide où ''addWall'' permet ????. Les cloisons séparatrices sont des objets 3D qui sont insérés en tout premier dans l’arbre représentant la scène. Ces objets ne sont pas dessinés (donc invisibles), leur rôle est de partitionner l’espace car une facette qui est d’un côté d’une cloison séparatrice ne peut pas être découpée par le plan d’une facette qui est de l’autre côté de la cloison. Cela permet dans certains cas de diminuer significativement le nombre de découpage de facettes (ou lignes polygonales) lors de la construction de la scène. Une cloison séparatrice peut être un plan entier (donc une table de deux points 3D la forme {A, 𝑛}, c’est à dire un point et un vecteur normal), ou bien seulement une facette.
+-- Tracé de notre solide.
+--
+--
+-- note::
+--     ''addWall'' permet de limiter les calculs effectués en
+--     indiquant à ¨luadraw de ne considérer que les demi-espaces
+--     défini par ''{Origin, -vecI+vecJ}'', un plan correspondant
+--     à la jonction des demi-cylindres.
 ------
 graphview:Dscene3d(
   graphview:addWall({Origin, -vecI+vecJ}),

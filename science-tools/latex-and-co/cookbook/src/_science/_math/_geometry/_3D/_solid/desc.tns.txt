@@ -6,6 +6,6 @@ content::
     - polycuboid/\desc
     - polyhedron/\desc
     - cone/\desc
-    - cylinder/\desc                ??????
+    - cylinder/\desc
     - box/\desc                     ????
     - sphere/\desc                  ??
