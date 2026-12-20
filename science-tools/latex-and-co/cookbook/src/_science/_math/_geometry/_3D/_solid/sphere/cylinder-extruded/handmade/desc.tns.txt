@@ -1,0 +1,14 @@
+this::
+    date = 2026-12-21
+
+
+==========================
+Les mains dans le cambouis
+==========================
+
+Voici comment nous allons construire notre figure étape par étape.
+
+steps::
+    raw-steps  = show-steps/cylinder-extruded-into-half-sphere-step-*.pdf
+    subtitles  = Etape \step_nb
+    paper-grid = 2 cols

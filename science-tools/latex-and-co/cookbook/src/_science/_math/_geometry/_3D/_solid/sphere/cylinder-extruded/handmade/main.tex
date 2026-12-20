@@ -1,11 +1,12 @@
 % !TEX TS-program = lualatex
 
+% FORCE-CROP
+
 %%%
 % src::
 %     url = https://github.com/pfradin/luadraw/discussions/127#discussioncomment-14758815
 %%%
-
-\documentclass{standalone}
+\documentclass[border = 3pt]{standalone}
 
 %%%
 % Des couleurs faciles d'emploi via le package \xcolor.
@@ -19,20 +20,25 @@
 \usepackage[3d]{luadraw}
 
 % dev:
-%
-% Nous devons rendre ''pairs'' déterministe. Ceci est géré par
-% le fichier 'deterministic.lua' qui se trouve dans le dossier
-% bc-public-docs/science-tools/latex-and-co/cookbook/src/config
 \begin{luacode*}
 local home = os.getenv("HOME") or os.getenv("USERPROFILE") or ""
 home = home:gsub("\\", "/")
+
+-- Nous devons rendre ''pairs'' déterministe. Ceci est géré par
+-- le fichier 'deterministic.lua' qui se trouve dans le dossier
+-- bc-public-docs/science-tools/latex-and-co/cookbook/src/config
 dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
+
+-- Nouss souhaitons afficher des étapes du tracé de ¨luadraw.
+dofile(home .. "/Dropbox/my-cfgs/latex/lua/luadraw_steps.lua")
 \end{luacode*}
 % :dev
 
 \begin{document}
 
 \begin{luadraw*}{name = cylinder-extruded-into-half-sphere}
+local path_pattern = "show-steps/cylinder-extruded-into-half-sphere-step-"
+
 local ld = luadraw
 
 local Origin = ld.pt3d.Origin
@@ -40,14 +46,6 @@ local M      = ld.pt3d.M
 
 local vecJ = ld.pt3d.vecJ
 local vecK = ld.pt3d.vecK
-
-------
--- ¨Def de la zone graphique.
-------
-local graphview = ld.graph3d:new{
-  viewdir = {30, 60},
-  bbox    = false
-}
 
 ------
 -- Quelques ingrédients.
@@ -65,6 +63,15 @@ local A = r * vecJ
 
 local outside_col = "Crimson"
 local inside_col  = "ForestGreen"
+
+------
+-- ¨Def de la zone graphique.
+------
+local graphview = ld.graph3d:new{
+  window  = {-R, R, -R/2, R},
+  viewdir = {30, 60},
+  bbox    = rue
+}
 
 ------
 -- Calcul non automatisé de la "trace" du cylindre.
@@ -158,6 +165,10 @@ graphview:Dpath3d(
   "fill = " .. outside_col .. "!30"
 )
 
+-- dev:
+save_luadraw_step(graphview, path_pattern)
+-- :dev
+
 ------
 -- L'arrière de l'extrusion.
 --
@@ -173,6 +184,10 @@ graphview:Dpolyline3d(
   .. "fill opacity = 0.8"
 )
 
+-- dev:
+save_luadraw_step(graphview, path_pattern)
+-- :dev
+
 ------
 -- Le fond de l'extrusion.
 ------
@@ -180,6 +195,10 @@ graphview:Dcircle3d(
   A, r, vecK,
   "fill = white"
 )
+
+-- dev:
+save_luadraw_step(graphview, path_pattern)
+-- :dev
 
 ------
 -- L'avant du cylindre.
@@ -192,6 +211,10 @@ graphview:Dpolyline3d(
   .. "middle color = " .. inside_col .. "!10,"
   .. "fill opacity = 0.9"
 )
+
+-- dev:
+save_luadraw_step(graphview, path_pattern)
+-- :dev
 
 ------
 -- L'avant de la sphère via le langage des chemins de ¨luadraw.
@@ -224,6 +247,10 @@ graphview:Dpath3d(
   .. "fill opacity = 0.7,"
   .. "line width = 0.8pt"
 )
+
+-- dev:
+save_luadraw_step(graphview, path_pattern)
+-- :dev
 
 ------
 -- Montrons le résultat de notre oeuvre.

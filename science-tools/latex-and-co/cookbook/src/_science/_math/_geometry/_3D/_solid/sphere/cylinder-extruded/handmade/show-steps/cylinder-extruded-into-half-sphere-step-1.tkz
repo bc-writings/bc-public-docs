@@ -1,0 +1,6 @@
+\begin{tikzpicture}[line join=round]%
+\begin{scope}%
+\clip (-0.5,-0.5) rectangle (8.5,6.5);%
+\draw[fill = Crimson!30] (0,2) .. controls (0,3.11) and (1.78,4) .. (4,4) .. controls (6.22,4) and (8,3.11) .. (8,2) -- (8,2) .. controls (8,4.22) and (6.22,6) .. (4,6) .. controls (1.78,6) and (0,4.22) .. (0,2);%
+\end{scope}%
+\end{tikzpicture}%

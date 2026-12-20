@@ -3,4 +3,4 @@ Avec des sphères
 ================
 
 content::
-    - cylinder-extruded/\desc   ???
+    - cylinder-extruded/\desc

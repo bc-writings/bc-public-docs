@@ -1,0 +1,21 @@
+\documentclass[border=3pt]{standalone}
+
+\pagestyle{empty}
+
+\usepackage[svgnames]{xcolor}
+
+\usepackage{tikz}
+
+\usetikzlibrary{external}
+\tikzexternalize
+
+\begin{document}
+
+\foreach \i in {1,...,20}{%
+    \IfFileExists{cylinder-extruded-into-half-sphere-step-\i.tkz}{%
+      \tikzsetnextfilename{cylinder-extruded-into-half-sphere-step-\i}%
+      \input{cylinder-extruded-into-half-sphere-step-\i.tkz}%
+    }{}%
+}
+
+\end{document}
