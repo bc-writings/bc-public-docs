@@ -15,7 +15,7 @@ Le format \wavefront permet de représenter des modèles \3d polyédriques à pa
 
 wavefront::
     ---
-    file = ./models/icosahedron.obj
+    file = - models/icosahedron.obj
     ---
 
 
@@ -27,5 +27,5 @@ Comme l’exercice est instructif, nous ne proposerons pas directement la soluti
 
 
 content::
-    ./by-hand/\desc
-    ./colorful/\desc
+    - by-hand/\desc
+    - colorful/\desc

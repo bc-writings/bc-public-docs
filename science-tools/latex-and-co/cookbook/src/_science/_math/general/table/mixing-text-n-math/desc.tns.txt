@@ -11,5 +11,5 @@ Nous allons montrer comment obtenir le \tab suivant facilement via le \pack ''ta
 pdf::
     ---
     title = Rendu souhaité.
-    path  = ./main.pdf
+    path  = - main.pdf
     ---

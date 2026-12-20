@@ -3,5 +3,5 @@ Un escalier de cubes
 ====================
 
 content::
-    ./cube/\desc
-    ./facet/\desc
+    - cube/\desc
+    - facet/\desc

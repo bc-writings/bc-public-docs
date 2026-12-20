@@ -11,7 +11,7 @@ Une coroutine est une \fonc spéciale qui peut suspendre son exécution, puis la
 
 lua::
     ---
-    file   = ./what-is-a-coroutine.lua
+    file   = what-is-a-coroutine.lua
     output = yes
     ---
 

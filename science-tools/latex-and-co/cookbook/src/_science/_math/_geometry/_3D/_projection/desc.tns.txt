@@ -3,4 +3,4 @@ Projeter des \objs
 ==================
 
 content::
-    ./shadow/\desc
+    - shadow/\desc

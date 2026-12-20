@@ -3,4 +3,4 @@ De nouvelles fonctions
 ======================
 
 content::
-    ./text-vs-math/\desc
+    - text-vs-math/\desc

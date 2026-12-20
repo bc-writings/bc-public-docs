@@ -3,5 +3,5 @@ Ajouter des axes \3d
 ====================
 
 content::
-    ./default/\desc
-    ./pretty/\desc
+    - default/\desc
+    - pretty/\desc

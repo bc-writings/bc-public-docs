@@ -3,4 +3,4 @@
 ===============
 
 content::
-    ./table/\desc
+    - table/\desc

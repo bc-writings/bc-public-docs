@@ -15,7 +15,7 @@ note::
     En utilisant ''\NewDocumentCommand{\calc}{ m }{ ... }'', la compilation du \doc renvoie logiquement l'erreur suivante.
 
     log::
-        ./main.tex:8: Paragraph ended before \calc code was complete.
+        - main.tex:8: Paragraph ended before \calc code was complete.
         <to be read again>
         \par
         l.11

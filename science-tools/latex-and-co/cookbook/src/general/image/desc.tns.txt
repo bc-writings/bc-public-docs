@@ -3,4 +3,4 @@ Avec des \imgs
 ==============
 
 content::
-    ./step-by-step/\desc
+    - step-by-step/\desc

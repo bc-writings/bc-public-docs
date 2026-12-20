@@ -10,7 +10,7 @@ Nous présentons ici des exemples colorés qui montrent que la prise en charge d
 
 
 content::
-    ./nb-edge/\desc
-    ./bary/\desc
-    ./rand/\desc
-    ./normal-angle/\desc
+    - nb-edge/\desc
+    - bary/\desc
+    - rand/\desc
+    - normal-angle/\desc

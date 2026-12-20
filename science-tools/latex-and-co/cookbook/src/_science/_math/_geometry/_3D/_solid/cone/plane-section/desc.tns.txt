@@ -3,5 +3,5 @@ Sections planes d'un cône
 =========================
 
 content::
-    ./no-plane/\desc
-    ./plane/\desc
+    - no-plane/\desc
+    - plane/\desc

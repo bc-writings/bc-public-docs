@@ -3,4 +3,4 @@ Des données dans des \tabs
 ==========================
 
 content::
-    ./*/\desc
+    - */\desc

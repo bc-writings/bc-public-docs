@@ -11,5 +11,5 @@ note::
 
 
 content::
-    ./basic/\desc
-    ./plot/\desc
+    - basic/\desc
+    - plot/\desc

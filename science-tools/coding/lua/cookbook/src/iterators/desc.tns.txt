@@ -22,12 +22,12 @@ lua::
 lua::
     ---
     title = Sortie souhaitée
-    file  = ./coroutine/main.lua
+    file  = - coroutine/main.lua
     output = yes
     code   = no
     ---
 
 
 content::
-    ./closure/\desc
-    ./coroutine/\desc
+    - closure/\desc
+    - coroutine/\desc

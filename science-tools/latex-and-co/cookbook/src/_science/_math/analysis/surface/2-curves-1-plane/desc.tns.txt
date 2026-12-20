@@ -3,5 +3,5 @@
 =======================================
 
 content::
-    ./handmade/\desc
-    ./shorter/\desc
+    - handmade/\desc
+    - shorter/\desc

@@ -3,4 +3,4 @@
 ================
 
 content::
-    ./pedagogical-table/\desc
+    - pedagogical-table/\desc

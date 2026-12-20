@@ -11,11 +11,11 @@ Nous allons voir comment décorer une somme d'entiers en progression arithmétiq
 pdf::
     ---
     title = Rendu souhaité.
-    path  = ./auto-l3/main.pdf
+    path  = - auto-l3/main.pdf
     ---
 
 
 content::
-    ./draft/\desc
-    ./auto-old-style/\desc
-    ./auto-l3/\desc
+    - draft/\desc
+    - auto-old-style/\desc
+    - auto-l3/\desc

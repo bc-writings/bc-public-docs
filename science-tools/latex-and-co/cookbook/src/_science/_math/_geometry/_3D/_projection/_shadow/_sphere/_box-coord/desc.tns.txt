@@ -14,7 +14,7 @@ Introduisons les notations suivantes où `J` est le point à construire.
 pdf::
     ---
     title = Notre objectif
-    file  = ./xtra-initial.pdf
+    file  = - xtra-initial.pdf
     ---
 
 
@@ -23,7 +23,7 @@ Voici ce que l'on peut déduire du dessin précédent.
 pdf::
     ---
     title = Notre objectif
-    file  = ./xtra-analysis.pdf
+    file  = - xtra-analysis.pdf
     ---
 
 

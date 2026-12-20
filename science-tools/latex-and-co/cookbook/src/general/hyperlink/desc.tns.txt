@@ -3,5 +3,5 @@ Avec des hyperliens
 ===================
 
 content::
-    ./qrcode/\desc
-    ./tcolorbox/\desc
+    - qrcode/\desc
+    - tcolorbox/\desc

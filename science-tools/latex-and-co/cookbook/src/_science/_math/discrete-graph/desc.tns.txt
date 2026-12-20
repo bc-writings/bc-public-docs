@@ -3,4 +3,4 @@ Graphes discrets
 ================
 
 content::
-    ./adjacency/\desc
+    - adjacency/\desc

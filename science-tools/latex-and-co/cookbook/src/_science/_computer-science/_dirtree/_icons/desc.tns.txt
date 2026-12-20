@@ -11,16 +11,16 @@ Notre objectif est de produire aisément une vue arborescente de dossiers comme 
 /*
 pdf::
     ---
-    file = ./l3draw/main.pdf
+    file = - l3draw/main.pdf
     ---
 */
 
 pdf::
     ---
-    file = ./forest/main-2.pdf
+    file = - forest/main-2.pdf
     ---
 
 
 content::
-    ./forest/\desc
-//    ./l3draw/\desc    ???
+    - forest/\desc
+//    - l3draw/\desc    ???

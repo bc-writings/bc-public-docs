@@ -3,5 +3,5 @@ Vue arborescente
 ================
 
 content::
-    ./icons/\desc
-    ./metadata/\desc
+    - icons/\desc
+    - metadata/\desc

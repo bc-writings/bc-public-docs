@@ -3,4 +3,4 @@
 =====
 
 content::
-    ./vertical-dash-line/\desc
+    - vertical-dash-line/\desc

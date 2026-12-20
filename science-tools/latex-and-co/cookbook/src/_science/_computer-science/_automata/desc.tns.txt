@@ -3,4 +3,4 @@ Automates
 =========
 
 content::
-    ./basic/\desc
+    - basic/\desc

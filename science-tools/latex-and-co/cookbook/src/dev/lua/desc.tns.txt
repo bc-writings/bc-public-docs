@@ -4,7 +4,7 @@
 
 content::
 // Premier exemple parlant du bon usage de ''\directlua''.
-    ./typing-verbatim/\desc
+    - typing-verbatim/\desc
 
-    ./def-macro-from-lua/\desc
-    ./verb-arg-for-lua/\desc
+    - def-macro-from-lua/\desc
+    - verb-arg-for-lua/\desc

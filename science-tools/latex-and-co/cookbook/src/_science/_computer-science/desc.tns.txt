@@ -3,10 +3,10 @@
 ======
 
 content::
-    ./dirtree/\desc
-    ./automata/\desc
-//    ./data-structure/\desc              ??
-    ./matrix-kernel-transfo/\desc
+    - dirtree/\desc
+    - automata/\desc
+//    - data-structure/\desc              ??
+    - matrix-kernel-transfo/\desc
 
 
 

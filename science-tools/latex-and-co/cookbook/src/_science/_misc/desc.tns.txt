@@ -3,4 +3,4 @@ Les inclassables
 ================
 
 content::
-    ./*/\desc
+    - */\desc

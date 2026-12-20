@@ -3,4 +3,4 @@ Avec des \tabs
 ==============
 
 content::
-    ./note-for-table/\desc
+    - note-for-table/\desc

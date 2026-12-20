@@ -3,5 +3,5 @@ Des boîtes "ouvertes"
 =====================
 
 content::
-    ./no-top/\desc
-    ./top-opened/\desc
+    - no-top/\desc
+    - top-opened/\desc

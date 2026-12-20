@@ -15,6 +15,6 @@ note::
 
 
 content::
-    ./flat-hidden/\desc
-    ./wireframe/\desc
-    ./color-map/\desc
+    - flat-hidden/\desc
+    - wireframe/\desc
+    - color-map/\desc

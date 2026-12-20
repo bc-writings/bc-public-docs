@@ -3,5 +3,5 @@ Les intervalles réels
 =====================
 
 content::
-    ./write/\desc
-    ./draw/\desc
+    - write/\desc
+    - draw/\desc

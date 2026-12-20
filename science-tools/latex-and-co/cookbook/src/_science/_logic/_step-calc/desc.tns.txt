@@ -3,4 +3,4 @@ Détailler des calculs
 =====================
 
 content::
-    ./multicol-or-calc/\desc
+    - multicol-or-calc/\desc
