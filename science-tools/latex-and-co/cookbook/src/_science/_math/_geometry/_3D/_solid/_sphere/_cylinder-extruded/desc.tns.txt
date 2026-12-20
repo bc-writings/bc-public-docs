@@ -3,5 +3,5 @@ Extruder un \cyl d'une demi sphère
 ==================================
 
 content::
-    - handmade/\desc    ????
+    - handmade/\desc
     - automate/\desc

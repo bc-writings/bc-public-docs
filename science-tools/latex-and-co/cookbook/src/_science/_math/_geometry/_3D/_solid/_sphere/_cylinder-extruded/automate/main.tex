@@ -48,6 +48,9 @@ local R = 4
 local r = R / 2
 local A = r * vecJ
 
+local outside_col = "Crimson"
+local inside_col  = "ForestGreen"
+
 ------
 -- Nous partons d'un cylindre de révolution.
 ------
@@ -85,23 +88,23 @@ graphview:Dpath3d(
     U, O, V, R, 1, -vecK, "ca",
     O, U, R, 1, graphview.Normal, "ca"
   },
-  "fill = Crimson!30"
+  "fill = " .. outside_col .. "!30"
 )
 
 graphview:Dpolyline3d(
   ld.border(cyl_hidden),
-     "left color = ForestGreen!50,"
-  .. "right color = ForestGreen!25,"
-  .. "middle color = ForestGreen!10,"
+     "left color = " .. inside_col .. "!50,"
+  .. "right color = " .. inside_col .. "!25,"
+  .. "middle color = " .. inside_col .. "!10,"
   .. "fill opacity = 0.8"
 )
 
 graphview:Dpolyline3d(
   ld.border(cyl_visible),
   true,
-     "left color = ForestGreen!50,"
-  .. "right color = ForestGreen,"
-  .. "middle color = ForestGreen!10,"
+     "left color = " .. inside_col .. "!50,"
+  .. "right color = " .. inside_col .. ","
+  .. "middle color = " .. inside_col .. "!10,"
   .. "fill opacity = 0.9"
 )
 
@@ -116,7 +119,7 @@ graphview:Dpath3d(
     },
     cyl_border
   ),
-     "ball color = Crimson,"
+     "ball color = " .. outside_col .. ","
   .. "even odd rule,"
   .. "fill opacity = 0.7,"
   .. "line width = 0.8pt"
