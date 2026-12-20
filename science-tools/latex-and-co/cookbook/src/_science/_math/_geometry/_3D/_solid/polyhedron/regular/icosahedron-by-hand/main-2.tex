@@ -128,9 +128,9 @@ graphview:Dscene3d(
 ------
 local vertices = {}
 
-for _, facet in ipairs(ico_all_facets) do
+for _ , facet in ipairs(ico_all_facets) do
   if graphview:Isvisible(facet) then
-    for _, A in ipairs(facet) do
+    for _ , A in ipairs(facet) do
       ld.pt3d.insert3d(vertices, A)
     end
   end

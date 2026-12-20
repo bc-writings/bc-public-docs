@@ -65,7 +65,7 @@ graphview:Filloptions("full", "SandyBrown")
 local i = ld.cpx.I
 local xyR
 
-for _, xyR in ipairs(data) do
+for _ , xyR in ipairs(data) do
   graphview:Dcircle(xyR[1] + i*xyR[2], .5*xyR[3])
 end
 
