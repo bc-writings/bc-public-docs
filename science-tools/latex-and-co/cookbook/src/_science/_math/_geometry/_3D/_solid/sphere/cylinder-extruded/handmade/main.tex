@@ -74,7 +74,8 @@ local graphview = ld.graph3d:new{
 }
 
 ------
--- Calcul non automatisé de la "trace" du cylindre.
+-- Calcul non automatisé de la "trace" du cylindre sur la
+-- demi-sphère.
 --
 -- x^2 + y^2 + z^2 = 2^2
 -- z^2 = 4 - x^2 - y^2
@@ -160,7 +161,7 @@ graphview:Dpath3d(
   {
     U,                                  -- Départ du chemin
     O, V, R, 1, -vecK, "ca",            -- Plan du fond.
-    O, U, R, 1, graphview.Normal, "ca"  -- Plan de section verticale.
+    O, U, R, 1, graphview.Normal, "ca"  -- Section verticale.
   },
   "fill = " .. outside_col .. "!30"
 )
@@ -170,7 +171,9 @@ save_luadraw_step(graphview, path_pattern)
 -- :dev
 
 ------
--- L'arrière de l'extrusion.
+-- La génératrice va servir à dessinrer l'arrière de l'extrusion
+-- via une petite arnque (se reporter au tracé étape par étape
+-- donné dans la ¨desc de cette recette).
 --
 --
 -- note::
@@ -189,7 +192,8 @@ save_luadraw_step(graphview, path_pattern)
 -- :dev
 
 ------
--- Le fond de l'extrusion.
+-- En ajoutant le fond de l'extrusion, l'arrière de l'extrusion
+-- devient palpable.
 ------
 graphview:Dcircle3d(
   A, r, vecK,
@@ -201,7 +205,8 @@ save_luadraw_step(graphview, path_pattern)
 -- :dev
 
 ------
--- L'avant du cylindre.
+-- L'avant du cylindre ajouté, l'illusion est parfaite (sans être
+-- incorrecte).
 ------
 graphview:Dpolyline3d(
   outline.visible,
@@ -234,16 +239,28 @@ table.insert(cyl_border, "l")
 
 graphview:Dpath3d(
   ld.concat(
+------
+-- Ce qui suit est similaire à ce qui a été fait pour l'arrière de
+-- la demi-sphère à une orientation de vecteur prêt pour se placer
+-- en avant.
+------
     {
       U,
       O, V, R, 1, vecK, "ca",
       O, U, R, 1, graphview.Normal, "ca"
     },
+------
+-- Gestion du trou formé par la cylindre.
+------
     cyl_border
   ),
+
+------
+-- L'emploi de verb::''even odd rule'' sert à ne pas remplir
+-- l'intérieur de la forme dessinée par la ligne polygonale.
+------
     "ball color = " .. outside_col .. ","
-  .. "even odd rule,"       -- On ne colorie pas l'intérieur de la
-                            -- forme dessinée par la ligne polygonale.
+  .. "even odd rule,"
   .. "fill opacity = 0.7,"
   .. "line width = 0.8pt"
 )

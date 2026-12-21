@@ -6,7 +6,7 @@ this::
 Les mains dans le cambouis
 ==========================
 
-Voici comment nous allons construire notre figure étape par étape.
+\ludraw n'étant pas un moteur \3d, nous allons devoir construire notre figure étape par étape comme suit (vous noterez une petite arnaque pour obtenir le "fond" du cylindre extrudé).
 
 steps::
     raw-steps  = show-steps/cylinder-extruded-into-half-sphere-step-*.pdf
