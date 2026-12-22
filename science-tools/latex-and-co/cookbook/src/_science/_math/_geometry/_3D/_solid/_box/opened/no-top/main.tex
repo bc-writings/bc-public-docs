@@ -1,5 +1,7 @@
 % !TEX TS-program = lualatex
 
+% FORCE-CROP
+
 %%%
 % src::
 %     url = https://github.com/pfradin/luadraw/discussions/119#discussioncomment-14662370
@@ -47,14 +49,14 @@ local vecJ   = ld.pt3d.vecJ
 local vecK   = ld.pt3d.vecK
 
 ------
--- Préréglages.
+-- Dimensions.
 ------
 local a = 6
 local b = 6
 local h = 3
 
 ------
--- Pour légender le graphique.
+-- Pour annoter le graphique.
 ------
 local dep1 = 0.25
 local dep2 = dep1 + 0.25
@@ -96,24 +98,26 @@ ld.Hiddenlinestyle = "dashed"
 graphview:Labelsize("footnotesize")
 
 ------
--- La boîte ouverte.
+-- La boîte.
 ------
-local P = ld.parallelep(
+local box = ld.parallelep(
   Origin,
   a*vecI, b*vecJ, h*vecK
 )
 
 -- Retirons la face du dessus.
-table.remove(P.facets, 2)
+table.remove(box.facets, 2)
 
--- Les sommets de la face du bas correspondant au "coin bas" de la représentation (plus bas, en décommentant une ligne on peut visualiser les points).
-local _ , B, C, D, _ = table.unpack(P.vertices)
+-- Les sommets de la face du bas correspondant au "coin bas" de
+-- la représentation (plus bas, en décommentant une ligne on peut
+-- visualiser ces points).
+local _ , B, C, D, _ = table.unpack(box.vertices)
 
 ------
--- Tracé de la boîte.
+-- Tracé de la boîte ouverte avec les annotations.
 ------
 graphview:Dpoly(
-  P,
+  box,
   {
     edge  = true,
     mode  = ld.mShadedHidden,
@@ -121,7 +125,9 @@ graphview:Dpoly(
   }
 )
 
+------
 -- Petits traits verticaux pour les dimensions.
+------
 graphview:Dpolyline3d({
   {B - d1_vecK, B - d2_vecK},
   {C - d1_vecK, C - d2_vecK},
@@ -130,7 +136,9 @@ graphview:Dpolyline3d({
   {D + h*vecK + d1_vecJ, D + h*vecK + d2_vecJ}
 })
 
+------
 -- Les doubles flèches.
+------
 graphview:Dpolyline3d(
   {
     {B - arr_vecK, C - arr_vecK},
@@ -140,18 +148,34 @@ graphview:Dpolyline3d(
   "stealth-stealth"
 )
 
+------
 -- Les étiquettes.
+------
 graphview:Dlabel3d(
--- Décommenter la ligne suivante pour "voir" les points A, B, C et D. 
+-- Décommenter la ligne suivante pour "voir" les points A, B, C
+-- et D.
 --   "B", B, {}, "C", C, {}, "D", D, {},
-  "$x$ \\unit{m}", M(a, b/2, -arr_dep),
+--
+------
+-- Côté "gauche-bas".
+------
+  "$x$ \\unit{m}",
+  M(a, b/2, -arr_dep),
   {
     dir          = {vecJ, vecK},
     node_options = "fill = white"
   },
-  "$y$ \\unit{m}", M(a/2, b + arr_dep, 0),
+------
+-- Côté "droit-bas".
+------
+  "$y$ \\unit{m}",
+  M(a/2, b + arr_dep, 0),
   {dir = {-vecI, -vecJ}},
-  "$h$ \\unit{m}", M(0, b + arr_dep, h/2),
+------
+-- Côté "droit-vertical".
+------
+  "$h$ \\unit{m}",
+  M(0, b + arr_dep, h/2),
   {dir = {vecK, -vecJ}}
 )
 

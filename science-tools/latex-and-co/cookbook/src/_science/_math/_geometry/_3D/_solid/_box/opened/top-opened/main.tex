@@ -1,5 +1,7 @@
 % !TEX TS-program = lualatex
 
+% FORCE-CROP
+
 %%%
 % src::
 %   url = https://github.com/pfradin/luadraw/discussions/96#discussioncomment-14469411
@@ -41,9 +43,11 @@ local vecJ   = ld.pt3d.vecJ
 local vecK   = ld.pt3d.vecK
 
 ------
--- Préréglages.
+-- Dimensions.
 ------
-local a, b, h = 4, 4, 4
+local a = 4
+local b = 4
+local h = 4
 
 ------
 -- ¨Def de la zone graphique.
@@ -70,12 +74,15 @@ ld.Hiddenlinestyle = "dashed"
 ------
 local box = ld.parallelep(
   Origin,
-  a*vecI, a*vecJ, h*vecK
+  a*vecI, b*vecJ, h*vecK
 )
 
-local A, B, C, D, E, F, G, H = table.unpack(box.vertices)
-
 local box_facets = ld.poly2facet(box)
+
+-- Voir plus bas pour savoir comment choisir les points permettant
+-- d'ouvrir le couvercle du haut.
+local F = box.vertices[6]
+local G = box.vertices[7]
 
 ------
 -- Rotation du couvercle.

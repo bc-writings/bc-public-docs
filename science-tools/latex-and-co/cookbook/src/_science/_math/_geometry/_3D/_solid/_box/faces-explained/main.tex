@@ -47,7 +47,7 @@ local vecJ   = ld.pt3d.vecJ
 local vecK   = ld.pt3d.vecK
 
 ------
--- Préréglages.
+-- Dimensions.
 ------
 local a = 6
 local b = 8
@@ -80,15 +80,15 @@ graphview:Labelsize("footnotesize")
 ------
 -- Un simple parallélipipède.
 ------
-local P = ld.parallelep(
+local box = ld.parallelep(
   Origin,
   a*vecI, b*vecJ, h*vecK
 )
 
 graphview:Dpoly(
-  P,
+  box,
   {
-    mode      = 4,
+    mode      = ld.mShadedHidden,
     edgecolor = "Blue"
   }
 )
