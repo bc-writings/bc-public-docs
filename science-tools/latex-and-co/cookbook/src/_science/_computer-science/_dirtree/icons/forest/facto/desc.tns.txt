@@ -1,0 +1,9 @@
+this::
+    date = 2026-12-23
+
+
+=============================
+En limitant les copier-coller
+=============================
+
+Sans être parfaite, la \sol proposée ici simplifie l'implémentation des différents styles.

@@ -1,5 +1,5 @@
 this::
-    date = 2026-02-08
+    date = 2026-12-23
 
 
 ===========
@@ -9,10 +9,6 @@ Via \forest
 Via \forest, il est aisé d'obtenir un rendu de qualité sans passser via un code abscons. Nous allons procéder en deux étapes.
 
 
-note::
-    Le \pack \vscodeicons donne accès aux icones colorées du projet \vscode.
-
-
 content::
-    - draft/\desc     ????
-    - facto/\desc     ??
+    - draft/\desc
+    - facto/\desc

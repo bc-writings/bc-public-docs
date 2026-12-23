@@ -1,5 +1,5 @@
 ------
--- src::
+-- refs::
 --     url = https://github.com/pfradin/luadraw/discussions/149#discussioncomment-14980701
 ------
 
@@ -133,7 +133,7 @@ function luadraw.graph3d:Dmatkernel(
 )
   local ld = luadraw
   local M  = ld.pt3d.M
-  
+
   local O_in, O_out = M(dist, 0, 0), M(-dist, 0, 0)
 
   local u, v = ld.pt3d.vecJ, ld.pt3d.vecK

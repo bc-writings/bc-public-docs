@@ -1,5 +1,5 @@
 %%%
-% src::
+% refs::
 %     url = https://tex.stackexchange.com/a/755230/6880
 %%%
 
@@ -30,7 +30,12 @@
     },
   },
 %%%
-% Ce qui suit simplifie la saisie.
+% ''/handlers'' est l'espace de noms réservé aux handlers dans
+% \pgfkeys (ici limité à ''.fa''). À l'appel de ''foo/.fa =
+% {couleur}{icône}'', il génère dynamiquement le style nommé
+% ''foo'' de valeurs ''fa = {#1}{#2}'' sur la clé courante
+% (''\pgfkeyscurrentpath'', chemin de style lié à forest).
+% Ceci évite de taper ''foo/.style = {fa = {couleur}{icône}}''.
 %%%
   /handlers/.fa/.code 2 args = {%
     \pgfkeys{%

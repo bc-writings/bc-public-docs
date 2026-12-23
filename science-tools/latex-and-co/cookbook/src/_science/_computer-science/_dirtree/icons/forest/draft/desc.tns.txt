@@ -1,0 +1,9 @@
+this::
+    date = 2026-12-23
+
+
+==============
+Tout à la main
+==============
+
+Commençons par une \sol où nous tapons pratiquement tout, quitte à faire quelques copier-coller.
