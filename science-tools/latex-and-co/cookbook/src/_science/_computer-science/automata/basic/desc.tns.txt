@@ -1,0 +1,9 @@
+this::
+    date = 2026-12-23
+
+
+=======================================
+Des automates les mains dans les poches
+=======================================
+
+Via le package ''adigraph'', il est simple de créer des automates, même très complexes.

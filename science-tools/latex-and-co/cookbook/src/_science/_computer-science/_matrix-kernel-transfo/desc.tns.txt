@@ -3,5 +3,5 @@
 =============================================
 
 content::
-    - by-hand/\desc
-    - auto/\desc
+    - by-hand/\desc          ????
+    - auto/\desc             ??
