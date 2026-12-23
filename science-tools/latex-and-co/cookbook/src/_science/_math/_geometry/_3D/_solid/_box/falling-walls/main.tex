@@ -43,7 +43,7 @@ local vecJ = ld.pt3d.vecJ
 local vecK = ld.pt3d.vecK
 
 ------
--- Préréglages.
+-- ¨Params géométriques.
 ------
 local a = 4
 local b = 3
@@ -79,19 +79,21 @@ local box = ld.parallelep(
   a*vecI, b*vecJ, h*vecK
 )
 
-local A, B, C, D, E, F, G, H = table.unpack(box.vertices)
+local box_split = ld.poly2facet(box)
 
-local box_facets = ld.poly2facet(box)
+-- Les sommets de la face du bas (plus bas, en décommentant
+-- une ligne on peut visualiser ces points).
+local A, B, C, D, _ = table.unpack(box.vertices)
 
 ------
 -- Déplacements des faces en retirant celle non voulue.
 ------
-box_facets[4] = ld.rotate3d(box_facets[4], -30, {C, C-D})
-box_facets[3] = ld.rotate3d(box_facets[3], 30 , {A, B-A})
-box_facets[5] = ld.rotate3d(box_facets[5], -30, {A, D-A})
-box_facets[6] = ld.rotate3d(box_facets[6], 30 , {B, C-B})
+box_split[4] = ld.rotate3d(box_split[4], -30, {C, C-D})
+box_split[3] = ld.rotate3d(box_split[3], 30 , {A, B-A})
+box_split[5] = ld.rotate3d(box_split[5], -30, {A, D-A})
+box_split[6] = ld.rotate3d(box_split[6], 30 , {B, C-B})
 
-table.remove(box_facets, 2)
+table.remove(box_split, 2)
 
 ------
 -- La boîte ouverte.
@@ -105,7 +107,7 @@ table.remove(box.facets, 2)
 ------
 graphview:Dscene3d(
   graphview:addFacet(
-    box_facets,
+    box_split,
     {
       color     = "LightGray",
       contrast  = 0.5,
@@ -119,6 +121,9 @@ graphview:Dpoly(
   box,
   {mode = ld.mShadedHidden}
 )
+
+-- Décommenter la ligne suivante pour "voir" les points B, C et D.
+-- graphview:Dlabel3d( "A", A, {}, "B", B, {}, "C", C, {}, "D", D, {})
 
 ------
 -- Montrons le résultat de notre oeuvre.

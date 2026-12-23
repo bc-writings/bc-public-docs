@@ -48,21 +48,23 @@ local vecJ = ld.pt3d.vecJ
 local vecK = ld.pt3d.vecK
 
 ------
--- Quelques ingrédients.
+-- ¨Params géométriques.
+------
+local R = 4
+local r = R / 2
+
+local A = r * vecJ
+
+local outside_col = "Crimson"
+local inside_col  = "ForestGreen"
+
+------
+-- Des outils ¨maths.
 ------
 local sin  = math.sin
 local cos  = math.cos
 local sqrt = math.sqrt
 local pi   = math.pi
-
-local O = O
-local R = 4
-
-local r = R / 2
-local A = r * vecJ
-
-local outside_col = "Crimson"
-local inside_col  = "ForestGreen"
 
 ------
 -- ¨Def de la zone graphique.
@@ -127,41 +129,46 @@ pseudo_cyl = ld.cutpoly(
 local outline = graphview:Outline(pseudo_cyl)
 
 ------
--- Les points ''U'' et ''V'' correspondent à l'intersection
--- du plan de coupe "centrale" et "verticale" relativement à
--- la vue ¨2d.
+-- Les points ¨3d ''left_section_P'' et ''right_section_P''
+-- correspondent à l'intersection du plan de coupe "centrale"
+-- et "verticale" relativement à la vue ¨2d.
 ------
-local U = O - R*graphview:ScreenX()
-local V = O + R*graphview:ScreenX()
+local left_section_P  = O - R*graphview:ScreenX()
+local right_section_P = O + R*graphview:ScreenX()
 
 -- Décommenter les lignes suivantes pour rendre visualiser
--- les points U et V.
+-- les points ''left_section_P'' et ''right_section_P''.
 -- graphview:Dlabel3d(
---   "U", U, {pos = "W", node_options = inside_col},
---   "V", V, {pos = "E", node_options = inside_col}
+--   "left_section_P", left_section_P, {pos = "W", node_options = inside_col},
+--   "right_section_P", right_section_P, {pos = "E", node_options = inside_col}
 -- )
--- graphview:Dballdots3d({U, V}, inside_col)
+-- graphview:Dballdots3d({left_section_P, right_section_P}, inside_col)
 
 ------
 -- Nous utilisons le langage des chemins de ¨luadraw pour
--- construire l'arrière de la demi-sphère : ''"ca"'' sert
--- à tracer des arcs de cercle. Par exemple ''O, V, R, 1,
--- -vecK, "ca"'' indique les ¨params suivants.
+-- construire l'arrière de la demi-sphère : ''"ca"'' sert à tracer
+-- des arcs de cercle.
+-- Par exemple ''O, right_section_P, R, 1, -vecK, "ca"'' indique
+-- les ¨params suivants.
 --
 --     * ''O'' est le centre et ''R'' le rayon.
 --
---     * On part du dernier point, soit ''U'', en allant
---     vers ''V'' via le sens direct (codé par ''1'').
+--     * On part du dernier point du tracé, soit ''left_section_P''
+--     dans notre cas, en allant vers ''right_section_P'' via le
+--     sens direct (codé par ''1'').
 --
 --     * Nous devons indiquer que ''-vecK'' est le vecteur
---     normal au plan du cercle, car ''U'', ''O'' et ''V''
---     sont alignés.
+--     normal au plan du cercle, car ''left_section_P'', ''O'' et
+--     ''right_section_P'' sont alignés.
 ------
 graphview:Dpath3d(
   {
-    U,                                  -- Départ du chemin
-    O, V, R, 1, -vecK, "ca",            -- Plan du fond.
-    O, U, R, 1, graphview.Normal, "ca"  -- Section verticale.
+-- Départ du chemin.
+    left_section_P,
+-- Plan du fond.
+    O, right_section_P, R, 1, -vecK, "ca",
+-- Section verticale.
+    O, left_section_P, R, 1, graphview.Normal, "ca"
   },
   "fill = " .. outside_col .. "!30"
 )
@@ -245,9 +252,9 @@ graphview:Dpath3d(
 -- en avant.
 ------
     {
-      U,
-      O, V, R, 1, vecK, "ca",
-      O, U, R, 1, graphview.Normal, "ca"
+      left_section_P,
+      O, right_section_P, R, 1, vecK, "ca",
+      O, left_section_P, R, 1, graphview.Normal, "ca"
     },
 ------
 -- Gestion du trou formé par la cylindre.

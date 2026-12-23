@@ -37,19 +37,18 @@ local graphview = ld.graph3d:new{
   bbox    = false
 }
 
-local sin  = math.sin
-local cos  = math.cos
-local sqrt = math.sqrt
-local pi   = math.pi
-
-local O = O
 local R = 4
-
 local r = R / 2
+
 local A = r * vecJ
 
 local outside_col = "Crimson"
 local inside_col  = "ForestGreen"
+
+local sin  = math.sin
+local cos  = math.cos
+local sqrt = math.sqrt
+local pi   = math.pi
 
 ------
 -- Nous partons d'un cylindre de révolution.
@@ -80,13 +79,14 @@ cyl = ld.cutpoly(cyl, {O, vecK})
 
 local cyl_visible, cyl_hidden = graphview:Classifyfacet(cyl)
 
-local U = O - R*graphview:ScreenX()
-local V = O + R*graphview:ScreenX()
+local left_section_P  = O - R*graphview:ScreenX()
+local right_section_P = O + R*graphview:ScreenX()
 
 graphview:Dpath3d(
   {
-    U, O, V, R, 1, -vecK, "ca",
-    O, U, R, 1, graphview.Normal, "ca"
+    left_section_P,
+    O, right_section_P, R, 1, -vecK, "ca",
+    O, left_section_P, R, 1, graphview.Normal, "ca"
   },
   "fill = " .. outside_col .. "!30"
 )
@@ -114,8 +114,9 @@ table.insert(cyl_border, "l")
 graphview:Dpath3d(
   ld.concat(
     {
-      U, O, V, R, 1, vecK, "ca",
-      O, U, R, 1, graphview.Normal, "ca"
+      left_section_P,
+      O, right_section_P, R, 1, vecK, "ca",
+      O, left_section_P, R, 1, graphview.Normal, "ca"
     },
     cyl_border
   ),
