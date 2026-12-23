@@ -1,0 +1,9 @@
+this::
+    date = 2026-12-23
+
+
+=========================
+Avec des plans de \coords
+=========================
+
+Pour cette \1ere version, nous utilisons une boîte graduée afin de visualiser la méthode de construction. Les recettes suivantes affineront le rendu pour un résultat plus plaisant.

@@ -1,0 +1,9 @@
+this::
+    date = 2026-12-23
+
+
+====================
+Version "artistique"
+====================
+
+Cette recette affine le rendu précédent en ajoutant une base et un support d'éclairage.

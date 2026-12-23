@@ -29,10 +29,12 @@ local polyext = require 'luadraw_polyhedrons'
 
 local ld = luadraw
 
-local M    = ld.pt3d.M
+local M = ld.pt3d.M
+
 local vecK = ld.pt3d.vecK
 
-local z0    = -3
+local z0 = -3
+
 local light = M(-5, -5, 3.5)
 
 local center = M(-1, -1, -1)
@@ -55,16 +57,19 @@ local graphview = ld.graph3d:new{
 
 graphview:Linewidth(12)
 
-local C = polyext.cube(center, M(-1, -0.5, z0 + .2))
+local cube = polyext.cube(center, M(-1, -0.5, z0 + .2))
 
 local shadow = ld.cvx_hull3d(
-  ld.ftransform3d(C.vertices, proj)
+  ld.ftransform3d(cube.vertices, proj)
 )[1]
 
 local beam = ld.pyramid(ld.reverse(shadow), light, true)
 
 local beamVisible, beamHidden = graphview:Classifyfacet(beam)
 
+------
+-- Ajoutons un sol.
+------
 graphview:Dfacet(
   graphview:Plane2facet({z0*vecK, vecK}),
   {
@@ -73,8 +78,14 @@ graphview:Dfacet(
   }
 )
 
+------
+-- Ajoutons un support d'éclairage.
+------
 graphview:Dseg3d({M(-5, -5, z0), light})
 
+------
+-- Rien de neuf dans le code qui suit.
+------
 graphview:Dballdots3d(light, "Yellow", 2)
 
 graphview:Dpolyline3d(
@@ -93,7 +104,7 @@ graphview:Dfacet(
 )
 
 graphview:Dpoly(
-  C,
+  cube,
   {
     color = "cyan",
     mode  = ld.mShadedHidden

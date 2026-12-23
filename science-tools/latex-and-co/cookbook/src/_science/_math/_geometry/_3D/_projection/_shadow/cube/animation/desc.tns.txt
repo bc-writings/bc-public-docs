@@ -1,12 +1,12 @@
 this::
-    date = 2025-11-23
+    date = 2026-12-23
 
 
 ==============
 Version animée
 ==============
 
-Nous montrons ici comment autoriser la rotation du cube sous forme d'animation dans un \pdf dynamique.
+Nous montrons ici comment faire tourner le cube dans un \pdf dynamique.
 
 
 caution::

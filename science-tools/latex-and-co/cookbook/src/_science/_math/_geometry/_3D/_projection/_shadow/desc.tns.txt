@@ -3,5 +3,5 @@ Ombre d'un solide
 =================
 
 content::
-    - cube/\desc     ????
+    - cube/\desc
     - sphere/\desc   ??
