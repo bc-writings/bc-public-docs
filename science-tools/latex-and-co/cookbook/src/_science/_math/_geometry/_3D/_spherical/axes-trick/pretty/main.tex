@@ -42,9 +42,8 @@ local vecK = ld.pt3d.vecK
 
 local R = 3
 
-local triangle_col = "brown"
-local edge_col     = "ForestGreen"
-local axe_col      = "blue"
+local equator_col = "ForestGreen"
+local axe_col     = "blue"
 
 local graphview = ld.graph3d:new{
   window  = {-R - 1.5, R + 1.5, -R - 1.5, R + 1.5},
@@ -60,15 +59,10 @@ ld.Hiddenlinestyle = "dashed"
 
 arrowBstyle = "-stealth"
 
-graphview:Define_sphere({center = O, radius = R})
-
-local N, A, B = sM(90, 0), sM(-50, 60), sM(-10, 60)
-
-graphview:DSfacet(
-  {N, A, B},
+graphview:Define_sphere(
   {
-    fill        = triangle_col,
-    fillopacity = 0.6
+    center = O,
+    radius = R
   }
 )
 
@@ -103,8 +97,8 @@ graphview:DSpolyline(
 )
 
 graphview:DScircle(
-  {O, vecK},       -- Plan du grand cercle.
-  {color = edge_col}
+  {O, vecK},             -- Plan du grand cercle.
+  {color = equator_col}
 )
 
 graphview:Dspherical()

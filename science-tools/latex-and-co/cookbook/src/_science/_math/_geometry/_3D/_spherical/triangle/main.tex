@@ -44,15 +44,22 @@ local M = ld.pt3d.M
 
 local sM = ld.sM
 
-local vecI = ld.pt3d.vecI
-local vecJ = ld.pt3d.vecJ
 local vecK = ld.pt3d.vecK
+
+------
+-- ¨Params géométriques.
+------
+local R = 3
+
+------
+-- Design coloré.
+------
+local triangle_col = "brown"
+local equator_col  = "ForestGreen"
 
 ------
 -- ¨Def de la zone graphique.
 ------
-local O, R = O, 3
-
 local graphview = ld.graph3d:new{
   window  = {-R - 1, R + 1, -R - 1, R + 1},
   viewdir = {25, 70},
@@ -71,29 +78,41 @@ ld.Hiddenlinestyle = "dashed"
 ------
 -- Nos ¨objs de ¨geo sphérique.
 ------
-graphview:Define_sphere({center = O, radius = R})
+graphview:Define_sphere(
+  {
+    center = O,
+    radius = R
+  }
+)
 
 local N = sM(90, 0)
 
-graphview:Define_sphere({center = O, radius = R})
-
-local A, B = sM(-50, 60), sM(-10, 60)
-local C, D = sM(50, 70) , sM(170, 70)
+local A = sM(-50, 60)
+local B = sM(-10, 60)
+local C = sM(50, 70)
+local D = sM(170, 70)
+local E = sM(70, 20)
 
 graphview:DSfacet(
   {N, A, B},
-  {fill = "brown", fillopacity = 0.6}
+  {
+    fill       = triangle_col,
+    fillopacity = 0.6
+  }
 )
 
 graphview:DSfacet(
-  {N, C, D},
-  {fill = "brown", fillopacity = 0.6}
+  {C, D, E},
+  {
+    fill        = triangle_col,
+    fillopacity = 0.6
+  }
 )
 
 -- Équateur.
 graphview:DScircle(
-  {O, vecK},       -- Plan du grand cercle.
-  {color = "red"}
+  {O, vecK},             -- Plan du grand cercle.
+  {color = equator_col}
 )
 
 -- Tracé dans notre ¨geo sphérique.
@@ -102,15 +121,18 @@ graphview:Dspherical()
 ------
 -- Ajout de points.
 ------
+graphview:Ddots3d({O})
+
 graphview:Dlabel3d(
 -- Points "cardinaux".
-  "$N$", N, {pos = "S"},
   "$O$", O, {pos = "S"},
+  "$N$", N, {pos = "E"},
 -- Points de l'exemple.
   "$A$", A, {pos = "S"},
   "$B$", B, {},
-  "$C$", C, {pos = "E"},
-  "$D$", D, {pos = "S"}
+  "$C$", C, {},
+  "$D$", D, {},
+  "$E$", E, {pos = "W"}
 )
 
 ------

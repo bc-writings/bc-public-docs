@@ -56,9 +56,9 @@ local R = 4
 ------
 -- Design coloré.
 ------
-local sphere_col = "brown"
-local edge_col_1 = "blue"
-local edge_col_2 = "ForestGreen"
+local sphere_col   = "brown"
+local equator_col  = "ForestGreen"
+local meridian_col = "blue"
 
 ------
 -- ¨Def de la zone graphique.
@@ -95,12 +95,12 @@ local plane = {O, ld.pt3d.prod(A, B)}
 
 graphview:DScircle(
   plane,
-  {color =edge_col_1}
+  {color = meridian_col}
 )
 
 graphview:DScircle(
   {O, vecK},
-  {color = edge_col_2}
+  {color = equator_col}
 )
 
 graphview:Dspherical()

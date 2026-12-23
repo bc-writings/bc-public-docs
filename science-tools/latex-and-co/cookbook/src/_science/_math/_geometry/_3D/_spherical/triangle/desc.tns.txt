@@ -1,0 +1,9 @@
+this::
+    date = 2026-12-23
+
+
+====================
+Triangles sphériques
+====================
+
+Tout est simple grâce à la méthode lua::''DSfacet''.

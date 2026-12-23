@@ -56,9 +56,8 @@ local R = 3
 ------
 -- Design coloré.
 ------
-local triangle_col = "brown"
-local edge_col     = "ForestGreen"
-local axe_col      = "blue"
+local equator_col = "ForestGreen"
+local axe_col     = "blue"
 
 ------
 -- ¨Def de la zone graphique.
@@ -83,17 +82,10 @@ arrowBstyle = "-stealth"
 ------
 -- Nos ¨objs de ¨geo sphérique.
 ------
-graphview:Define_sphere({center = O, radius = R})
-
-local N = sM(90, 0)
-local A = sM(-50, 60)
-local B = sM(-10, 60)
-
-graphview:DSfacet(
-  {N, A, B},
+graphview:Define_sphere(
   {
-    fill        = triangle_col,
-    fillopacity = 0.6
+    center = O,
+    radius = R
   }
 )
 
@@ -109,13 +101,17 @@ graphview:DSpolyline(
     {O, O + y_vect},  -- c'est plus correct.
     {O, O + z_vect}
   },
-  {arrows = 1, width = 6, color = "blue"}
+  {
+    arrows = 1,
+    width  = 6,
+    color  = axe_col
+  }
 )
 
 -- Équateur.
 graphview:DScircle(
   {O, vecK},          -- Plan du grand cercle.
-  {color = edge_col}
+  {color = equator_col}
 )
 
 -- Tracé dans notre ¨geo sphérique.
