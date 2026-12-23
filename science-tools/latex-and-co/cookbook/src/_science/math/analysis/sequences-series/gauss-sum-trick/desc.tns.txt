@@ -11,7 +11,7 @@ Nous allons voir comment décorer une somme d'entiers en progression arithmétiq
 pdf::
     ---
     title = Rendu souhaité.
-    path  = - auto-l3/main.pdf
+    path  = auto-l3/main.pdf
     ---
 
 

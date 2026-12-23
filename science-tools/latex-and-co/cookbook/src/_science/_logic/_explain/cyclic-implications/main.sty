@@ -10,8 +10,12 @@
 \usepackage{amsmath}
 
 %%%
-% Le \pack ''enumitem'' est utilisé pour créer un \env dédié
-% aux \props équivalentes.
+% Le \pack ''enumitem'' sert à définir un \env dédié aux \props
+% équivalentes.
+%
+%
+% note::
+%     Ceci est un choix sémantique, pas une contrainte technique.
 %%%
 \usepackage{enumitem}
 
@@ -30,18 +34,26 @@
 %     #1: cet \arg permet de savoir si la version étoilée est
 %         utilisée, ou non.
 %
-%     #2: l'étiquette pour la propriété initiale de l'implication.
+%     #2: une étiquette donnée à la main, ou une \ref, pour la
+%         propriété initiale de l'implication.
 %
-%     #3: l'étiquette pour la propriété final de l'implication.
+%     #3: une étiquette donnée à la main, ou une \ref, pour la
+%         propriété finale de l'implication.
+%
+%     :action: affiche l'en-tête d'implication en gras.
+%         La version étoilée utilise les étiquettes telles
+%         quelles, entre parenthèses ; sinon, ''\ref'' résout
+%         chaque étiquette.
 %
 %
 % note::
 %     Rappelons que pour les \cmds imbriquées, il faut doubler
-%     le \nbre de ''#'' pour utiliser un \arg.
-%     Ceci permet de différencier les \args "au-dessus" d'une
-%     \cmd imbriquée de ceux qui lui sont propres.
+%     le \nbre de ''#'' pour utiliser un \arg. Ceci permet de
+%     différencier les \args "au-dessus" d'une \cmd imbriquée
+%     de ceux qui lui sont propres.
 %%%
 \NewDocumentCommand{ \proofimpl }{ s m m }{%
+% Le groupe sert à cisconscrire l'usage de ''\boldmath''.
   \bgroup
     \IfBooleanTF{#1}{%
       \newcommand{\@@ref@@}[1]{(##1)}%

@@ -21,8 +21,8 @@ lua::
 
 lua::
     ---
-    title = Sortie souhaitée
-    file  = - coroutine/main.lua
+    title  = Sortie souhaitée
+    file   = coroutine/main.lua
     output = yes
     code   = no
     ---

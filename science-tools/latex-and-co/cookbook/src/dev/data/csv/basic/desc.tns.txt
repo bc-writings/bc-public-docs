@@ -11,7 +11,7 @@ Considérons le fichier \csv suivant.
 csv::
     ---
     title = Les données brutes.
-    path  = - data.csv
+    path  = data.csv
     ---
 
 
@@ -20,7 +20,7 @@ Nous allons voir comment utiliser ce fichier \csv afin de produire le résultat 
 pdf::
     ---
     title = Rendu souhaité
-    path  = - main-1-table.pdf
+    path  = main-1-table.pdf
     ---
 
 
@@ -30,7 +30,7 @@ Le choix \tech retenu est de lire complètement le fichier \csv en stockant les 
 pdf::
     ---
     title = Extraire des données
-    path  = - main-2-extract.pdf
+    path  = main-2-extract.pdf
     ---
 
 

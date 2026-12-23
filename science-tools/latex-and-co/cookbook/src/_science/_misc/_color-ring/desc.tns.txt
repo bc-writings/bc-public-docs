@@ -10,7 +10,7 @@ Il est parfois utile d'intégrer une "anneau dégradé" comme illustré ci-desso
 
 pdf::
     ---
-    file = - by-hand/main.pdf
+    file = by-hand/main.pdf
     ---
 
 

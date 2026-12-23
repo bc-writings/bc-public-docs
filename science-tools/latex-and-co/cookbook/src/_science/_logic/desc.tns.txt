@@ -3,5 +3,5 @@ Logique formelle
 ================
 
 content::
-    - explain/\desc          ????
+    - explain/\desc
     - step-calc/\desc        ??

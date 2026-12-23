@@ -15,7 +15,7 @@ Le format \wavefront permet de représenter des modèles \3d polyédriques à pa
 
 wavefront::
     ---
-    file = - models/icosahedron.obj
+    file = models/icosahedron.obj
     ---
 
 
