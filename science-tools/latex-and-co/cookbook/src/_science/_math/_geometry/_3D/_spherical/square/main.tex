@@ -34,28 +34,33 @@ dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
 
 \begin{document}
 
-\begin{luadraw*}{name = spherical-square-1}
+\begin{luadraw*}{name = spherical-square-2}
 require 'luadraw_spherical'
 
 local ld = luadraw
 
 local O = ld.pt3d.Origin
-local M      = ld.pt3d.M
+local M = ld.pt3d.M
 
 local sM = ld.sM
 
-local vecI = ld.pt3d.vecI
-local vecJ = ld.pt3d.vecJ
-local vecK = ld.pt3d.vecK
+------
+-- ¨Params géométriques.
+------
+local R = 5
+
+------
+-- Design coloré.
+------
+local square_col = "brown"
+local circle_col = "ForestGreen"
 
 ------
 -- ¨Def de la zone graphique.
 ------
-local O, R = O, 5
-
 local graphview = ld.graph3d:new{
   window  = {-R - 1, R + 1, -R - 1, R + 1},
-  viewdir = {190, 75},
+  viewdir = {80, 65},
   size    = {10, 10},
   bbox    = false
 }
@@ -68,42 +73,51 @@ graphview:Linewidth(6)
 ld.Hiddenlines     = true
 ld.Hiddenlinestyle = "dashed"
 
-arrowBstyle = "-stealth"
-
 ------
 -- Nos ¨objs de ¨geo sphérique.
 ------
-graphview:Define_sphere({center = O, radius = R})
+graphview:Define_sphere(
+  {
+    center = O,
+    radius = R
+  }
+)
 
-local A, B = M(3, -4, 0), M(3, 0, -4)
-local C, D = M(3, 4, 0), M(3, 0, 4)
+local A = M(3, -4, 0)
+local B = M(3, 0, -4)
+local C = M(3, 4, 0)
+local D = M(3, 0, 4)
 
-local P = {A, ld.pt3d.prod(A - B, C - B)}
+local plane = {A, ld.pt3d.prod(A - B, C - B)}
 
 graphview:DSfacet(
   {A, B, C, D},
-  {fill = "brown", fillopacity = 0.6, color = "blue"}
+  {
+    fill        = square_col,
+    fillopacity = 0.6
+  }
 )
 
 graphview:DScircle(
-  P,
-  {color = "red"}
+  plane,
+  {color = circle_col}
 )
 
--- Tracé dans notre ¨geo sphérique.
 graphview:Dspherical()
 
 ------
 -- Ajout de points.
 ------
+graphview:Ddots3d({O})
+
 graphview:Dlabel3d(
 -- Origine.
   "$O$", O, {pos = "S"},
 -- Points de l'exemple.
   "$A$", A, {pos = "W"},
-  "$B$", B, {},
-  "$C$", C, {pos = "W"},
-  "$D$", D, {pos = "S"}
+  "$B$", B, {pos = "S"},
+  "$C$", C, {pos = "E"},
+  "$D$", D, {}
 )
 
 ------

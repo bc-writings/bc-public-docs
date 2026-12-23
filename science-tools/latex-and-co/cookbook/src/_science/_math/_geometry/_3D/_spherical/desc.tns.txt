@@ -6,5 +6,5 @@ content::
     - axes-trick/\desc
     - circle/\desc
     - triangle/\desc
-    - square/\desc                    ????
+    - square/\desc
     - circum-circle-sphere/\desc      ??
