@@ -40,7 +40,7 @@ require 'luadraw_spherical'
 local ld = luadraw
 
 local O = ld.pt3d.Origin
-local M      = ld.pt3d.M
+local M = ld.pt3d.M
 
 local sM = ld.sM
 
@@ -49,10 +49,20 @@ local vecJ = ld.pt3d.vecJ
 local vecK = ld.pt3d.vecK
 
 ------
+-- ¨Params géométriques.
+------
+local R = 4
+
+------
+-- Design coloré.
+------
+local sphere_col = "brown"
+local edge_col_1 = "blue"
+local edge_col_2 = "ForestGreen"
+
+------
 -- ¨Def de la zone graphique.
 ------
-local O, R = O, 4
-
 local graphview = ld.graph3d:new{
   window  = {-R - 1, R + 1, -R - 1, R + 1},
   viewdir = {15, 70},
@@ -71,20 +81,26 @@ ld.Hiddenlinestyle = "dashed"
 ------
 -- Nos ¨objs de ¨geo sphérique.
 ------
-graphview:Define_sphere({center = O, radius = R})
+graphview:Define_sphere(
+  {
+    center = O,
+    radius = R
+  }
+)
 
 local A = sM(-30, 20)
 local B = sM(0, 90)
-local P = {O, ld.pt3d.prod(A, B)}
+
+local plane = {O, ld.pt3d.prod(A, B)}
 
 graphview:DScircle(
-  P,
-  {color = "blue"}
+  plane,
+  {color =edge_col_1}
 )
 
 graphview:DScircle(
   {O, vecK},
-  {color = "green"}
+  {color = edge_col_2}
 )
 
 graphview:Dspherical()

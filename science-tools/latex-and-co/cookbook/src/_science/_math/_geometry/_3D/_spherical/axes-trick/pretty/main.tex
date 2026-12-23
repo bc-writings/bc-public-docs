@@ -4,20 +4,12 @@
 
 %%%
 % src::
-%     url = https://tex.stackexchange.com/a/751717/6880
+%     url = https://github.com/pfradin/luadraw/discussions/110#discussioncomment-14559937
 %%%
 
 \documentclass[border = 3pt]{standalone}
 
-%%%
-% Des couleurs faciles d'emploi via le package \xcolor.
-%%%
 \usepackage[svgnames]{xcolor}
-
-%%%
-% La bibliothèque \luadraw allie une facilité d’utilisation
-% à un rendu particulièrement soigné.
-%%%
 \usepackage[3d]{luadraw}
 
 % dev:
@@ -34,13 +26,13 @@ dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
 
 \begin{document}
 
-\begin{luadraw*}{name = spherical-default-axes}
+\begin{luadraw*}{name = spherical-pretty-axes}
 require 'luadraw_spherical'
 
 local ld = luadraw
 
 local O = ld.pt3d.Origin
-local M      = ld.pt3d.M
+local M = ld.pt3d.M
 
 local sM = ld.sM
 
@@ -48,10 +40,11 @@ local vecI = ld.pt3d.vecI
 local vecJ = ld.pt3d.vecJ
 local vecK = ld.pt3d.vecK
 
-------
--- ¨Def de la zone graphique.
-------
-local O, R = O, 3
+local R = 3
+
+local triangle_col = "brown"
+local edge_col     = "ForestGreen"
+local axe_col      = "blue"
 
 local graphview = ld.graph3d:new{
   window  = {-R - 1.5, R + 1.5, -R - 1.5, R + 1.5},
@@ -60,9 +53,6 @@ local graphview = ld.graph3d:new{
   bbox    = false
 }
 
-------
--- Réglages liés aux lignes et aux flèches.
-------
 graphview:Linewidth(6)
 
 ld.Hiddenlines     = true
@@ -70,45 +60,55 @@ ld.Hiddenlinestyle = "dashed"
 
 arrowBstyle = "-stealth"
 
-------
--- Nos ¨objs de ¨geo sphérique.
-------
 graphview:Define_sphere({center = O, radius = R})
 
 local N, A, B = sM(90, 0), sM(-50, 60), sM(-10, 60)
 
 graphview:DSfacet(
   {N, A, B},
-  {fill = "brown", fillopacity = 0.6}
+  {
+    fill        = triangle_col,
+    fillopacity = 0.6
+  }
 )
 
--- Axes.
-local k      = R + 1     -- "Taille" des axes.
-local x_vect = k * vecI
-local y_vect = k * vecJ
-local z_vect = k * vecK
+------
+-- ''vect_2d'' est la projection de ''vect_3D'' dans le plan de
+-- la vue. Le reste du code est opérationnel, car le rayon fourni
+-- à ''Define_sphere'' est celui du dessin en ¨2D, et une ¨proj
+-- paralèle conserve les rapports de ¨long directionnelles.
+------
+local function build_axe_vect(ray, vect_3d)
+  local vect_2d = graphview:Proj3d(vect_3d)
+  local k       = (ray + 1) / ld.cpx.abs(vect_2d)
+
+  return k * vect_3d
+end
+
+local x_vect = build_axe_vect(R, vecI)
+local y_vect = build_axe_vect(R, vecJ)
+local z_vect = build_axe_vect(R, vecK)
 
 graphview:DSpolyline(
   {
-    {O, O + x_vect},  -- O inutiles, mais mathématiquement
-    {O, O + y_vect},  -- c'est plus correct.
+    {O, O + x_vect},
+    {O, O + y_vect},
     {O, O + z_vect}
   },
-  {arrows = 1, width = 6, color = "blue"}
+  {
+    arrows = 1,
+    width  = 6,
+    color  = axe_col
+  }
 )
 
--- Équateur.
 graphview:DScircle(
   {O, vecK},       -- Plan du grand cercle.
-  {color = "red"}
+  {color = edge_col}
 )
 
--- Tracé dans notre ¨geo sphérique.
 graphview:Dspherical()
 
-------
--- Ajout de points.
-------
 graphview:Dlabel3d(
 -- Nos axes.
   "$O$", O, {pos = "S"},
@@ -117,13 +117,10 @@ graphview:Dlabel3d(
   "$z$", z_vect, {pos = "N"},
 -- Points de l'exemple.
   "$A$", A, {pos = "S"},
-  "$B$", B, {},           -- Même position que A.
+  "$B$", B, {},
   "$N$", N, {pos = "E"}
 )
 
-------
--- Montrons le résultat de notre oeuvre.
-------
 graphview:Show()
 \end{luadraw*}
 
