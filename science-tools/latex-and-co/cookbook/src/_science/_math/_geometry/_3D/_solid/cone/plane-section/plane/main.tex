@@ -29,10 +29,11 @@ dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
 \begin{luadraw*}{name = parabola-section}
 local ld = luadraw
 
-local Origin = ld.pt3d.Origin
-local M      = ld.pt3d.M
-local vecJ   = ld.pt3d.vecJ
-local vecK   = ld.pt3d.vecK
+local O = ld.pt3d.Origin
+local M = ld.pt3d.M
+
+local vecJ = ld.pt3d.vecJ
+local vecK = ld.pt3d.vecK
 
 ------
 -- Quelques variables bien nommées pour un usage local.
@@ -47,7 +48,7 @@ local vect_in_plane = 3*vecJ + cone_up_vect
 local pdim_1        = 12
 local pdim_2        = 9
 
-local width_line       =  9
+local width_line =  9
 
 local side_col    = "black"
 local section_col = "red"
@@ -108,13 +109,13 @@ ld.Hiddenlinestyle = "dashed"
 --     est inutile de calculer son "couvercle".
 ------
 local cone_up = ld.cone(
-  Origin, cone_up_vect, radius,
+  O, cone_up_vect, radius,
   nb_facets,
   true
 )
 
 local cone_down = ld.cone(
-  Origin, -cone_up_vect, radius,
+  O, -cone_up_vect, radius,
   nb_facets,
   true
 )
@@ -205,7 +206,7 @@ save_step()
 -- Le cône au-dessus.
 ------
 graphview:Dcone(
-  Origin, cone_up_vect, 3,
+  O, cone_up_vect, 3,
   {color = cone_upon_all_col}
 )
 
@@ -246,7 +247,7 @@ save_step()
 -- Ajout à la main du bord caché du cône du bas.
 ------
 graphview:Dcone(
-  Origin, -cone_up_vect, radius,
+  O, -cone_up_vect, radius,
   {edgestyle = ld.Hiddenlinestyle}
 )
 

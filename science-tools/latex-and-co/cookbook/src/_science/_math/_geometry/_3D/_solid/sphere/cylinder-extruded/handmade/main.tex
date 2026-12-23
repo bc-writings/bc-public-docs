@@ -41,8 +41,8 @@ local path_pattern = "show-steps/cylinder-extruded-into-half-sphere-step-"
 
 local ld = luadraw
 
-local Origin = ld.pt3d.Origin
-local M      = ld.pt3d.M
+local O = ld.pt3d.Origin
+local M = ld.pt3d.M
 
 local vecJ = ld.pt3d.vecJ
 local vecK = ld.pt3d.vecK
@@ -55,7 +55,7 @@ local cos  = math.cos
 local sqrt = math.sqrt
 local pi   = math.pi
 
-local O = Origin
+local O = O
 local R = 4
 
 local r = R / 2

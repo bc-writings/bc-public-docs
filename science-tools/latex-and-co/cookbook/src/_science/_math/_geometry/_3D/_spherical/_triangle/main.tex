@@ -39,8 +39,8 @@ require 'luadraw_spherical'
 
 local ld = luadraw
 
-local Origin = ld.pt3d.Origin
-local M      = ld.pt3d.M
+local O = ld.pt3d.Origin
+local M = ld.pt3d.M
 
 local sM = ld.sM
 
@@ -51,7 +51,7 @@ local vecK = ld.pt3d.vecK
 ------
 -- ¨Def de la zone graphique.
 ------
-local O, R = Origin, 3
+local O, R = O, 3
 
 local graphview = ld.graph3d:new{
   window  = {-R - 1, R + 1, -R - 1, R + 1},

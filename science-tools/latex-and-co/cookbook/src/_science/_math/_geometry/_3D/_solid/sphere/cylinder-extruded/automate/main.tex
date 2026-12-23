@@ -27,7 +27,7 @@ dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
 \begin{luadraw*}{name = cylinder-extruded-into-half-sphere}
 local ld = luadraw
 
-local Origin = ld.pt3d.Origin
+local O = ld.pt3d.Origin
 
 local vecJ = ld.pt3d.vecJ
 local vecK = ld.pt3d.vecK
@@ -42,7 +42,7 @@ local cos  = math.cos
 local sqrt = math.sqrt
 local pi   = math.pi
 
-local O = Origin
+local O = O
 local R = 4
 
 local r = R / 2

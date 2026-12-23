@@ -35,8 +35,8 @@ dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
 \begin{luadraw*}{name = cuboidal-surface}
 local ld = luadraw
 
-local Origin = ld.pt3d.Origin
-local M      = ld.pt3d.M
+local O = ld.pt3d.Origin
+local M = ld.pt3d.M
 
 local vecI = ld.pt3d.vecI
 local vecJ = ld.pt3d.vecJ
@@ -82,16 +82,16 @@ local facets = {}
 
 for j = 1, xdim do
   for k = 1, ydim do
-    local P = ld.parallelep(
-      Origin,
+    local box = ld.parallelep(
+      O,
       large*vecI, large*vecJ, surf_height(j, k)*vecK
     )
 
-    P = graphview:Classifyfacet(P)
+    box = graphview:Classifyfacet(box)
 
     ld.insert(
       facets,
-      ld.shift3d(P, (j - 1)*large*vecI + (k - 1)*large*vecJ)
+      ld.shift3d(box, (j - 1)*large*vecI + (k - 1)*large*vecJ)
     )
   end
 end

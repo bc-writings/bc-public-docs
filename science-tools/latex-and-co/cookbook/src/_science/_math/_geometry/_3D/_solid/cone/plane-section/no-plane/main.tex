@@ -43,8 +43,8 @@ dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
 \begin{luadraw*}{name = hyperbola-section}
 local ld = luadraw
 
-local Origin = ld.pt3d.Origin
-local M      = ld.pt3d.M
+local O = ld.pt3d.Origin
+local M = ld.pt3d.M
 
 local vecI = ld.pt3d.vecI
 local vecK = ld.pt3d.vecK
@@ -59,7 +59,8 @@ local nb_facets    = 60
 
 local plane = {M(1, 0, 0), vecI}
 
-local width_line  =  9
+local width_line =  9
+
 local section_col = "red"
 local cone_col    = "coneXCol"
 local side_col    = "sideXCol"
@@ -100,17 +101,17 @@ ld.Hiddenlinestyle = "dashed"
 --     "d'ouvrir" les cônes, ¨cad de les avoir sans base circulaire.
 ------
 local cone_up = ld.cone(
-  Origin,        -- Sommet du cone.
+  O,             -- Sommet du cone.
   cone_up_vect,  -- Vecteur directeur du demi-axe orienté du cône.
   radius,        -- Rayon du cône.
   nb_facets      -- ¨Nbre de facettes utilisés pour le tracé.
                  -- Ce ¨param agit sur le calcul de la section avec
-                 -- le plan : pour voir ce que cela signifie, changer
-                 -- `100` en `3`.
+                 -- le plan : pour voir ce que cela signifie,
+                 -- changer `100` en `3`.
 )
 
 local cone_down = ld.cone(
-  Origin,
+  O,
   -cone_up_vect, -- Cône pointant à l'opposé du précédent.
   radius,
   nb_facets
@@ -129,12 +130,12 @@ local section_2 = graphview:Intersection3d(cone_down, plane)
 -- via les ¨vars ''cone_up'' et ''cone_down''.
 ------
 graphview:Dcone(
-  Origin, cone_up_vect, radius,
+  O, cone_up_vect, radius,
   {color = cone_col}
 )
 
 graphview:Dcone(
-  Origin, -cone_up_vect, radius,
+  O, -cone_up_vect, radius,
   {color = cone_col}
 )
 

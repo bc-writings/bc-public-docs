@@ -35,7 +35,7 @@ dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
 \begin{luadraw*}{name = gather-2-cylinders}
 local ld = luadraw
 
-local Origin = ld.pt3d.Origin
+local O = ld.pt3d.Origin
 
 local vecI = ld.pt3d.vecI
 local vecJ = ld.pt3d.vecJ
@@ -54,34 +54,34 @@ local graphview = ld.graph3d:new{
 ------
 -- Construction de notre solide.
 ------
-local C1 = ld.cylinder(
-  Origin,  -- Centre d'une base du cylindre.
+local cyl_1 = ld.cylinder(
+  O,       -- Centre d'une base du cylindre.
   1,       -- Rayon de la base du cylindre.
-  3*vecI,  -- ''Origin + 3*vecI'' est le centre de l'autre base.
+  3*vecI,  -- ''O + 3*vecI'' est le centre de l'autre base.
   100,     -- Nombre de facettes latérales.
   true     -- On veut un cylindre ouvert.
 )
 
-local C2 = ld.cylinder(Origin, 1, 3*vecJ, 100, true)
+local cyl_2 = ld.cylinder(O, 1, 3*vecJ, 100, true)
 
 -- Demi-cylindres.
-C1 = ld.cutpoly(
-  C1,              -- Polyèdre à découper.
-  {Origin, vecJ},  -- Plan de coupe.
-  true             -- La section est renvoyée en plus des deux
-                   -- polyèdres de part et d'autre du plan de
-                   -- coupe.
+cyl_1 = ld.cutpoly(
+  cyl_1,      -- Polyèdre à découper.
+  {O, vecJ},  -- Plan de coupe.
+  true        -- La section est renvoyée en plus des deux
+              -- polyèdres de part et d'autre du plan de
+              -- coupe.
 )
 
-C2 = ld.cutpoly(C2, {Origin, vecI}, true)
+cyl_2 = ld.cutpoly(cyl_2, {O, vecI}, true)
 
 -- Quart de cylindres.
-C1 = ld.cutpoly(C1, {Origin, vecK}, true)
-C2 = ld.cutpoly(C2, {Origin, vecK}, true)
+cyl_1 = ld.cutpoly(cyl_1, {O, vecK}, true)
+cyl_2 = ld.cutpoly(cyl_2, {O, vecK}, true)
 
 -- Cylindres biseautés.
-C1 = ld.cutpoly(C1, {Origin, vecI-vecJ})
-C2 = ld.cutpoly(C2, {Origin, -vecI+vecJ})
+cyl_1 = ld.cutpoly(cyl_1, {O, vecI-vecJ})
+cyl_2 = ld.cutpoly(cyl_2, {O, -vecI+vecJ})
 
 ------
 -- Tracé de notre solide.
@@ -90,26 +90,26 @@ C2 = ld.cutpoly(C2, {Origin, -vecI+vecJ})
 -- note::
 --     ''addWall'' permet de limiter les calculs effectués en
 --     indiquant à ¨luadraw de ne considérer que les demi-espaces
---     défini par ''{Origin, -vecI+vecJ}'', un plan correspondant
+--     défini par ''{O, -vecI+vecJ}'', un plan correspondant
 --     à la jonction des demi-cylindres.
 ------
 graphview:Dscene3d(
-  graphview:addWall({Origin, -vecI+vecJ}),
+  graphview:addWall({O, -vecI+vecJ}),
   graphview:addPoly(
-    C1,
+    cyl_1,
     {color = "LightBlue"}
   ),
   graphview:addPoly(
-    C2,
+    cyl_2,
     {color = "LightBlue"}
   ),
   graphview:addPolyline(
     ld.concat(
-      ld.border(C1),
-      ld.border(C2)
+      ld.border(cyl_1),
+      ld.border(cyl_2)
     )
   ),
-  graphview:addAxes(Origin, {arrows = 1})
+  graphview:addAxes(O, {arrows = 1})
 )
 
 ------

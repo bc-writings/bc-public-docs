@@ -37,8 +37,8 @@ dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
 \begin{luadraw*}{name = mesh-cone-1}
 local ld = luadraw
 
-local Origin = ld.pt3d.Origin
-local M      = ld.pt3d.M
+local O = ld.pt3d.Origin
+local M = ld.pt3d.M
 
 local vecI = ld.pt3d.vecI
 local vecJ = ld.pt3d.vecJ
@@ -90,7 +90,7 @@ local graphview = ld.graph3d:new{
 --     1) ''genecurve, tmin, tmax'' indique d'employer le graphe
 --     de la courbe paramétrique pour `t \in [tmin .. tmax]'.
 --
---     1) Vient ensuite ''{Origin, -vecI}'' qui définit l'axe de
+--     1) Vient ensuite ''{O, -vecI}'' qui définit l'axe de
 --     rotation via un point et un vecteur de l'espace. Le signe
 --     moins présent ici n'est pas une faute de frappe, il permet
 --     d'indiquer l'intérieur de la surface.
@@ -108,7 +108,7 @@ local graphview = ld.graph3d:new{
 ------
 local cone = ld.rotcurve(
   genecurve, tmin, tmax,
-  {Origin, -vecI},
+  {O, -vecI},
   0, 360,
   {
     grid = {25, 36}
@@ -139,8 +139,8 @@ graphview:Show()
 \begin{luadraw*}{name = mesh-cone-2}
 local ld = luadraw
 
-local Origin = ld.pt3d.Origin
-local M      = ld.pt3d.M
+local O = ld.pt3d.Origin
+local M = ld.pt3d.M
 
 local vecI = ld.pt3d.vecI
 local vecJ = ld.pt3d.vecJ
@@ -188,7 +188,7 @@ local graphview = ld.graph3d:new{
 ------
 local cone = ld.rotcurve(
   genecurve, tmin, tmax,
-  {Origin, -vecI},
+  {O, -vecI},
   0, 360,
   {grid = {25, 36}}
 )

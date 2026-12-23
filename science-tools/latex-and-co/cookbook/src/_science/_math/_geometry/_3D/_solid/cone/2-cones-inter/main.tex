@@ -30,20 +30,20 @@ dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
 \begin{luadraw*}{name = 2-cones-inter}
 local ld = luadraw
 
-local Origin = ld.pt3d.Origin
-local M      = ld.pt3d.M
+local O = ld.pt3d.Origin
+local M = ld.pt3d.M
 
 local vecK = ld.pt3d.vecK
 
 ------
 -- Les éléments graphiques de base.
 ------
-local O     = Origin
-local r1, h = 2, 4
-local r2    = r1/2
-local T     = M(r2, 0, 0)
+local h  = 4
+local r1 = 2
+local r2 = r1/2
+local T  = M(r2, 0, 0)
 
-local cone_1 = ld.cone(Origin, h*vecK, r1, 50, true)
+local cone_1 = ld.cone(O, h*vecK, r1, 50, true)
 local cone_2 = ld.cone(T, h*vecK, r2, 50, true)
 
 ------
@@ -109,7 +109,7 @@ graphview:Dscene3d(
 ------
 -- Pour voir les cercles supérieurs des silouhettes.
 ------
-graphview:Dcircle3d(Origin + h*vecK, r1, vecK)
+graphview:Dcircle3d(O + h*vecK, r1, vecK)
 graphview:Dcircle3d(T + h*vecK, r2, vecK)
 
 ------

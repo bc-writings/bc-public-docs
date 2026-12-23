@@ -30,8 +30,8 @@ dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
 \begin{luadraw*}{name = for-stacked-cubes}
 local ld = luadraw
 
-local Origin = ld.pt3d.Origin
-local M      = ld.pt3d.M
+local O = ld.pt3d.Origin
+local M = ld.pt3d.M
 
 local vecI = ld.pt3d.vecI
 local vecJ = ld.pt3d.vecJ
@@ -41,7 +41,7 @@ local vecK = ld.pt3d.vecK
 -- Préréglages.
 ------
 local h_max = 7
-local pal  = {"Teal", "LightBlue"}
+local pal   = {"Teal", "LightBlue"}
 
 ------
 -- ¨Def de la zone graphique.

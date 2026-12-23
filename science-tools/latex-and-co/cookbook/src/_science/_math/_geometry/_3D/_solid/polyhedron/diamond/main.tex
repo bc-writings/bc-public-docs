@@ -35,8 +35,8 @@ dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
 \begin{luadraw*}{name = diamond}
 local ld = luadraw
 
-local Origin = ld.pt3d.Origin
-local M      = ld.pt3d.M
+local O = ld.pt3d.Origin
+local M = ld.pt3d.M
 
 local vecI = ld.pt3d.vecI
 local vecJ = ld.pt3d.vecJ
@@ -50,27 +50,27 @@ local vecK = ld.pt3d.vecK
 --
 --     :return: une bipyramide centré à l'origine.
 ------
-local poly_diamond = function(
+local diamond = function(
   nb_sides,
   radius,
   height
 )
   local semi_height = height / 2
 
-  local L = {
+  local radius_line = {
     semi_height * vecK,
     M(radius, 0, 0),
     -semi_height * vecK
   }
 
-  local P = ld.rotline(
-    L,
-    {Origin, vecK},
+  local poly = ld.rotline(
+    radius_line,
+    {O, vecK},
     0, 360,
     {nbdots = nb_sides + 1}
   )
 
-  return ld.facet2poly(P)
+  return ld.facet2poly(poly)
 end
 
 ------
@@ -94,7 +94,7 @@ ld.Hiddenlinestyle = "dashed"
 -- Tracé d'un ¨1er diamant sans le bouger.
 ------
 graphview:Dpoly(
-  poly_diamond(9, 2, 3),
+  diamond(9, 2, 3),
   {
     mode  = ld.mFlatHidden,
     color = "orange"
@@ -107,9 +107,9 @@ graphview:Dpoly(
 graphview:Dpoly(
   ld.shift3d(
     ld.rotate3d(
-      poly_diamond(7, 1, 3),
+      diamond(7, 1, 3),
       - 25,
-      {Origin, vecI + vecJ}
+      {O, vecI + vecJ}
     ),
     vecI + 4*vecJ
   ),

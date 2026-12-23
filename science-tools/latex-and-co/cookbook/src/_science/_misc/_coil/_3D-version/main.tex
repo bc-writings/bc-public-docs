@@ -25,9 +25,10 @@
 \begin{luadraw*}{name = 3D-coil}
 local ld = luadraw
 
-local Origin = ld.pt3d.Origin
-local Mc     = ld.pt3d.Mc
-local vecK   = ld.pt3d.vecK
+local O  = ld.pt3d.Origin
+local Mc = ld.pt3d.Mc
+
+local vecK = ld.pt3d.vecK
 
 ------
 -- Nos ingrédients de base.
@@ -97,9 +98,9 @@ local helix = ld.parametric3d(
 ------
 local u = ld.pt3d.prod(vecK, graphview.Normal)
 
--- L'usage de ''Origin'' est juste là pour rendre le code plus
--- sémantique, autrement dit, l'usage de ''Origin'' est superflu.
-local A, B = Origin - vecK, Origin + vecK
+-- L'usage de ''O'' est juste là pour rendre le code plus
+-- sémantique, autrement dit, l'usage de ''O'' est superflu.
+local A, B = O - vecK, O + vecK
 local C    = B - u
 
 Vi, Hi = ld.cutpolyline3d(

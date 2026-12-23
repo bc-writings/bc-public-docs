@@ -32,11 +32,12 @@ dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
 \begin{luadraw*}{name = orthographic-prespective-by-default}
 local ld = luadraw
 
-local M      = ld.pt3d.M
-local Origin = ld.pt3d.Origin
-local vecI   = ld.pt3d.vecI
-local vecJ   = ld.pt3d.vecJ
-local vecK   = ld.pt3d.vecK
+local M = ld.pt3d.M
+local O = ld.pt3d.Origin
+
+local vecI = ld.pt3d.vecI
+local vecJ = ld.pt3d.vecJ
+local vecK = ld.pt3d.vecK
 
 ------
 -- ¨Def de la zone graphique sans aucun réglage du mode de rendu,
@@ -66,21 +67,21 @@ ld.Hiddenlinestyle = "dashed"
 ------
 -- Une boîte ouverte comme exemple.
 ------
-local P = ld.parallelep(
-  Origin,
+local box = ld.parallelep(
+  O,
   4*vecI, 6*vecJ, 1.5*vecK
 )
 
-table.remove(P.facets,2)
+table.remove(box.facets,2)
 
-P = ld.shift3d(
-  P,
-  - ld.pt3d.isobar3d(P.vertices)
+box = ld.shift3d(
+  box,
+  - ld.pt3d.isobar3d(box.vertices)
 )
 
 graphview:Dscene3d(
   graphview:addPoly(
-    P,
+    box,
     {
       edge      = true,
       hidden    = true,
@@ -90,11 +91,11 @@ graphview:Dscene3d(
     }
   ),
   graphview:addFacet(
-    ld.getfacet(P,1) ,
+    ld.getfacet(box,1) ,
     {color = "LightGray"}
   ),
   graphview:addAxes(
-    Origin,
+    O,
     {arrows = 1}
   )
 )

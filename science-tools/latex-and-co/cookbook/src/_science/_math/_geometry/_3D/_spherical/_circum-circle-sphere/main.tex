@@ -39,7 +39,7 @@ require 'luadraw_spherical'
 
 local ld = luadraw
 
-local Origin = ld.pt3d.Origin
+local O = ld.pt3d.Origin
 local M      = ld.pt3d.M
 
 local vecI = ld.pt3d.vecI
@@ -67,7 +67,7 @@ ld.Hiddenlinestyle = "dashed"
 ------
 -- Nos ¨objs de ¨geo sphérique.
 ------
-local O = Origin
+local O = O
 
 local A, B, C = M(3, 0, 0), M(0, 3, 0), M(0, 0, 3)
 

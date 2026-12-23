@@ -37,8 +37,8 @@ local poly = require "luadraw_polyhedrons"
 
 local ld = luadraw
 
-local Origin = ld.pt3d.Origin
-local M      = ld.pt3d.M
+local O = ld.pt3d.Origin
+local M = ld.pt3d.M
 
 local vecI = ld.pt3d.vecI
 local vecJ = ld.pt3d.vecJ
@@ -65,7 +65,7 @@ local graphview = ld.graph3d:new{
 local c = 5
 
 local cube = ld.parallelep(
-  Origin,
+  O,
   c*vecI, c*vecJ, c*vecK
 )
 
@@ -77,7 +77,7 @@ local shift_vect = -4.5*(vecJ + vecI)
 ------
 local octahedron_in_cube = ld.shift3d(
   poly.octahedron(
-    Origin,
+    O,
     (c / 2)*vecK  -- Ceci est un point, et non un vecteur!
   ),
   M(c, c, c) / 2  -- Ceci est un vecteur, et non un point!

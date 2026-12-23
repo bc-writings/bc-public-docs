@@ -24,11 +24,12 @@ dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
 \begin{luadraw*}{name = isometric-prespective}
 local ld = luadraw
 
-local M      = ld.pt3d.M
-local Origin = ld.pt3d.Origin
-local vecI   = ld.pt3d.vecI
-local vecJ   = ld.pt3d.vecJ
-local vecK   = ld.pt3d.vecK
+local M = ld.pt3d.M
+local O = ld.pt3d.Origin
+
+local vecI = ld.pt3d.vecI
+local vecJ = ld.pt3d.vecJ
+local vecK = ld.pt3d.vecK
 
 ------
 -- Ici, nous jouons plus finement avec le paramétrage de la
@@ -36,11 +37,11 @@ local vecK   = ld.pt3d.vecK
 --
 --     + lua::''67'', lua::''25'' et lua::''42'' sont les ¨coords
 --     sphériques de l'observateur relativement au repère avec
---     pour nouvelle origine lua::''NewOrigin''.
+--     pour nouvelle origine lua::''new_O''.
 --
---     + Le plan de projection passe par lua::''NewOrigin'' et
+--     + Le plan de projection passe par lua::''new_O'' et
 --     est orienté et dirigé par le vecteur directeur allant du
---     point lua::''NewOrigin'' à l'observateur.
+--     point lua::''new_O'' à l'observateur.
 --
 --
 -- note::
@@ -63,10 +64,10 @@ local vecK   = ld.pt3d.vecK
 --     celui des côtes `z` vers le bas, et celui des ordonnées
 --     `y` "sortant" du plan de la vue 2D.
 ------
-local NewOrigin = Origin + 4*vecK
+local new_O = O + 4*vecK
 
 local graphview = ld.graph3d:new{
-  viewdir = {"central", 67, 52, 42, NewOrigin},
+  viewdir = {"central", 67, 52, 42, new_O},
   window  = {-6, 6.5, -5, 5.5},
   size    = {10, 10},
   bbox    = false,
@@ -77,21 +78,21 @@ graphview:Linewidth(4)
 ld.Hiddenlines     = true
 ld.Hiddenlinestyle = "dashed"
 
-local P = ld.parallelep(
-  Origin,
+local box = ld.parallelep(
+  O,
   4*vecI, 6*vecJ, 1.5*vecK
 )
 
-table.remove(P.facets,2)
+table.remove(box.facets,2)
 
-P = ld.shift3d(
-  P,
-  - ld.pt3d.isobar3d(P.vertices)
+box = ld.shift3d(
+  box,
+  - ld.pt3d.isobar3d(box.vertices)
 )
 
 graphview:Dscene3d(
   graphview:addPoly(
-    P,
+    box,
     {
       edge      = true,
       hidden    = true,
@@ -101,11 +102,11 @@ graphview:Dscene3d(
     }
   ),
   graphview:addFacet(
-    ld.getfacet(P,1) ,
+    ld.getfacet(box,1) ,
     {color = "LightGray"}
   ),
   graphview:addAxes(
-    Origin,
+    O,
     {arrows = 1}
   )
 )

@@ -35,10 +35,11 @@ dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
 \begin{luadraw*}{name = 2-curves-1-plane}
 local ld = luadraw
 
-local Origin = ld.pt3d.Origin
-local vecI   = ld.pt3d.vecI
-local vecJ   = ld.pt3d.vecJ
-local vecK   = ld.pt3d.vecK
+local O = ld.pt3d.Origin
+
+local vecI = ld.pt3d.vecI
+local vecJ = ld.pt3d.vecJ
+local vecK = ld.pt3d.vecK
 
 local f = function(x)
   return 3*x^2 - 1
@@ -50,10 +51,10 @@ end
 
 ------
 -- note::
--- 	   Le choix `P : x + y + z - 4 = 0` permet d'avoir le bon
+-- 	   Le choix `plane : x + y + z - 4 = 0` permet d'avoir le bon
 --     vecteur normal utilisé après pour construire un prisme.
 ------
-local P = ld.planeEq(1, 1, 1, -4)
+local plane = ld.planeEq(1, 1, 1, -4)
 
 local graphview = ld.graph3d:new{
   window3d = {-2, 2, -2, 3, 0, 8},
@@ -80,19 +81,19 @@ local xOy_domain = ld.map(
 
 ------
 -- La nouveauté ici est l'emploi de la fonction ''ld.prism'' et
--- ''ld.cutfacet'' pour obtenir le domaine dans le plan `P`, et
+-- ''ld.cutfacet'' pour obtenir le domaine dans le plan `plane`, et
 -- la liste de faces latérales polygonales.
 --
 --
 -- note::
 -- 	   La variable ''_'' contient les facettes du "mauvais"
---     côte du demi-plan `P`.
+--     côte du demi-plan `plane`.
 ------
 local _ , lateral, domain_inside_P = ld.cutfacet(
   ld.poly2facet(
     ld.prism(xOy_domain, 8*vecK, true)
   ),
-  P
+  plane
 )
 
 
@@ -107,7 +108,7 @@ graphview:Filloptions("none")
 graphview:Linestyle("solid")
 
 graphview:Savematrix()
-  graphview:Setmatrix(graphview:Proj3d({Origin, vecI, vecJ}))
+  graphview:Setmatrix(graphview:Proj3d({O, vecI, vecJ}))
 
   graphview:Dcartesian(
     f,
@@ -143,7 +144,7 @@ graphview:Dpolyline3d(
 )
 
 graphview:Dpolyline3d(
-  graphview:Plane2facet(P),
+  graphview:Plane2facet(plane),
   true,
   "cyan"
 )

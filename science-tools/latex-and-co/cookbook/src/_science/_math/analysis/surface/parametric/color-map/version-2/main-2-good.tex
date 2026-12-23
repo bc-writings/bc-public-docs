@@ -42,9 +42,10 @@ local tanh = math.tanh
 -- Points et vecteurs utilisés pour compléter le tracé via
 -- des symétries.
 ------
-local Origin = ld.pt3d.Origin
-local vecJ   = ld.pt3d.vecJ
-local vecK   = ld.pt3d.vecK
+local O = ld.pt3d.Origin
+
+local vecJ = ld.pt3d.vecJ
+local vecK = ld.pt3d.vecK
 
 ------
 -- Nous gardons juste un quart de la ¨surf qui n'a que
@@ -72,7 +73,7 @@ facets = ld.concat(
   ld.reverse_face_orientation(
     ld.sym3d(
       facets,
-      {Origin, vecJ}
+      {O, vecJ}
     )
   )
 )
@@ -82,7 +83,7 @@ facets = ld.concat(
   ld.reverse_face_orientation(
     ld.sym3d(
       facets,
-      {Origin, vecK}
+      {O, vecK}
     )
   )
 )
