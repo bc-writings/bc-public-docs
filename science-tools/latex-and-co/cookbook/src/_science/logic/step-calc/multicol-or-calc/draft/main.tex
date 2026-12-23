@@ -1,6 +1,11 @@
 \documentclass[varwidth, border = 3pt]{standalone}
 
 %%%
+% refs::
+%     urls = https://tex.stackexchange.com/a/742419/6880
+%%%
+
+%%%
 % Nous allons utiliser la macro ''\dfrac'' pour stresser le rendu.
 %%%
 \usepackage{amsmath}
@@ -27,10 +32,8 @@
 Cas simple pour voir où nous allons.
 
 %%%
-% La clé du bon placement du texte "ou" via ''anchor = base'' et
-% ''text height = \baselineskip'' se trouve dans le post suivant.
-%
-%     + https://tex.stackexchange.com/a/742419/6880
+% Le bon placement du texte "ou" via ''anchor = base'' et ''text
+% height = \baselineskip'' vient du post indiqué dans les \refs.
 %%%
 \begin{tblrtikzabove}
   \foreach \col in {1,...,2} {
@@ -41,6 +44,7 @@ Cas simple pour voir où nous allons.
 %%%
 % Nous complétons le trait vertical tracé par ''tblr'' à partir de
 % la 2ième ligne du tableau.
+%
 %
 % note::
 %      La macro ''\pgflinewidth'' donne la largeur du noeud contenant
@@ -101,8 +105,8 @@ Cas utile atypique, mais justifiant la solution retenue.
     right-overlap = false,
     format        = l
   ]
-    f(x) \ge g(x)         \Arrow{E1} \\
-    f(x)^2 \ge g(x)^2     \Arrow{E2} \\
+    f(x) \ge g(x)          \Arrow{E1} \\
+    f(x)^2 \ge g(x)^2      \Arrow{E2} \\
     f(x)^2 - g(x)^2 \ge 0
   \end{WithArrows}
   &

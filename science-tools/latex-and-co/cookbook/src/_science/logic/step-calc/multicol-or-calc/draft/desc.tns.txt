@@ -1,0 +1,18 @@
+this::
+    date = 2026-12-23
+
+
+============
+Une esquisse
+============
+
+Nous allons faire appel à l'\env ''tblr'' du \pack ''tabularray'' pour gérer proprement les tableaux avec du contenu \math
+((
+    L'\env array gère mal des cellules contenant des fractions en mode ''displaystyle''.
+)),
+et aisément les lignes de démarcation du tableau.
+La méthode employé possède, malgré tout, un gros inconvénient : nous ne pouvons pas saisir chaque série de calculs l'une après l'autre
+((
+    Il est pénible d'ajouter une ligne manquante pour l'une des série de calculs, mais pas pour les autres.
+)).
+L'\obj de la section suivante sera d'obtenir un \env permettant une saisie naturelle du contenu à présenter côte à côte.

@@ -1,5 +1,5 @@
 %%%
-% src::
+% refs::
 %     urls = https://tex.stackexchange.com/a/593148/6880 ,
 %            https://tex.stackexchange.com/a/742419/6880
 %%%
@@ -36,11 +36,11 @@
 \cs_generate_variant:Nn \seq_map_indexed_inline:Nn { c }
 
 %%%
-% Pour la mise en forme finale.
+% \Vars pour la mise en forme finale.
 %%%
 \seq_new:N \l_cookbook_orsteps_blocks_seq
-\int_new:N \l_cookbook_orsteps_cols_int
-\int_new:N \l_cookbook_orsteps_rows_int
+\int_new:N \l_cookbook_orsteps_nbcols_int
+\int_new:N \l_cookbook_orsteps_nbrows_int
 \tl_new:N  \l_cookbook_orsteps_tblr_tl
 
 %%%
@@ -48,20 +48,26 @@
 %     :see: env.orsteps
 %%%
 \cs_new_protected:Nn \cookbook_orsteps:n {
-% Nombre de colonnes.
+%%%
+% Les blocs.
+%%%
   \seq_set_split:Nnn
     \l_cookbook_orsteps_blocks_seq
     { --- }
     { #1 }
 
+%%%
+% Nombre de colonnes.
+%%%
   \int_set:Nn
-    \l_cookbook_orsteps_cols_int
+    \l_cookbook_orsteps_nbcols_int
     { \seq_count:N \l_cookbook_orsteps_blocks_seq }
 
 %%%
 % Nous construisons maintenant chacune des colonnes du contenu
-% "utilisateur", tout en calculant le nombre de lignes pour la
-% mise en forme qu'il faudra utiliser.
+% finale, tout en calculant le nombre total de lignes pour la
+% mise en forme.
+%
 %
 % note::
 %     ''\seq_map_indexed_inline'' applique une fonction anonyme,
@@ -69,11 +75,11 @@
 %     l'\arg ''##1'' donnant la position, et ''##2'' l'\elt en
 %     cours.
 %     Rappelons que pour les \cmds imbriquées, il faut doubler
-%     le \nbre de ''#'' pour utiliser un \arg.
-%     Ceci permet de différencier les \args "au-dessus" d'une
-%     \cmd imbriquée de ceux qui lui sont propres.
+%     le \nbre de ''#'' pour utiliser un \arg. Ceci permet de
+%     différencier les \args "au-dessus" d'une \cmd imbriquée
+%     de ceux qui lui sont propres.
 %%%
-  \int_zero:N \l_cookbook_orsteps_rows_int
+  \int_zero:N \l_cookbook_orsteps_nbrows_int
 
   \seq_map_indexed_inline:Nn \l_cookbook_orsteps_blocks_seq {
     \seq_clear_new:c { l_cookbook_orsteps_col_##1_seq }
@@ -83,9 +89,9 @@
       { \\ }
       { ##2 }
 
-    \int_set:Nn \l_cookbook_orsteps_rows_int {
+    \int_set:Nn \l_cookbook_orsteps_nbrows_int {
       \int_max:nn
-        { \l_cookbook_orsteps_rows_int }
+        { \l_cookbook_orsteps_nbrows_int }
         { \seq_count:c { l_cookbook_orsteps_col_##1_seq } }
     }
   }
@@ -93,19 +99,20 @@
 %%%
 % Nous passons aux lignes pour le contenu mis en forme.
 %
+%
 % note::
 %     ''\int_step_inline'' est une boucle de type "pour" allant
-%     ici de `0` à la valeur de ''\l_cookbook_orsteps_rows_int''.
-%     La variable de boucle étant accessible via ''##1''.
+%     de `0` à la valeur avant ''\l_cookbook_orsteps_nbrows_int''.
+%     Le compteur de la boucle est accessible via ''##1''.
 %%%
-  \int_step_inline:nn { \l_cookbook_orsteps_rows_int } {
+  \int_step_inline:nn { \l_cookbook_orsteps_nbrows_int } {
     \seq_clear_new:c { l_cookbook_orsteps_row_##1_seq }
 
-    \int_step_inline:nn { \l_cookbook_orsteps_cols_int } {
+    \int_step_inline:nn { \l_cookbook_orsteps_nbcols_int } {
 %%%
 % warning::
 %     Nous devons utiliser ''\seq_put_right:cx'' car ''tblr'' va
-%     partiellemnt développer le contenu que nous avons fabriqué.
+%     partiellement développer le contenu que nous avons fabriqué.
 %%%
       \seq_put_right:cx
         { l_cookbook_orsteps_row_##1_seq }
@@ -114,22 +121,22 @@
   }
 
 %%%
-% Mise en forme via l'\env ''tblr'' proposé par ''tabularray''.
+% Contenu pour l'\env ''tblr'' proposé par ''tabularray''.
 %%%
   \tl_clear:N \l_cookbook_orsteps_tblr_tl
 
-  \int_step_inline:nn { \l_cookbook_orsteps_rows_int } {
+  \int_step_inline:nn { \l_cookbook_orsteps_nbrows_int } {
     \tl_put_right:Nx \l_cookbook_orsteps_tblr_tl {
       \seq_use:cn { l_cookbook_orsteps_row_##1_seq } { & } \\
     }
   }
 
 %%%
-% L'ajout des textes "ou" est délégué à la macro ''\@orsteps@deco''
-% car les espaces sont "ignorés" ici.
+% L'ajout des textes "ou" est délégué à la macro ''\@orsteps@deco'',
+% définie plus bas, car les espaces sont "ignorés" ici.
 %%%
-  \int_decr:N \l_cookbook_orsteps_cols_int
-  \@orsteps@deco{\int_use:N \l_cookbook_orsteps_cols_int}
+  \int_decr:N \l_cookbook_orsteps_nbcols_int
+  \@orsteps@deco{\int_use:N \l_cookbook_orsteps_nbcols_int}
 
 %%%
 % Nous indiquons à l'\env ''tblr'' de développer le contenu de

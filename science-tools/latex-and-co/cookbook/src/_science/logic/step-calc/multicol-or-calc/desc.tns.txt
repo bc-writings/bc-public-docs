@@ -19,5 +19,5 @@ pdf::
 
 
 content::
-    - draft/\desc   ????
-    - final/\desc   ??
+    - draft/\desc
+    - final/\desc

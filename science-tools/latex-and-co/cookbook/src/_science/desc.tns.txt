@@ -4,6 +4,6 @@ Pour les sciences
 
 content::
     - math/\desc
-    - logic/\desc               ??????
+    - logic/\desc
     - computer-science/\desc    ????
     - misc/\desc                ??
