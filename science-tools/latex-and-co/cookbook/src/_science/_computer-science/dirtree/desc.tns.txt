@@ -4,4 +4,4 @@ Vue arborescente
 
 content::
     - icons/\desc
-    - metadata/\desc       ??
+    - metadata/\desc
