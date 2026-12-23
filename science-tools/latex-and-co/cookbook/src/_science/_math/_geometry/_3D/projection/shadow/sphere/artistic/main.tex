@@ -2,20 +2,12 @@
 
 %%%
 % src::
-%     url = https://github.com/pfradin/luadraw/discussions/148#discussioncomment-14976053
+%     url = https://github.com/pfradin/luadraw/discussions/148#discussioncomment-14980822
 %%%
 
 \documentclass[border = 3pt]{standalone}
 
-%%%
-% Des couleurs faciles d'emploi via le package \xcolor.
-%%%
 \usepackage[svgnames]{xcolor}
-
-%%%
-% La bibliothèque \luadraw allie une facilité d’utilisation
-% à un rendu particulièrement soigné.
-%%%
 \usepackage[3d]{luadraw}
 
 % dev:
@@ -32,19 +24,18 @@ dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
 
 \begin{document}
 
-\begin{luadraw*}{name = central-proj-of-sphere-box-coord}
+\begin{luadraw*}{name = central-proj-of-sphere-artistic}
 local ld = luadraw
 
-local M    = ld.pt3d.M
+local M = ld.pt3d.M
+
 local vecK = ld.pt3d.vecK
 
-------
--- Nos ¨elts de base.
-------
-local r = 2             -- Rayon de la sphère,
-local C = M(-1, -1, 0)  -- ainsi que son centre.
+local r = 2
+local C = M(-1, -1, 0)
 
-local z0    = -3
+local z0 = -3
+
 local light = M(-5, -5, 5)
 
 local proj = function(A)
@@ -55,56 +46,56 @@ local proj = function(A)
   )
 end
 
-------
--- ¨Def de la zone graphique.
-------
 local graphview = ld.graph3d:new{
   window3d = {-5, 8, -5, 8, -3, 5},
   adjust2d = true,
   bbox     = false,
-  viewdir  = {30, 60},
+  viewdir  = {"yz", 0.35, 60},
   size     = {10, 10}
 }
 
-------
--- Réglages liés aux lignes.
-------
 graphview:Linewidth(12)
 
-------
--- Une sphère, un faisceau et une ombre.
-------
 local S = {C, r}
 
-------
--- Cercle de tangence de la sphère et du faisceau de lumière.
-------
 local I = (light + C) / 2
 local R = ld.pt3d.abs(C - light) / 2
 
 local C_t, r_t, normal_t = ld.interSS(S, {I, R})
 
 local shadow = ld.ftransform3d(
-  ld.circle3d(C_t, r_t, normal_t)[1],  -- 1ière composante connexe.
+  ld.circle3d(C_t, r_t, normal_t)[1],
   proj
 )
 
-------
--- Construction du faisceau comme conséquence de la source
--- lumineuse et de l'ombre...
-------
 local beam = ld.pyramid(shadow, light, true)
 
 ------
--- Il ne reste plus qu'à dessiner.
+-- Ajoutons un sol.
 ------
-graphview:Dboxaxes3d({
-  grid      = true,
-  gridcolor = "gray",
-  fillcolor = "lightgray!40"
-})
+graphview:Dfacet(
+  graphview:Plane2facet({z0*vecK, vecK}),
+  {
+    color    = "lightgray",
+    contrast = 0
+  }
+)
 
-graphview:Dballdots3d(light, "Yellow", 5)
+------
+-- Ajoutons un support d'éclairage.
+------
+graphview:Dseg3d({M(-5, -5, z0), light})
+
+------
+-- Rien de neuf dans le code qui suit.
+------
+graphview:Dballdots3d(light, "Yellow", 2)
+
+graphview:Dpolyline3d(
+  shadow,
+  true,
+  "draw = none, fill = DarkGray, fill opacity = 0.8"
+)
 
 graphview:Dsphere(
   C, r,
@@ -114,25 +105,17 @@ graphview:Dsphere(
   }
 )
 
-graphview:Dpolyline3d(
-  shadow,
-  true,
-  "draw = none, fill = DarkGray, fill opacity = 0.9"
-)
-
 graphview:Dpoly(
   beam,
   {
     color    = "yellow",
-    opacity  = 0.3,
+    opacity  = 0.4,
+    backcull = true,
     contrast = 0.5,
     mode     = ld.mShadedOnly
   }
 )
 
-------
--- Montrons le résultat de notre oeuvre.
-------
 graphview:Show()
 \end{luadraw*}
 

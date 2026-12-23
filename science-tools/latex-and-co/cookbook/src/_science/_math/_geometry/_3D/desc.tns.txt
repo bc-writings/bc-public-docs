@@ -5,5 +5,5 @@ Dans l'espace
 content::
     - prespective/\desc
     - solid/\desc
-    - projection/\desc            ????
+    - projection/\desc
     - spherical/\desc             ??
