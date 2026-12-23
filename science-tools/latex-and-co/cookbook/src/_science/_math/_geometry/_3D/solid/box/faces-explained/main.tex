@@ -1,0 +1,148 @@
+% !TEX TS-program = lualatex
+
+%%%
+% src::
+%     url = https://github.com/pfradin/luadraw/discussions/83#discussioncomment-14400538
+%%%
+
+\documentclass[border = 3pt]{standalone}
+
+%%%
+% Des couleurs faciles d'emploi via le package \xcolor.
+%%%
+\usepackage[svgnames]{xcolor}
+
+%%%
+% La bibliothèque \luadraw allie une facilité d’utilisation
+% à un rendu particulièrement soigné.
+%%%
+\usepackage[3d]{luadraw}
+
+% dev:
+\begin{luacode*}
+local home = os.getenv("HOME") or os.getenv("USERPROFILE") or ""
+home = home:gsub("\\", "/")
+
+-- Nous devons rendre ''pairs'' déterministe. Ceci est géré par
+-- le fichier 'deterministic.lua' qui se trouve dans le dossier
+-- bc-public-docs/science-tools/latex-and-co/cookbook/src/config
+dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
+\end{luacode*}
+% :dev
+
+%%%
+% Pour afficher quelques distances.
+%%%
+\usepackage{siunitx}
+
+\begin{document}
+
+\begin{luadraw*}{name = faces-explained}
+local ld = luadraw
+
+local O = ld.pt3d.Origin
+local M = ld.pt3d.M
+
+local vecI = ld.pt3d.vecI
+local vecJ = ld.pt3d.vecJ
+local vecK = ld.pt3d.vecK
+
+------
+-- Dimensions.
+------
+local a = 6
+local b = 8
+local h = 10
+
+------
+-- Design coloré.
+------
+box_col = "orange"
+
+------
+-- ¨Def de la zone graphique.
+------
+local graphview = ld.graph3d:new{
+  window  = {-5, 8, -5, 10},
+  viewdir = {20, 60},
+  size    = {10, 10},
+  bbox    = false,
+}
+
+------
+-- Réglages liés aux lignes.
+------
+graphview:Linewidth(4)
+
+ld.Hiddenlines     = true
+ld.Hiddenlinestyle = "dashed"
+
+------
+-- Réglages liés aux étiquettes.
+------
+graphview:Labelsize("footnotesize")
+
+------
+-- Un simple parallélipipède.
+------
+local box = ld.parallelep(
+  O,
+  a*vecI, b*vecJ, h*vecK
+)
+
+graphview:Dpoly(
+  box,
+  {
+    mode  = ld.mShadedHidden,
+    color = box_col
+  }
+)
+
+------
+-- Étiquettes explicatives.
+------
+graphview:Dlabel3d(
+-- Étiquettes pour les dimensions.
+  b .. " \\unit{cm}",
+  M(a, b/2, 0),
+  {
+    dir = {vecJ, -vecI},
+    pos = "S"
+  },
+  a .. " \\unit{cm}", M(a/2, b, 0),
+  {dir = {-vecI, -vecJ}},
+  h .. " \\unit{cm}", M(a, 0, h/2),
+  {
+    dir = {vecK, vecI},
+    pos = "N"
+  },
+-- Étiquettes pour les faces.
+  "Face à droite",
+  M(a/2, b, h/2),
+  {
+    dir = {-vecK, -vecI},
+    pos = {}
+  },
+  "Face au-dessus",
+  M(a/2, b/2, h),
+  {dir = {vecJ, -vecI}},
+  "Face à gauche",
+  M(a/2, 0, h/2),
+  {dir = {-vecK, -vecI}},
+  "Face au-dessous",
+  M(a/2, b/2, 0),
+  {dir = {vecJ, -vecI}},
+  "Face avant", M(a, b/2, h/2),
+  {dir = {vecJ, vecK}},
+  "Face arrière",
+  M(0, b/2, h/2),
+  {dir = {vecJ, vecK}}
+)
+
+------
+-- Montrons le résultat de notre oeuvre.
+------
+graphview:Show()
+\end{luadraw*}
+
+\end{document}

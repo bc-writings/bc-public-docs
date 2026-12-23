@@ -1,0 +1,133 @@
+% !TEX TS-program = lualatex
+
+% FORCE-CROP
+
+%%%
+% src::
+%   url = https://github.com/pfradin/luadraw/discussions/96#discussioncomment-14469411
+%%%
+
+\documentclass[border = 3pt]{standalone}
+
+%%%
+% Des couleurs faciles d'emploi via le package \xcolor.
+%%%
+\usepackage[svgnames]{xcolor}
+
+%%%
+% La bibliothèque \luadraw allie une facilité d’utilisation
+% à un rendu particulièrement soigné.
+%%%
+\usepackage[3d]{luadraw}
+
+% dev:
+\begin{luacode*}
+local home = os.getenv("HOME") or os.getenv("USERPROFILE") or ""
+home = home:gsub("\\", "/")
+
+-- Nous devons rendre ''pairs'' déterministe. Ceci est géré par
+-- le fichier 'deterministic.lua' qui se trouve dans le dossier
+-- bc-public-docs/science-tools/latex-and-co/cookbook/src/config
+dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
+\end{luacode*}
+% :dev
+
+\begin{document}
+
+\begin{luadraw*}{name = box-opened-top}
+local ld = luadraw
+
+local O = ld.pt3d.Origin
+
+local vecI = ld.pt3d.vecI
+local vecJ = ld.pt3d.vecJ
+local vecK = ld.pt3d.vecK
+
+------
+-- Dimensions.
+------
+local a = 4
+local b = 4
+local h = 4
+
+------
+-- Design coloré.
+------
+box_col = "orange"
+
+------
+-- ¨Def de la zone graphique.
+------
+local xmin, xmax = -a, a
+local ymin, ymax = -b, b
+local zmin, zmax = -h, 1.6*h
+
+local graphview = ld.graph3d:new{
+  window3d = {xmin, xmax, ymin, ymax, zmin, zmax},
+  viewdir  = {165, 70},
+  adjust2d = true,
+  bbox     = false,
+}
+
+------
+-- Réglages liés aux lignes.
+------
+ld.Hiddenlines     = true
+ld.Hiddenlinestyle = "dashed"
+
+------
+-- La boîte.
+------
+local box = ld.parallelep(
+  O,
+  a*vecI, b*vecJ, h*vecK
+)
+
+local box_facets = ld.poly2facet(box)
+
+-- Voir plus bas pour savoir comment choisir les points permettant
+-- d'ouvrir le couvercle du haut.
+local F = box.vertices[6]
+local G = box.vertices[7]
+
+------
+-- Rotation du couvercle.
+------
+box_facets[2] = ld.rotate3d(
+  box_facets[2],
+  30,         -- Angle de rotation de 30°.
+  {F, G - F}  -- (FG) est l'axe de rotation.
+)
+
+------
+-- Tracé des ¨elts graphiques.
+------
+graphview:Dscene3d(
+  graphview:addFacet(
+    box_facets,
+    {
+      color    = box_col,
+      contrast = 0.5,
+      edge     = true
+    }
+  )
+)
+
+------
+-- Pour voir les sommets lors du ¨dev.
+------
+-- labels = {}
+--
+-- for k, X in ipairs(box.vertices) do
+--   insert(labels, {"$M_{".. k .."}$", X, {pos = "S", dist = 0.1}})
+-- end
+--
+-- graphview:Dlabel3d(table.unpack(labels))
+
+------
+-- Montrons le résultat de notre oeuvre.
+------
+graphview:Show()
+\end{luadraw*}
+
+\end{document}
