@@ -42,12 +42,17 @@ local vecI = ld.pt3d.vecI
 local vecJ = ld.pt3d.vecJ
 
 ------
--- Préréglages.
+-- ¨Params géométriques.
 ------
-local x = 2
+local x  = 2
+local x2 = x*2
+local x3 = x*3
 
 -- Angles de rotation.
-local alpha, beta = 40, 60
+local alpha = 40
+local beta  = 60
+
+local box_col = "Orange"
 
 ------
 -- ¨Def de la zone graphique.
@@ -55,8 +60,7 @@ local alpha, beta = 40, 60
 local graphview = ld.graph3d:new{
   window3d = {0, 7 + 2*x, 0, 10 + 2*x, -1, 1},
   window   = {-8, 12, -10, 2},
-  viewdir  = {30, 60}, -- Commenter pour travailler dans
-                       -- un repère standard.
+  viewdir  = {30, 70},
   size     = {10, 10},
   bbox     = false,
 }
@@ -67,11 +71,11 @@ local graphview = ld.graph3d:new{
 -- La partie "gauche" de la boîte à plat.
 local A = M(0, x, 0)
 local B = M(x, x, 0)
-local C = M(2*x, x, 0)
-local D = M(2*x, 0, 0)
-local E = M(7 + 2*x, 0, 0)
-local F = M(7 + 2*x, x, 0)
-local G = M(7 + 3*x, x, 0)
+local C = M(x2, x, 0)
+local D = M(x2, 0, 0)
+local E = M(7 + x2, 0, 0)
+local F = M(7 + x2, x, 0)
+local G = M(7 + x3, x, 0)
 
 -- La partie "droite" de la boîte à plat.
 local N, _M, L, K, J, I, H = table.unpack(
@@ -132,7 +136,7 @@ local facets = {
 ------
 graphview:Dfacet(
   facets,
-  {color = "LightBlue"}
+  {color = box_col}
 )
 
 ------

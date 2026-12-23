@@ -82,16 +82,16 @@ local box = ld.parallelep(
 local box_split = ld.poly2facet(box)
 
 -- Les sommets de la face du bas (plus bas, en décommentant
--- une ligne on peut visualiser ces points).
+-- des lignes, on peut visualiser les sommets numérotés).
 local A, B, C, D, _ = table.unpack(box.vertices)
 
 ------
 -- Déplacements des faces en retirant celle non voulue.
 ------
-box_split[4] = ld.rotate3d(box_split[4], -30, {C, C-D})
-box_split[3] = ld.rotate3d(box_split[3], 30 , {A, B-A})
-box_split[5] = ld.rotate3d(box_split[5], -30, {A, D-A})
-box_split[6] = ld.rotate3d(box_split[6], 30 , {B, C-B})
+box_split[4] = ld.rotate3d(box_split[4], -30, {C, C - D})
+box_split[3] = ld.rotate3d(box_split[3], 30 , {A, B - A})
+box_split[5] = ld.rotate3d(box_split[5], -30, {A, D - A})
+box_split[6] = ld.rotate3d(box_split[6], 30 , {B, C - B})
 
 table.remove(box_split, 2)
 
@@ -122,8 +122,15 @@ graphview:Dpoly(
   {mode = ld.mShadedHidden}
 )
 
--- Décommenter la ligne suivante pour "voir" les points B, C et D.
--- graphview:Dlabel3d( "A", A, {}, "B", B, {}, "C", C, {}, "D", D, {})
+------
+-- Pour voir les sommets lors du ¨dev, il suffit de décommenter
+-- les lignes suivantes.
+------
+-- labels = {}
+-- for k, X in ipairs(box.vertices) do
+--   ld.insert(labels, {"$M_{".. k .."}$", X, {pos = "S", dist = 0.1}})
+-- end
+-- graphview:Dlabel3d(table.unpack(labels))
 
 ------
 -- Montrons le résultat de notre oeuvre.
