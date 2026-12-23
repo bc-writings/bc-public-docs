@@ -1,9 +1,9 @@
 this::
-    date = 2025-08-28
+    date = 2026-12-23
 
 
 ========================
 Implications à la chaîne
 ========================
 
-Cette recette permet de rédiger des démonstrations d'équivalences à la chaîne via une suite d'implications.
+Cette recette facilite la rédaction de \demos d'équivalences par cycle d'implications, comme `1 ==> 3 ==> 2 ==> 1`.

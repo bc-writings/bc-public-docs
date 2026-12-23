@@ -1,0 +1,109 @@
+% !TEX TS-program = lualatex
+
+% FORCE-CROP
+
+%%%
+% src::
+%   url = https://github.com/pfradin/luadraw/discussions/82#discussioncomment-14370152
+%%%
+
+\documentclass[border = 3pt]{standalone}
+
+%%%
+% Des couleurs faciles C'emploi via le package \xcolor.
+%%%
+\usepackage[svgnames]{xcolor}
+
+%%%
+% La bibliothèque \luadraw allie une facilité d’utilisation
+% à un rendu particulièrement soigné.
+%%%
+\usepackage[3d]{luadraw}
+
+% dev:
+\begin{luacode*}
+local home = os.getenv("HOME") or os.getenv("USERPROFILE") or ""
+home = home:gsub("\\", "/")
+
+-- Nous devons rendre ''pairs'' déterministe. Ceci est géré par
+-- le fichier 'deterministic.lua' qui se trouve dans le dossier
+-- bc-public-docs/science-tools/latex-and-co/cookbook/src/config
+dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
+\end{luacode*}
+% :dev
+
+\begin{document}
+
+\begin{luadraw*}{name = circum-circle-sphere}
+require 'luadraw_spherical'
+
+local ld = luadraw
+
+local O = ld.pt3d.Origin
+local M = ld.pt3d.M
+
+------
+-- ¨Def de la zone graphique.
+------
+local graphview = ld.graph3d:new{
+  window  = {-4, 4, -3, 4},
+  viewdir = {30, 60},
+  size    = {10, 10},
+  bbox    = false
+}
+
+------
+-- Réglages liés aux lignes et aux flèches.
+------
+graphview:Linewidth(4)
+
+ld.Hiddenlines     = true
+ld.Hiddenlinestyle = "dashed"
+
+------
+-- Nos ¨objs de ¨geo sphérique.
+------
+local A = M(3, 0, 0)
+local B = M(0, 3, 0)
+local C = M(0, 0, 3)
+
+local T = ld.tetra(O, A - O, B - O, C - O)
+
+local I1, R1, n1 = ld.circumcircle3d(A, B, O)
+
+local I, R = ld.circumsphere(O, A, B, C)
+
+graphview:Define_sphere(
+  {
+    center = I,
+    radius = R
+  }
+)
+
+graphview:DScircle({I1, n1})
+
+graphview:DSpolyline(ld.facetedges(T))
+
+graphview:Dspherical()
+
+------
+-- Ajout de points.
+------
+graphview:Ddots3d({O, A, B, C, I, I1})
+
+graphview:Dlabel3d(
+  "$O$", O, {pos = "NW"},
+  "$A$", A, {pos = "W"},
+  "$B$", B, {pos = "E"},
+  "$C$", C, {pos = "E"},
+  "$I$", I, {pos = "E"},
+  "$I_1$", I1, {pos = "S"}
+)
+
+------
+-- Montrons le résultat de notre oeuvre.
+------
+graphview:Show()
+\end{luadraw*}
+
+\end{document}
