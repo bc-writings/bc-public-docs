@@ -1,69 +1,81 @@
 ------
 -- refs::
---     url = https://github.com/pfradin/luadraw/discussions/149#discussioncomment-14980701
+--     urls = https://github.com/pfradin/luadraw/discussions/149#discussioncomment-14980701
 ------
 
 ------
 -- prototype::
---    Mat:
+--    Mat: one matrice given as one table of tables of numbers.
 --
---    P:
+--    bl_corner: bottom-left corner of the matrix bounding box
+--        ("lb" is for "left bottom").
 --
---    u:
+--    vect_cols: column-direction vector.
 --
---    v:
+--    vect_rows: row-direction vector.
 --
---    :return:
+--    :return: corners of the matrix bounding box (bottom-left,
+--        bottom-right, top-right and to top-left)
 ------
-local function matkernel_get_vertices(
+local function matkernel_get_border_vertices(
   Mat,
-  P, u, v
+  bl_corner,
+  vect_cols,
+  vect_rows
 )
   local nb_rows = #Mat
   local nb_cols = #Mat[1]
 
   return {
-    P,
-    P + nb_cols*u,
-    P + nb_cols*u + nb_rows*v,
-    P + nb_rows*v
+    bl_corner,
+    bl_corner + nb_cols * vect_cols,
+    bl_corner + nb_cols * vect_cols + nb_rows * vect_rows,
+    bl_corner + nb_rows * vect_rows
   }
 end
 
 
 ------
 -- prototype::
---    dist:
+--    dist: distance between the two matrices.
 --
---    mat_in:
+--    mat_in: initial matrix.
 --
---    mat_out:
+--    mat_out: computed matrix.
 --
---    :return:
+--    :return: 3D bounding box for both matrix representations.
 ------
 function matkernel_getbbox3d(dist, mat_in, mat_out)
-  local ld   = luadraw
-  local M    = ld.pt3d.M
+  local ld = luadraw
+
+  local M = ld.pt3d.M
+
   local vecJ = ld.pt3d.vecJ
   local vecK = ld.pt3d.vecK
 
-  local O_in, O_out = M(dist, 0, 0), M(-dist, 0, 0)
+  local O_in  = M(dist, 0, 0)
+  local O_out = M(-dist, 0, 0)
 
-  local vertices = matkernel_get_vertices(
+  local all_border_vertices = matkernel_get_border_vertices(
     mat_in,
     O_in, vecJ, vecK
   )
 
-  local _vertices = matkernel_get_vertices(
+  local out_border_vertices = matkernel_get_border_vertices(
     mat_out,
     O_out, vecJ, vecK
   )
 
-  for i = 1, #_vertices do
-    table.insert(vertices, _vertices[i])
+  for i = 1, #out_border_vertices do
+    table.insert(
+      all_border_vertices,
+      out_border_vertices[i]
+    )
   end
 
-  local xmin, xmax, ymin, ymax, zmin, zmax = luadraw.getbounds3d(vertices)
+  local xmin, xmax, ymin, ymax, zmin, zmax = luadraw.getbounds3d(
+    all_border_vertices
+  )
 
   return {xmin, xmax, ymin, ymax, zmin, zmax}
 end
@@ -129,7 +141,7 @@ function luadraw.graph3d:Dmatgrid(
   local nb_rows = #Mat
   local nb_cols = #Mat[1]
 
-  vertices = matkernel_get_vertices(
+  local vertices = matkernel_get_border_vertices(
     Mat,
     P, u, v
   )
@@ -215,8 +227,8 @@ function luadraw.graph3d:Dmatkernel(
   local focus_segs = {}
 
   if foc_in ~= nil and foc_out ~= nil then
-    seg_pts_in  = corners(O_in, u, v, foc_in, #MatIn)
-    seg_pts_out = corners(O_out, u, v, foc_out, #MatOut)
+    local seg_pts_in  = corners(O_in, u, v, foc_in, #MatIn)
+    local seg_pts_out = corners(O_out, u, v, foc_out, #MatOut)
 
     for i = 1, 4 do
       focus_segs[i] = {seg_pts_in[i], seg_pts_out[i]}
