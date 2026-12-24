@@ -1,0 +1,9 @@
+this::
+    date = 2026-12-24
+
+
+==============
+Tout à la main
+==============
+
+Avant de concevoir une fonction paramétrable pour différents usages, commençons par faire tout à la main.

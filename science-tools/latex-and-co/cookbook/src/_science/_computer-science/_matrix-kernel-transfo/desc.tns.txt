@@ -1,7 +1,18 @@
+this::
+    date = 2026-12-24
+
+
 =============================================
 \Transfo d'une matrice via un un \ope à noyau
 =============================================
 
+Nous cherchons à obtenir le rendu suivant pour représenter une \transfo matricielle par noyau.
+
+pdf::
+    ---
+    file = auto/main-1.pdf
+    ---
+
 content::
-    - by-hand/\desc          ????
+    - by-hand/\desc
     - auto/\desc             ??

@@ -1,0 +1,263 @@
+% !TEX TS-program = lualatex
+
+%%%
+% refs::
+%     url = https://github.com/pfradin/luadraw/discussions/149#discussioncomment-14980701
+%%%
+
+\documentclass[border = 3pt]{standalone}
+
+%%%
+% Des couleurs faciles d'emploi via le package \xcolor.
+%%%
+\usepackage[svgnames]{xcolor}
+
+%%%
+% La bibliothèque \luadraw allie une facilité d’utilisation
+% à un rendu particulièrement soigné.
+%%%
+\usepackage[3d]{luadraw}
+
+% dev:
+\begin{luacode*}
+local home = os.getenv("HOME") or os.getenv("USERPROFILE") or ""
+home = home:gsub("\\", "/")
+
+-- Nous devons rendre ''pairs'' déterministe. Ceci est géré par
+-- le fichier 'deterministic.lua' qui se trouve dans le dossier
+-- bc-public-docs/science-tools/latex-and-co/cookbook/src/config
+dofile(home .. "/Dropbox/my-cfgs/latex/lua/deterministic.lua")
+\end{luacode*}
+% :dev
+
+\begin{document}
+
+\begin{luadraw*}{name = matrix-kernel-transfo-by-hand}
+------
+-- Nos deux ¨mats.
+------
+local mat_src = {
+  {2, 0, 2, 1},
+  {3, 1, 9, 6},
+  {0, 3, 0, 1},
+  {6, 5, 2, 4}
+}
+
+local mat_dest = {
+  {2, -9, -4},
+  {-1, 1, 8},
+  {-5, 1, -4}
+}
+
+------
+-- ¨Params pour le dessin.
+------
+local ld = luadraw
+
+local src_pt  = ld.pt3d.M(3, 0, 0)
+local dest_pt = ld.pt3d.M(-3, 0, 0)
+
+local vecJ = ld.pt3d.vecJ
+local vecK = ld.pt3d.vecK
+
+local vecJ_2 = 2*vecJ
+local vecJ_3 = 3*vecJ
+local vecJ_4 = 4*vecJ
+
+local vecK_2 = 2*vecK
+local vecK_3 = 3*vecK
+local vecK_4 = 4*vecK
+
+------
+-- ¨Def de la zone graphique.
+------
+local graphview = ld.graph3d:new{
+  window  = {-2, 5, -2.5, 4},
+  bbox    = false,
+  viewdir = {40, 60},
+  size    = {10, 10}
+}
+
+------
+-- note::
+--     En fin de code, décommenter certaines lignes fait apparaître
+--     des points qui éclairent la constructionqui suit.
+------
+
+------
+-- Un titre et un fond blanc pour la ¨mat finale.
+------
+graphview:Dpolyline3d(
+  {
+    dest_pt,
+    dest_pt + vecJ_3,
+    dest_pt + vecJ_3 + vecK_3,
+    dest_pt + vecK_3
+  },
+  true,  -- On ferme la ligne.
+  "fill = white, draw = none"
+)
+
+graphview:Dlabel3d(
+  "Résultat", dest_pt + 1.5*vecJ + 3.3*vecK,
+  {dir = {vecJ, vecK}}
+)
+
+------
+-- Mise en valeur de la sous-¨mat calculée.
+------
+graphview:Dpolyline3d(
+  {
+    dest_pt + vecJ_2 + vecK,
+    dest_pt + vecJ_3 + vecK,
+    dest_pt + vecJ_3 + vecK_2,
+    dest_pt + vecJ_2 + vecK_2
+  },
+  true,
+  "fill = yellow, draw = none"
+)
+
+------
+-- La grille pour la ¨mat calculée.
+------
+graphview:Dpolyline3d(
+  {
+    dest_pt,
+    dest_pt + vecJ_3,
+    dest_pt + vecJ_3 + vecK_3,
+    dest_pt + vecK_3
+  },
+  true,
+  "blue, line width = 0.8pt"
+)
+
+for k = 1, 2 do
+  graphview:Dpolyline3d(
+    {
+      {dest_pt + k*vecJ, dest_pt + k*vecJ + vecK_3},
+      {dest_pt + k*vecK, dest_pt + k*vecK + vecJ_3}
+    },
+    "blue, line width = 0.4pt"
+  )
+end
+
+------
+-- Les entrées de la ¨mat calculée du haut vers le bas.
+------
+for k = 1, 3 do
+  for i = 1, 3 do
+    graphview:Dlabel3d(
+      "$" .. mat_dest[4 - k][i] .. "$",
+      dest_pt + (k - 0.5)*vecK + (i - 0.5)*vecJ,
+      {dir = {vecJ, vecK}}
+    )
+  end
+end
+
+------
+-- Mise en valeur de la ¨modif via des segments.
+------
+local focus_segs = {
+  {dest_pt + vecJ_2 + vecK  , src_pt + vecJ_2 + vecK  },
+  {dest_pt + vecJ_3 + vecK  , src_pt + vecJ_4 + vecK  },
+  {dest_pt + vecJ_3 + vecK_2, src_pt + vecJ_4 + vecK_3},
+  {dest_pt + vecJ_2 + vecK_2, src_pt + vecJ_2 + vecK_3}
+}
+
+graphview:Dpolyline3d(
+  focus_segs,
+  "red, line width = 0.4pt"
+)
+
+------
+-- ¨Repr de la ¨mat initiale comme pour la ¨mat calculée.
+------
+graphview:Dpolyline3d(
+  {
+    src_pt,
+    src_pt + vecJ_4,
+    src_pt + vecJ_4 + vecK_4,
+    src_pt + vecK_4
+  },
+  true,
+  "fill = white, draw = none"
+)
+
+graphview:Dlabel3d(
+  "Originale", src_pt + vecJ_2 + 4.3*vecK,
+  {dir = {vecJ, vecK}}
+)
+
+graphview:Dpolyline3d(
+  {
+    src_pt + vecJ_2 + vecK,
+    src_pt + vecJ_4 + vecK,
+    src_pt + vecJ_4 + vecK_3,
+    src_pt + vecJ_2 + vecK_3
+  },
+  true,
+  "fill = yellow, draw = none"
+)
+
+graphview:Dpolyline3d(
+  {
+    src_pt,
+    src_pt + vecJ_4,
+    src_pt + vecJ_4 + vecK_4,
+    src_pt + vecK_4
+  },
+  true,
+  "blue, line width = 0.8pt"
+)
+
+for k = 1, 3 do
+  graphview:Dpolyline3d(
+    {
+      {src_pt + k*vecJ, src_pt + k*vecJ + vecK_4},
+      {src_pt + k*vecK, src_pt + k*vecK + vecJ_4}
+    },
+    true,
+    "fill = white, blue, line width = 0.4pt"
+  )
+end
+
+for k = 1, 4 do
+  for i = 1, 4 do
+    graphview:Dlabel3d(
+      "$" .. mat_src[5 - k][i] .. "$",
+      src_pt + (k - 0.5)*vecK + (i - 0.5)*vecJ,
+      {dir = {vecJ, vecK}}
+    )
+  end
+end
+
+------
+-- Ajout des parties cachées des segments.
+------
+graphview:Dpolyline3d(
+  focus_segs,
+  "red, dotted, line width = 0.4pt"
+)
+
+------
+-- Si besoin, décommenter les lignes suivantes pour comprendre
+-- la démarche suivie.
+------
+-- graphview:Ddots3d(
+--   {dest_pt, dest_pt + vecJ_2 + vecK, src_pt, src_pt + vecJ_2 + vecK},
+--   "blue")
+--
+-- graphview:Dlabel3d(
+--   "$dest.pt$", dest_pt, {pos = "S", dist = 0.2, node_options = "blue, fill= white"},
+--   "$dest.pt + ...$", dest_pt + vecJ_2 + vecK, {},
+--   "$src.pt$", src_pt, {},
+--   "$src.pt + ...$", src_pt + vecJ_2 + vecK, {}
+-- )
+
+------
+-- Montrons le résultat de notre oeuvre.
+------
+graphview:Show()
+\end{luadraw*}
+
+\end{document}
