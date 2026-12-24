@@ -10,9 +10,9 @@
 --    bl_corner: bottom-left corner of the matrix bounding box
 --        ("lb" is for "left bottom").
 --
---    vect_cols: column-direction vector.
---
 --    vect_rows: row-direction vector.
+--
+--    vect_cols: column-direction vector.
 --
 --    :return: corners of the matrix bounding box (bottom-left,
 --        bottom-right, top-right and to top-left)
@@ -20,17 +20,17 @@
 local function matkernel_get_border_vertices(
   Mat,
   bl_corner,
-  vect_cols,
-  vect_rows
+  vect_rows,
+  vect_cols
 )
   local nb_rows = #Mat
   local nb_cols = #Mat[1]
 
   return {
     bl_corner,
-    bl_corner + nb_cols * vect_cols,
-    bl_corner + nb_cols * vect_cols + nb_rows * vect_rows,
-    bl_corner + nb_rows * vect_rows
+    bl_corner + nb_cols * vect_rows,
+    bl_corner + nb_cols * vect_rows + nb_rows * vect_cols,
+    bl_corner + nb_rows * vect_cols
   }
 end
 
@@ -45,7 +45,11 @@ end
 --
 --    :return: 3D bounding box for both matrix representations.
 ------
-function matkernel_getbbox3d(dist, mat_in, mat_out)
+function matkernel_getbbox3d(
+  dist,
+  mat_in,
+  mat_out
+)
   local ld = luadraw
 
   local M = ld.pt3d.M
@@ -83,11 +87,11 @@ end
 
 ------
 -- prototype::
---    P:
+--    bl_corner:
 --
---    u:
+--    vect_rows:
 --
---    v:
+--    vect_cols:
 --
 --    focus:
 --
@@ -96,25 +100,28 @@ end
 --    :return:
 ------
 local function corners(
-  P, u, v,
+  bl_corner,
+  vect_rows,
+  vect_cols,
   focus,
   nb_rows
 )
+-- Cible : cas d'une cellule unique.
   if type(focus[1]) == "number" then
     focus = {focus, {0, 0}}
   end
 
-  local start = P + (focus[1][2] - 1)*u + (nb_rows - focus[1][1] + 1)*v
+-- XXXX
+  local start = bl_corner + (focus[1][2] - 1) * vect_rows + (nb_rows - focus[1][1] + 1) * vect_cols
 
-  local d_row, d_col = focus[2][1], focus[2][2]
-  d_row = d_row + 1
-  d_col = d_col + 1
+  local d_row = focus[2][1] + 1
+  local d_col = focus[2][2] + 1
 
   return {
     start,
-    start - d_row*v,
-    start + d_col*u - d_row*v,
-    start + d_col*u
+    start - d_row * vect_cols,
+    start + d_col * vect_rows - d_row * vect_cols,
+    start + d_col * vect_rows
   }
 end
 
@@ -123,11 +130,11 @@ end
 -- prototype::
 --    Mat:
 --
---    P:
+--    bl_corner:
 --
---    u:
+--    vect_rows:
 --
---    v:
+--    vect_cols:
 --
 --    focus:
 --
@@ -135,51 +142,49 @@ end
 ------
 function luadraw.graph3d:Dmatgrid(
   Mat,
-  P, u, v,
+  bl_corner,
+  vect_rows,
+  vect_cols,
   focus
 )
   local nb_rows = #Mat
   local nb_cols = #Mat[1]
 
-  local vertices = matkernel_get_border_vertices(
+  local border_vertices = matkernel_get_border_vertices(
     Mat,
-    P, u, v
+    bl_corner, vect_rows, vect_cols
   )
 
   self:Dpolyline3d(
-    vertices,
+    border_vertices,
     true,
     "fill = white, draw = none"
-)
+  )
 
   if focus ~= nil then
     self:Dpolyline3d(
-      corners(P, u, v, focus, nb_rows),
+      corners(bl_corner, vect_rows, vect_cols, focus, nb_rows),
       true,
       "fill = yellow, draw = none"
     )
   end
 
   self:Dpolyline3d(
-    vertices,
+    border_vertices,
     true,
     "blue, line width = 0.8pt"
   )
 
   for i = 1, nb_cols - 1 do
     self:Dpolyline3d(
-      {
-        {P + i*u, P + i*u + nb_rows*v},
-      },
+      { {bl_corner + i * vect_rows, bl_corner + i * vect_rows + nb_rows * vect_cols} },
       "blue, line width = 0.4pt"
     )
   end
 
   for j = 1, nb_rows - 1 do
     self:Dpolyline3d(
-      {
-        {P + j*v, P + j*v + nb_cols*u},
-      },
+      { {bl_corner + j * vect_cols, bl_corner + j * vect_cols + nb_cols * vect_rows} },
       "blue, line width = 0.4pt"
     )
   end
@@ -188,10 +193,8 @@ function luadraw.graph3d:Dmatgrid(
     for i = 1, nb_cols do
       self:Dlabel3d(
         "$" .. Mat[1 + nb_rows - j][i] .. "$",
-        P + (j - 0.5)*v + (i - 0.5)*u,
-        {
-          dir = {u, v}
-        }
+        bl_corner + (j - 0.5) * vect_cols + (i - 0.5) * vect_rows,
+        {dir = {vect_rows, vect_cols}}
       )
     end
   end
@@ -214,35 +217,60 @@ end
 ------
 function luadraw.graph3d:Dmatkernel(
   dist,
-  MatIn, MatOut,
-  foc_in, foc_out
+  MatIn,
+  MatOut,
+  foc_in,
+  foc_out
 )
   local ld = luadraw
-  local M  = ld.pt3d.M
 
-  local O_in, O_out = M(dist, 0, 0), M(-dist, 0, 0)
+  local M = ld.pt3d.M
 
-  local u, v = ld.pt3d.vecJ, ld.pt3d.vecK
+  local O_in  = M(dist, 0, 0)
+  local O_out = M(-dist, 0, 0)
+
+  local vecJ = ld.pt3d.vecJ
+  local vecK = ld.pt3d.vecK
 
   local focus_segs = {}
 
   if foc_in ~= nil and foc_out ~= nil then
-    local seg_pts_in  = corners(O_in, u, v, foc_in, #MatIn)
-    local seg_pts_out = corners(O_out, u, v, foc_out, #MatOut)
+    local seg_pts_in = corners(
+      O_in, vecJ, vecK,
+      foc_in,
+      #MatIn
+    )
+
+    local seg_pts_out = corners(
+      O_out, vecJ, vecK,
+      foc_out,
+      #MatOut
+    )
 
     for i = 1, 4 do
-      focus_segs[i] = {seg_pts_in[i], seg_pts_out[i]}
+      focus_segs[i] = {
+        seg_pts_in[i],
+        seg_pts_out[i]
+      }
     end
   end
 
-  self:Dmatgrid(MatOut, O_out, u, v, foc_out)
+  self:Dmatgrid(
+    MatOut,
+    O_out, vecJ, vecK,
+    foc_out
+  )
 
   self:Dpolyline3d(
     focus_segs,
     "red, line width = 0.4pt"
   )
 
-  self:Dmatgrid(MatIn, O_in, u, v, foc_in)
+  self:Dmatgrid(
+    MatIn,
+    O_in, vecJ, vecK,
+    foc_in
+  )
 
   self:Dpolyline3d(
     focus_segs,
