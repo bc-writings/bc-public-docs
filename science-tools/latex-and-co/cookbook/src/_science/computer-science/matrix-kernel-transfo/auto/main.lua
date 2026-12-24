@@ -3,6 +3,18 @@
 --     url = https://github.com/pfradin/luadraw/discussions/149#discussioncomment-14980701
 ------
 
+------
+-- prototype::
+--    Mat:
+--
+--    P:
+--
+--    u:
+--
+--    v:
+--
+--    :return:
+------
 local function matkernel_get_vertices(
   Mat,
   P, u, v
@@ -18,6 +30,17 @@ local function matkernel_get_vertices(
   }
 end
 
+
+------
+-- prototype::
+--    dist:
+--
+--    mat_in:
+--
+--    mat_out:
+--
+--    :return:
+------
 function matkernel_getbbox3d(dist, mat_in, mat_out)
   local ld   = luadraw
   local M    = ld.pt3d.M
@@ -45,6 +68,21 @@ function matkernel_getbbox3d(dist, mat_in, mat_out)
   return {xmin, xmax, ymin, ymax, zmin, zmax}
 end
 
+
+------
+-- prototype::
+--    P:
+--
+--    u:
+--
+--    v:
+--
+--    focus:
+--
+--    nb_rows:
+--
+--    :return:
+------
 local function corners(
   P, u, v,
   focus,
@@ -68,6 +106,21 @@ local function corners(
   }
 end
 
+
+------
+-- prototype::
+--    Mat:
+--
+--    P:
+--
+--    u:
+--
+--    v:
+--
+--    focus:
+--
+--    :action:
+------
 function luadraw.graph3d:Dmatgrid(
   Mat,
   P, u, v,
@@ -76,6 +129,17 @@ function luadraw.graph3d:Dmatgrid(
   local nb_rows = #Mat
   local nb_cols = #Mat[1]
 
+  vertices = matkernel_get_vertices(
+    Mat,
+    P, u, v
+  )
+
+  self:Dpolyline3d(
+    vertices,
+    true,
+    "fill = white, draw = none"
+)
+
   if focus ~= nil then
     self:Dpolyline3d(
       corners(P, u, v, focus, nb_rows),
@@ -83,11 +147,6 @@ function luadraw.graph3d:Dmatgrid(
       "fill = yellow, draw = none"
     )
   end
-
-  vertices = matkernel_get_vertices(
-    Mat,
-    P, u, v
-  )
 
   self:Dpolyline3d(
     vertices,
@@ -126,6 +185,21 @@ function luadraw.graph3d:Dmatgrid(
   end
 end
 
+
+------
+-- prototype::
+--    dist:
+--
+--    MatIn:
+--
+--    MatOut:
+--
+--    foc_in:
+--
+--    foc_out:
+--
+--    :action:
+------
 function luadraw.graph3d:Dmatkernel(
   dist,
   MatIn, MatOut,

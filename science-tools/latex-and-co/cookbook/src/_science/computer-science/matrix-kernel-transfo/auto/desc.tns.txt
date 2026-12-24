@@ -1,0 +1,9 @@
+this::
+    date = 2026-12-24
+
+
+=====================
+De l'art de l'\auto^o
+=====================
+
+Nous allons nous concentrer sur les matrices et la mise en valeur d'un calcul via le noyau. Cela reste à peaufiner, par exemple en ajoutant des titres, le choix des couleurs ou l'ajustement de la taille de police (pour les grandes entrées).

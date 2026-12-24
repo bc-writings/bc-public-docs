@@ -87,6 +87,11 @@ local graphview = ld.graph3d:new{
 ------
 -- Un titre et un fond blanc pour la ¨mat finale.
 ------
+graphview:Dlabel3d(
+  "Résultat", dest_pt + 1.5*vecJ + 3.3*vecK,
+  {dir = {vecJ, vecK}}
+)
+
 graphview:Dpolyline3d(
   {
     dest_pt,
@@ -96,11 +101,6 @@ graphview:Dpolyline3d(
   },
   true,  -- On ferme la ligne.
   "fill = white, draw = none"
-)
-
-graphview:Dlabel3d(
-  "Résultat", dest_pt + 1.5*vecJ + 3.3*vecK,
-  {dir = {vecJ, vecK}}
 )
 
 ------
@@ -172,6 +172,11 @@ graphview:Dpolyline3d(
 ------
 -- ¨Repr de la ¨mat initiale comme pour la ¨mat calculée.
 ------
+graphview:Dlabel3d(
+  "Originale", src_pt + vecJ_2 + 4.3*vecK,
+  {dir = {vecJ, vecK}}
+)
+
 graphview:Dpolyline3d(
   {
     src_pt,
@@ -181,11 +186,6 @@ graphview:Dpolyline3d(
   },
   true,
   "fill = white, draw = none"
-)
-
-graphview:Dlabel3d(
-  "Originale", src_pt + vecJ_2 + 4.3*vecK,
-  {dir = {vecJ, vecK}}
 )
 
 graphview:Dpolyline3d(

@@ -13,6 +13,7 @@ pdf::
     file = auto/main-1.pdf
     ---
 
+
 content::
     - by-hand/\desc
-    - auto/\desc             ??
+    - auto/\desc
