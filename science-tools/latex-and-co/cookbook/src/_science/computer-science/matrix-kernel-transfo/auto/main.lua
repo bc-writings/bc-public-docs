@@ -5,17 +5,19 @@
 
 ------
 -- prototype::
---    Mat: one matrice given as one table of tables of numbers.
+--    Mat : une matrice représentée sous forme de tableau de
+--        tableaux de nombres.
 --
---    bl_corner: bottom-left corner of the matrix bounding box
---        ("lb" is for "left bottom").
+--    bl_corner : coin inférieur gauche de la boîte englobante
+--        de la matrice ("lb" signifie "left bottom").
 --
---    vect_rows: row-direction vector.
+--    vect_rows : vecteur de direction des lignes.
 --
---    vect_cols: column-direction vector.
+--    vect_cols : vecteur de direction des colonnes.
 --
---    :return: matkernel_get_focus_vertices of the matrix bounding box (bottom-left,
---        bottom-right, top-right and to top-left)
+--    :return: sommets de la boîte englobante de la matrice
+--        (inférieur gauche, inférieur droit, supérieur droit
+--        et supérieur gauche)
 ------
 local function matkernel_get_border_vertices(
   Mat,
@@ -37,13 +39,14 @@ end
 
 ------
 -- prototype::
---    dist: distance between the two matrices.
+--    dist : distance entre les deux matrices.
 --
---    mat_in: initial matrix.
+--    mat_in : matrice initiale.
 --
---    mat_out: computed matrix.
+--    mat_out : matrice calculée.
 --
---    :return: 3D bounding box for both matrix representations.
+--    :return: boîte englobante 3D pour les deux représentations
+--        matricielles.
 ------
 function matkernel_getbbox3d(
   dist,
@@ -87,32 +90,38 @@ end
 
 ------
 -- prototype::
---    bl_corner:
+--    bl_corner: :see: matkernel_get_border_vertices
 --
---    vect_rows:
+--    vect_rows: :see: matkernel_get_border_vertices
 --
---    vect_cols:
+--    vect_cols: :see: matkernel_get_border_vertices
 --
---    focus:
+--    focus: soit une celulle unique au format ''{i, j}'', soit
+--        le coin inférieur gauche et les dimensions de la zone
+--        surlignée au fomat ''{{i, j}, {nb_lignes, nb_cols}}''.
 --
---    nb_rows:
+--    mat_nb_rows: nombre total de lignes de la matrice.
 --
---    :return:
+--    :return: sommets de la zone surlignée dans la matrice
+--        (inférieur gauche, inférieur droit, supérieur droit
+--        et supérieur gauche)
 ------
 local function matkernel_get_focus_vertices(
   bl_corner,
   vect_rows,
   vect_cols,
   focus,
-  nb_rows
+  mat_nb_rows
 )
 -- Cible : cas d'une cellule unique.
   if type(focus[1]) == "number" then
     focus = {focus, {0, 0}}
   end
 
--- XXXX
-  local start = bl_corner + (focus[1][2] - 1) * vect_rows + (nb_rows - focus[1][1] + 1) * vect_cols
+-- Données standardisées pour un traitement unique.
+  local start = bl_corner
+  start = start + (focus[1][2] - 1) * vect_rows
+  start = start + (mat_nb_rows - focus[1][1] + 1) * vect_cols
 
   local nb_rows = focus[2][1] + 1
   local nb_cols = focus[2][2] + 1
@@ -128,17 +137,18 @@ end
 
 ------
 -- prototype::
---    Mat:
+--    Mat: :see: matkernel_get_border_vertices
 --
---    bl_corner:
+--    bl_corner: :see: matkernel_get_border_vertices
 --
---    vect_rows:
+--    vect_rows: :see: matkernel_get_border_vertices
 --
---    vect_cols:
+--    vect_cols::see: matkernel_get_border_vertices
 --
---    focus:
+--    focus: :see: matkernel_get_focus_vertices
 --
---    :action:
+--    :action: tracé des entrées de la matrice sur une grille
+--        avec, si besoin, une zone mise en évidence.
 ------
 function luadraw.graph3d:Dmatgrid(
   Mat,
@@ -163,7 +173,11 @@ function luadraw.graph3d:Dmatgrid(
 
   if focus ~= nil then
     self:Dpolyline3d(
-      matkernel_get_focus_vertices(bl_corner, vect_rows, vect_cols, focus, nb_rows),
+      matkernel_get_focus_vertices(
+        bl_corner, vect_rows, vect_cols,
+        focus,
+        nb_rows
+      ),
       true,
       "fill = yellow, draw = none"
     )
@@ -209,17 +223,20 @@ end
 
 ------
 -- prototype::
---    dist:
+--    dist: distance entre les deux matrices à représenter.
 --
---    MatIn:
+--    MatIn: la matricie initiale.
 --
---    MatOut:
+--    MatOut: la matrice calculée via un noyau.
 --
---    foc_in:
+--    foc_in: :see: matkernel_get_focus_vertices
 --
---    foc_out:
+--    foc_out: :see: matkernel_get_focus_vertices
 --
---    :action:
+--    :action: tracer les entrées des matrices sur deux grilles
+--        avec, si besoin, des zones mises en évidence. Si deux
+--        zones sont mises en évidence, des traits rouges relient
+--        les coins des zones surlignées.
 ------
 function luadraw.graph3d:Dmatkernel(
   dist,
