@@ -12,16 +12,16 @@
 \newcommand\KK{\setalge{K}}
 
 \NewDocumentCommand{ \hdiffeqN }{ m }{\textbf{Ed}_{\mkern1mu #1}}
-\NewDocumentCommand{ \hdiffeq }{ m }{\hdiffeqN{#1} : y^{\prime} + #1 y = 0}
+\NewDocumentCommand{ \hdiffeq }{ m }{\hdiffeqN{#1} : y^{\,\prime} + #1 y = 0}
 
 \NewDocumentCommand{ \diffeqN }{ m m }{\hdiffeqN{#1}^{\mkern1mu #2}}
-\NewDocumentCommand{ \diffeq }{ m m }{\diffeqN{#1}{#2} : y^{\prime} + #1 y = #2(t)}
+\NewDocumentCommand{ \diffeq }{ m m }{\diffeqN{#1}{#2} : y^{\,\prime} + #1 y = #2(t)}
 
 
 \begin{document}
 
 
-\title{Une approche élémentaire des équations différentielles linéaires à coefficients constants d'ordre 1 et 2}
+\title{Equations différentielles linéaires à coefficients constants d'ordre 1 et 2}
 \author{Christophe BAL}
 \date{25 Décembre 2026}
 
@@ -69,7 +69,11 @@
     \footnote{
         L'approche matricielle pour les ordres $n \ge 2$ est très élégante, mais elle suppose de maîtriser l'exponentielle d'une matrice, une notion non abordable en début de cursus post-bac.  
     }
-    Les idées présentées et complétées ci-après se trouvent dans le divertissant livre \emph{\frquote{Fonctions génératrices et relations de récurrence}} de Paul Jolissaint, aux éditions PPUR (date: 11.05.2015).
+    Les idées présentées et complétées ci-après
+    \footnote{
+        La méthode de l'ouvrage cité ne fonctionne que dans $\CC$ ; de plus, la question de la dimension de l'espace vectoriel des solutions y est admise sans démonstration, alors qu'elle s'établit facilement (comme nous allons le voir).
+    }
+    se trouvent dans le divertissant livre \emph{\frquote{Fonctions génératrices et relations de récurrence}} de Paul Jolissaint, aux éditions PPUR (date: 11.05.2015).
 \end{meta-abstract*}
 
 
@@ -83,7 +87,7 @@ Dans cette section, nous utilisons les notations suivantes.
 \begin{itemize}
     \item $\KK$ désignera soit $\RR$, soit $\CC$.
 
-    \item Pour $a \in \KK^{*}$ et $f: \KK \rightarrow \KK$ intégrable sur tout compact de $\KK$, $\hdiffeq{a}$ et $\diffeq{a}{f}$ désignent des équations différentielles sur $\KK$ (linéaires d'ordre 1 et à coefficient constant).
+    \item Pour $a \in \KK^{*}$ et $f: \KK \rightarrow \KK$ intégrable sur tout compact, c'est-à-dire tout fermé et borné, de $\KK$, $\hdiffeq{a}$ et $\diffeq{a}{f}$ désignent des équations différentielles sur $\KK$ (linéaires d'ordre 1 et à coefficient constant).
     \footnote{
         Si $a = 0$, nous retombons sur un classique calcul de primitive.
     }
@@ -98,6 +102,11 @@ Dans cette section, nous utilisons les notations suivantes.
 \subsection{\boldmath Cas avec 2\ieme\ membre -- Etude de $\diffeq{a}{f}$}
 
 \subimport*{content/}{order-1/non-homogeneous}
+
+
+\subsection{\boldmath Cas avec un 2\ieme\ membre exponentiel}
+
+\subimport*{content/}{order-1/exp-forcing-func}
 
 
 % ----------------------- %

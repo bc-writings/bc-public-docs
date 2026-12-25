@@ -1,8 +1,42 @@
-XXX
+Procédons par analyse-synthèse.
+
+\smallskip
+
+\textbf{Analyse.}
+Soit $y$ une solution éventuelle sur $\KK$ de $\diffeq{a}{f}$.
+Posons alors, sur $\KK$, $k(t) = e^{at} y(t)$, \emph{i.e.} $y(t) = k(t) e^{-at}$.
+\footnote{
+    Ceci petit jeu d'écritures est appelé \emph{\frquote{méthode de la variation de la constante}}.
+}
+Nous avons alors les implications logiques suivantes.
+
+\smallskip
+\begin{stepcalc}[style=ar*, ope=\implies]
+    y^{\,\prime}(t) + a y(t) = f(t) \text{ sur } \KK
+\explnext*{$y(t) = k(t) e^{-at}$}{}
+     k^{\,\prime}(t) e^{-at} - a k(t) e^{-at} + a k(t) e^{-at} = f(t) \text{ sur } \KK
+\explnext{}
+    k^{\,\prime}(t) e^{-at} = f(t) \text{ sur } \KK
+\explnext{}
+    k^{\,\prime}(t) = f(t) e^{at} \text{ sur } \KK
+\end{stepcalc}
+\smallskip
+
+Comme $f$ et $\exp$ sont intégrables sur tout compact de $\KK$, nous pouvons choisir la solution particulière
+$k: t \in \KK \mapsto \int_{0}^{t} f(x) e^{a x} dx \in \KK$.
+(ici, nous intégrons sur l'intervalle géométrique allant de $0$ à $t$, c'est-à-dire sur l'ensemble des nombres de $\KK$ de la forme $0 + \lambda t$ avec $\lambda \in \RR$ vérifiant $0 \leq \lambda \leq 1$).
+
+\smallskip
+
+\textbf{Synthèse.}
+YYY
 
 
 
-    On pose $w = e^{at} y$ (si $y$ existe, et réciproquement) :
+
+
+
+ (si $y$ existe, et réciproquement) :
     \[
     y' + ay = (w e^{-at})' - w e^{-at} \quad \text{(en fait } y' + ay = e^{-at} w'\text{)}
     \]
