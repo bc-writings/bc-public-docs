@@ -1,136 +1,76 @@
-\documentclass[12pt]{amsart}
-
-\usepackage{bc-writings}
-
-\hypersetup{hidelinks}
-
-
-\AddToHook{env/stepcalc/before}{\smallskip}
-\AddToHook{env/stepcalc/after}{\smallskip}
-
-
-\newcommand{\tvi}{TVI}
-
-
-\begin{document}
-
-
-\title{De l'intégrale au logarithme, puis à l'exponentielle}
-\author{Christophe BAL}
-\date{18 Avril 2025 - 30 Avril 2025}
-
-\maketitle
-
-\begin{center}
-    \itshape
-    Document, avec son source \LaTeX, disponible sur la page
-
-    \url{https://github.com/bc-writings/bc-public-docs/tree/main/math/analysis/real/exp-via-ln-via-int}.
-\end{center}
-
-
-\bigskip
-
-
-\begin{center}
-    \hrule\vspace{.3em}
-    {
-        \fontsize{1.35em}{1em}\selectfont
-        \textbf{Mentions \og légales \fg}
-    }
-
-    \vspace{0.45em}
-    \doclicenseThis
-    \hrule
-\end{center}
-
-
-\bigskip
-
-
-\setcounter{tocdepth}{2}
-\tableofcontents
-
-
-% ----------------------- %
-
-
-\newpage
-
-\begin{meta-abstract*}
-    Ce texte construit les fonctions $\ln$, logarithme népérien, et $\exp$, exponentielle, le plus simplement possible en utilisant des notions élémentaires de l'analyse réelle.
-\end{meta-abstract*}
-
-
-% ----------------------- %
-
-
-\section{Ingrédients utilisés}
-
-Dans ce document,
-nous supposons connues les notions
-de limite,
-de fonctions monotones,
-de dérivabilité,
-de continuité,
-et
-d'intégrale d'une fonction réelle continue, via l'approche de Riemann.
-%
-Dans les sous-sections suivantes, où $I \subseteq \RR$ désignera toujours un intervalle, nous donnons des faits que nous utiliserons sans les redémontrer.
-
-
-    \subsection{Une once d'analyse réelle}
-
-    \subimport*{content/}{facts-used/ana}
-
-
-    \subsection{Un iota de calcul intégral}
-
-    \subimport*{content/}{facts-used/int}
-
-
-% ----------------------- %
-
-
-\section{Au commencement était le logarithme népérien}
-
-    \subsection{Définition intégrale}
-
-    \subimport*{content/}{ln/def}
-
-
-    \subsection{Equation fonctionnelle}
-
-    \subimport*{content/}{ln/func-eq}
-
-
-    \subsection{Tableau de variations}
-
-    \subimport*{content/}{ln/tab-var}
-
-
-% ----------------------- %
-
-
-\section{Puis vint l'exponentielle}
-
-    \subsection{Inverser le logarithme népérien}
-
-    \subimport*{content/}{exp/def}
-
-
-    \subsection{Equation fonctionnelle}
-
-    \subimport*{content/}{exp/func-eq}
-
-
-    \subsection{Tableau de variations (sans dérivée)}
-
-    \subimport*{content/}{exp/tab-var}
-
-
-    \subsection{Continuité, puis dérivabilité}
-
-    \subimport*{content/}{exp/eq-diff}
+\section*{2. Ordre 2}
+\[
+y'' + ay' + by = f(t), \qquad (a, b) \in \mathbb{R}^2
+\]
+
+\begin{itemize}
+    \item \textbf{Équation homogène :} $y'' + ay' + by = 0$ (si $b = 0$, on se ramène à l'ordre 1 via $(y' + ay)' = 0$).
+    
+    L'essai $y = k e^{rt}$ amène à considérer l'équation caractéristique :
+    \[
+    x^2 + ax + b = 0
+    \]
+    (si $r$ est racine, alors on a une solution).
+    
+    Soient $r_1$ et $r_2$ les racines dans $\mathbb{C}$ de $x^2 + ax + b = 0$ ($r_1 = r_2$ possible).
+    On sait que $r_1 + r_2 = -a$ et $r_1 r_2 = b$, d'où :
+    \begin{align*}
+        y'' + ay' + by = 0 
+        &\iff y'' - (r_1 + r_2)y' + r_1 r_2 y = 0 \\
+        &\iff y'' - r_1 y' - r_2 (y' - r_1 y) = 0.
+    \end{align*}
+    En posant $z = y' - r_1 y$, on obtient :
+    \[
+    z' - r_2 z = 0.
+    \]
+    \begin{itemize}
+        \item \emph{Cas 1 :} $z(t) = k e^{r_2 t}$, donc $y' - r_1 y = k e^{r_2 t}$.
+        \item \emph{Cas 2 :} on obtient
+        \[
+        y(t) = e^{r_1 t}\left(K + \int_0^t k e^{(r_2 - r_1)x}\,dx\right).
+        \]
+        \item \emph{Cas double ($r_1 = r_2$) :}
+        \[
+        y(t) = (K + k t) e^{r_1 t}.
+        \]
+        \item \emph{Cas distinct ($r_1 \neq r_2$, avec $b \neq 0$ ici) :}
+        \[
+        y(t) = K e^{r_1 t} + K' e^{r_2 t}.
+        \]
+    \end{itemize}
+    
+    \emph{Remarque :} ce qui précède n'est pas une équivalence logique, donc OK dans $\mathbb{C}$ !
+\end{itemize}
+
+\subsection*{Discussion sur $\mathbb{R}$ et $\mathbb{C}$}
+\begin{itemize}
+    \item \textbf{$r_1, r_2 \in \mathbb{R}$, $f : \mathbb{R} \to \mathbb{R}$ :} tout dans $\mathbb{R}$, OK dans ce qui précède.
+    \item \textbf{$r_1, r_2 \in \mathbb{C} \setminus \mathbb{R}$, $f : \mathbb{R} \to \mathbb{R}$ :}
+    
+    Que faire ? Pour $y'' + ay' + by = 0$, en posant $z = y + \bar{y} = 2\operatorname{Re}(y)$, on a $z'' + az' + bz = 0$ (idem via $\operatorname{Im}(y)$).
+    
+    D'où « deux » solutions :
+    \begin{align*}
+        z(t) &= k \cos(\alpha t) e^{rt} \\
+        z(t) &= k \sin(\alpha t) e^{rt}
+    \end{align*}
+    où $r_{1,2} = \alpha \pm i\beta$ (noté $r_{1,2} = \dots \pm i\alpha$ sur le brouillon).
+    
+    \emph{Critique :} cette approche a un problème : on perd l'équivalence sur l'unicité. On a des solutions, mais peut-être en manque-t-il ! Peut-on avoir « à la main » $d = 2$ ?
+\end{itemize}
+
+\section*{3. Dimension / Wronskien (page 4 du scan)}
+Soit $(z_i)_{i=1,2,3}$ trois solutions de $y'' + ay' + by = 0$ :
+\[
+\begin{vmatrix}
+z_1 & z_2 & z_3 \\
+z_1' & z_2' & z_3' \\
+z_1'' & z_2'' & z_3''
+\end{vmatrix} = 0
+\qquad \text{car } L_3 = -a L_2 - b L_1.
+\]
+\[
+\implies z_1, z_2, z_3 \text{ liées} \implies \dim \le 2 \implies \dim = 2 \quad \text{(on a deux solutions libres !)}
+\]
 
 \end{document}

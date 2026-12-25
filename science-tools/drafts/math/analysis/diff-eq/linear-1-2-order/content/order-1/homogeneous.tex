@@ -1,0 +1,50 @@
+Une bonne connaissance des dérivées usuelles donne sans effort que $w(t) = e^{-at}$ est une solution particulière de $\hdiffeq{a}$.
+
+
+\begin{remark}
+    Dans le cas où $\KK = \RR$, nous pouvons chercher une solution particulière $p$ vérifiant $p(t) > 0$ sur $\RR$.
+    Dès lors, $p^{\prime} + a p = 0$ donne $\frac{p^{\prime}}{p} = -a$, puis $\ln\big( p(t) \big) = -at + c$, et enfin $p(t) = e^c e^{-at} = k e^{-at}$ avec $k \in \RR$ une constante.
+    Ceci étant dit, qui nous dit que les solutions sont de signe constant? Rien!
+    Que se passe-t-il avec $\KK = \CC$?
+    \footnote{
+        Il existe des logarithmes dans $\CC$, mais nous n'en dirons pas plus, car cela nous amènerait vers un très long voyage (très beau malgré tout).
+    }
+    Par contre, la méthode particulière précédente nous amène à nous demander si toutes les solutions du cas général sont de la forme $k e^{-at}$.
+\end{remark}
+
+
+Soient $w$ la solution particulière précédente, et $y$ une solution quelconque de $\hdiffeqN{a}$.
+Notons les équivalences logiques suivantes.
+
+\medskip
+\begin{stepcalc}[style=ar*, ope=\iff]
+    \exists k \in \KK, y = k w \text{ sur } \KK
+\explnext*{Linéarité de la dérivation.}{Qui peut le plus peut le moins.}
+    \exists k \in \KK, y = k w \text{ et } y^{\prime} = k w^{\prime}\text{ sur } \KK
+\explnext{}
+    \forall t \in \KK, 
+    \begin{vmatrix} 
+        w(t) & y(t) \\
+        w^{\prime}(t) & y^{\prime}(t)
+    \end{vmatrix}
+    = 0
+\end{stepcalc}
+
+Or, dans la matrice
+$\begin{pmatrix} 
+  w(t) & y(t) \\
+  w^{\prime}(t) & y^{\prime}(t)
+ \end{pmatrix}$,
+nous avons $L_2 = -a L_1$, donc 
+$\begin{vmatrix} 
+  w(t) & y(t) \\
+  w^{\prime}(t) & y^{\prime}(t)
+ \end{vmatrix}
+ = 0$
+sur $\KK$,
+puis $\exists k \in \KK$ tel que $y = k w$ sur $\KK$.
+
+
+\begin{fact}
+    Les solutions sur $\KK$ de $\hdiffeq{a}$ sont de la forme $y(t) = k e^{-at}$ avec $k \in \KK$ une constante.
+\end{fact}
