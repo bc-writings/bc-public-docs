@@ -20,7 +20,7 @@
 \NewDocumentCommand{ \hdiffeq }{ m }{\hdiffeqN{#1} : \fulldiffeq{#1}{0}}
 
 \NewDocumentCommand{ \diffeqN }{ m m }{\hdiffeqN{#1}^{\mkern1mu #2}}
-\NewDocumentCommand{ \diffeq }{ m m }{\diffeqN{#1}{#2} : \fulldiffeq{#1}{#2(t)}}
+\NewDocumentCommand{ \diffeq }{ m m }{\diffeqN{#1}{#2} : \fulldiffeq{#1}{#2}}
 
 
 \NewDocumentCommand{ \fullddiffeq }{ m m m }{y^{\,\prime\prime} + #1 y^{\,\prime} + #2 y = #3}
@@ -29,7 +29,7 @@
 \NewDocumentCommand{ \hddiffeq }{ m m }{\hddiffeqN{#1}{#2} : \fullddiffeq{#1}{#2}{0}}
 
 \NewDocumentCommand{ \ddiffeqN }{ m m m }{\hddiffeqN{#1}{#2}^{\mkern1mu #3}}
-\NewDocumentCommand{ \ddiffeq }{ m m m }{\ddiffeqN{#1}{#2}{#3} : \fullddiffeq{#1}{#2}{#3(t)}}
+\NewDocumentCommand{ \ddiffeq }{ m m m }{\ddiffeqN{#1}{#2}{#3} : \fullddiffeq{#1}{#2}{#3}}
 
 
 \begin{document}
@@ -90,7 +90,7 @@
 
 \medskip
 
-Dans ce document, nous utilisons les notations suivantes.
+Dans ce texte, nous utilisons les notations suivantes.
 %
 \begin{itemize}
     \item $\KK$ désignera soit $\RR$, soit $\CC$.
