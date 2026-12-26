@@ -1,0 +1,32 @@
+Soient $r_1$ et $r_2$ les \frquote{deux} racines complexes, éventuellement égales, de $r^2 + a r + b$ où $(a ; b) \in \RR^2$.
+Si $(r_1 ; r_2) \in \RR^2$, la démarche de la section précédente reste valable dans $\RR$.
+Nous aboutissons donc au fait partiel suivant.
+
+\begin{fact} \label{R-homo-2-split}
+    Supposons que $r^2 + a r + b$ admette \frquote{deux} racines réelles $r_1$ et $r_2$, éventuellement égales.
+    Les solutions sur $\RR$ de $\hddiffeq{a}{b}$ sont de l'une des deux formes suivantes où $(k_1 ; k_2) \in \RR$ est un couple de constantes.
+    
+    \begin{enumerate}
+        \item Si $r_1 = r_2$,
+        $y(t) = \big( k_1  + k_2 t \big) \ee^{r_1 t}$.
+
+        \item Si $r_1 \neq r_2$,
+        $y(t) = k_1 \ee^{r_1 t} + k_2 \ee^{r_2 t}$.
+    \end{enumerate}
+\end{fact}
+
+
+
+\begin{remark}
+    Supposons que $r^2 + a r + b$ admet \frquote{deux} racines complexes non réelles $r_1$ et $r_2$ de formes algébriques
+    $r_1 = \alpha + \ii \beta$ 
+    et
+    $r_2 = \alpha - \ii \beta$.
+    %
+    Via $\Re$, $\Im$ et les solutions complexes de $\hddiffeqN{a}{b}$, il est rapide d'exhiber les deux solutions particulières
+    $w_1: t \mapsto \cos(\beta t) e^{\alpha t}$
+    et
+    $w_2: t \mapsto \sin(\beta t) e^{\alpha t}$.
+    %
+    Les difficultés commencent lorsque l'on cherche à justifier que toutes les solutions sont de la forme $t \mapsto k_1 w_1(t) + k_2 w_2(t)$ avec $(k_1 ; k_2) \in \RR$ un couple de constantes.
+\end{remark}
