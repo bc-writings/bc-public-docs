@@ -1,1 +1,30 @@
-EEEE
+Dans ce cas, qui va nous servir bientôt, nous pouvons calculer
+$i(t) = \int_{0}^{t} c \ee^{r t} \ee^{a x} dx = c \int_{0}^{t} \ee^{(a + r) t} dx$.
+%
+\begin{itemize}
+    \item \textbf{\boldmath Cas 1: $r = - a$.}
+    Ici, $i(t) = c t$ sur $\KK$.
+
+
+    \item \textbf{\boldmath Cas 2: $r \neq - a$.}
+    Ici, $i(t) = \frac{c}{a + r} \big( \ee^{(a + r) t} - 1 \big)$ sur $\KK$.
+\end{itemize}
+
+
+Ceci donne directement le fait suivant.
+
+\begin{fact} \label{non-homo-1-exp}
+    \leavevmode
+    
+    \begin{enumerate}
+        \item Si $c \in \KK$,
+        les solutions sur $\KK$ de $\fulldiffeq{a}{c \ee^{- a t}}$ sont de la forme
+        $y(t) = \big( k  + c t \big) \ee^{-at} $
+        avec $k \in \KK$ une constante.
+
+        \item Si $c \in \KK$, $r \in \KK$ et $r \neq -a$,
+        les solutions sur $\KK$ de $\fulldiffeq{a}{c \ee^{r t}}$ sont de la forme
+        $y(t) = \big( k  + \frac{c}{a + r} \ee^{(a + r) t} \big) \ee^{-at} $
+        avec $k \in \KK$ une constante.
+    \end{enumerate}
+\end{fact}

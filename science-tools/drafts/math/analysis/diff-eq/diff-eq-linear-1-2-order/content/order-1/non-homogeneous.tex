@@ -1,10 +1,11 @@
 Procédons par analyse-synthèse.
 
-\smallskip
+
+\medskip
 
 \textbf{Analyse.}
 Soit $y$ une solution éventuelle sur $\KK$ de $\diffeq{a}{f}$.
-Posons alors, sur $\KK$, $k(t) = e^{at} y(t)$, \emph{i.e.} $y(t) = k(t) e^{-at}$.
+Posons alors, sur $\KK$, $k(t) = \ee^{at} y(t)$, \emph{i.e.} $y(t) = k(t) \ee^{-at}$.
 \footnote{
     Ceci petit jeu d'écritures est appelé \emph{\frquote{méthode de la variation de la constante}}.
 }
@@ -13,40 +14,35 @@ Nous avons alors les implications logiques suivantes.
 \smallskip
 \begin{stepcalc}[style=ar*, ope=\implies]
     y^{\,\prime}(t) + a y(t) = f(t) \text{ sur } \KK
-\explnext*{$y(t) = k(t) e^{-at}$}{}
-     k^{\,\prime}(t) e^{-at} - a k(t) e^{-at} + a k(t) e^{-at} = f(t) \text{ sur } \KK
+\explnext*{$y(t) = k(t) \ee^{-at}$}{}
+     k^{\,\prime}(t) \ee^{-at} - a k(t) \ee^{-at} + a k(t) \ee^{-at} = f(t) \text{ sur } \KK
 \explnext{}
-    k^{\,\prime}(t) e^{-at} = f(t) \text{ sur } \KK
+    k^{\,\prime}(t) \ee^{-at} = f(t) \text{ sur } \KK
 \explnext{}
-    k^{\,\prime}(t) = f(t) e^{at} \text{ sur } \KK
+    k^{\,\prime}(t) = f(t) \ee^{at} \text{ sur } \KK
 \end{stepcalc}
 \smallskip
 
 Comme $f$ et $\exp$ sont intégrables sur tout compact de $\KK$, nous pouvons choisir la solution particulière
-$k: t \in \KK \mapsto \int_{0}^{t} f(x) e^{a x} dx \in \KK$.
+$k: t \in \KK \mapsto \int_{0}^{t} f(x) \ee^{a x} dx \in \KK$.
 (ici, nous intégrons sur l'intervalle géométrique allant de $0$ à $t$, c'est-à-dire sur l'ensemble des nombres de $\KK$ de la forme $0 + \lambda t$ avec $\lambda \in \RR$ vérifiant $0 \leq \lambda \leq 1$).
-
-\smallskip
-
-\textbf{Synthèse.}
-YYY
+Le théorème fondamental de l'analyse, cas réel et complexe, nous donne que $k^{\,\prime}(t) = f(t) \ee^{at}$ sur $\KK$. 
+Nous obtenons donc la solution particulière définie sur $\KK$ par 
+$w(t) = \ee^{-a t} \, \int_{0}^{t} f(x) \ee^{a x} dx$.
 
 
+\medskip
 
+\textbf{Synthèse.} 
+Soient $w$ la solution particulière précédente, et $y$ une solution quelconque de $\diffeqN{a}{f}$.
+Comme $(y - w)^{\,\prime} + a (y - w) = f(t) - f(t) = 0$ sur $\KK$, le cas homogène nous donne sur $\KK$, 
+$y(t) - w(t) = k \ee^{-at}$,
+c'est-à-dire
+$y(t) = k \ee^{-at} + \ee^{-a t} \, \int_{0}^{t} f(x) \ee^{a x} dx$,
+avec $k \in \KK$ une constante. (voir le fait \ref{homo-1}).
 
-
-
- (si $y$ existe, et réciproquement) :
-    \[
-    y' + ay = (w e^{-at})' - w e^{-at} \quad \text{(en fait } y' + ay = e^{-at} w'\text{)}
-    \]
-    Donc
-    \[
-    w = \int^t f(x) e^{ax}\,dx \quad \text{OK !}
-    \]
-    ou
-    \[
-    w = \int_0^t f(x) e^{ax}\,dx + k.
-    \]
-    
-    \emph{Cas particulier :} $f(x) = k e^{\omega x}$ avec $\omega = -a$ ou $\omega \neq -a$ (pour la suite / $y$).
+\begin{fact} \label{non-homo-1}
+    Si $f$ est dérivable sur $\KK$, les solutions sur $\KK$ de $\diffeq{a}{f}$ sont de la forme
+    $y(t) = \big( k  + \int_{0}^{t} f(x) \ee^{a x} dx \big) \ee^{-at} $
+    avec $k \in \KK$ une constante.
+\end{fact}
