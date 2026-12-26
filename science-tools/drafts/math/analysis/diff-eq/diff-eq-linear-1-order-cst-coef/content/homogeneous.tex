@@ -1,23 +1,28 @@
-Une bonne connaissance des dérivées usuelles donne sans effort que $w(t) = \ee^{-at}$ est une solution particulière de $\hdiffeq{a}$.
+Une bonne connaissance des dérivées usuelles donne sans effort que $w: t \mapsto \ee^{-at}$ est une solution particulière de $\hdiffeq{a}$.
 
 
 \begin{remark}
     Dans le cas où $\KK = \RR$, nous pouvons chercher une solution particulière $p$ vérifiant $p(t) > 0$ sur $\RR$.
     Dès lors, $p^{\,\prime} + a p = 0$ donne $\frac{p^{\,\prime}}{p} = -a$, puis $\ln\big( p(t) \big) = -at + c$, et enfin $p(t) = \ee^c \ee^{-at} = k \ee^{-at}$ avec $k \in \RR$ une constante.
-    Ceci étant dit, qui nous dit que les solutions sont de signe constant? Rien!
+    Ceci étant noté, qui nous dit que les solutions sont de signe constant? Rien!
     Que se passe-t-il avec $\KK = \CC$?
     \footnote{
         Il existe des logarithmes dans $\CC$, mais nous n'en dirons pas plus, car cela nous amènerait vers un trop long voyage (très beau malgré tout).
     }
-    Par contre, la méthode particulière précédente nous amène à nous demander si toutes les solutions du cas général sont de la forme $k \ee^{-at}$.
+    Par contre, ce qui précède amène à se demander si toutes les solutions du cas général sont de la forme $k \ee^{-at}$.
 \end{remark}
 
 
-Soient $w$ la solution particulière précédente, et $y$ une solution quelconque de $\hdiffeqN{a}$. Il est naturelle de considérer $w = y \ee^{at}$. Nous avons alors:
+%\medskip
+
+\textbf{Analyse.}
+Soit $y$ une solution quelconque de $\hdiffeqN{a}$.
+Comme $\big[ y(t) = k \ee^{-at} \iff y(t) \ee^{at} = k \big]$,
+nous allons considérer $z: t \mapsto y(t) \ee^{at}$. Nous avons alors:
 
 \smallskip
 \begin{stepcalc}[style=sar]
-    w^{\,\prime}
+    z^{\,\prime}
 \explnext{}
     y^{\,\prime} \ee^{at} + a y \ee^{at}
 \explnext{}
@@ -27,8 +32,13 @@ Soient $w$ la solution particulière précédente, et $y$ une solution quelconqu
 \end{stepcalc}
 \smallskip
 
-Comme $\forall k \in \KK$, $w^{\,\prime} = 0$, nous avons une constante $k \in \KK$ telle que $w = k$, \emph{i.e.} $y = k \ee^{-at}$. Nous arrivons au fait suivant.
+Comme $z^{\,\prime} = 0$ sur $\KK$, nous avons une constante $k \in \KK$ telle que $z: t \mapsto k$, \emph{i.e.} $y: t \mapsto k \ee^{-at}$.
 
+
+\medskip
+
+\textbf{Synthèse.}
+Clairement, $y: t \mapsto k \ee^{-at}$ est une solution sur $\KK$ de $\hdiffeqN{a}$, d'où le fait suivant.
 
 \begin{fact} \label{homo-1}
     Les solutions sur $\KK$ de $\hdiffeq{a}$ sont de la forme $y(t) = k \ee^{-at}$ avec $k \in \KK$ une constante.

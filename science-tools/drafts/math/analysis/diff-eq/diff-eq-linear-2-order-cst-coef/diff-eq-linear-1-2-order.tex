@@ -1,0 +1,180 @@
+\documentclass[12pt]{amsart}
+
+\usepackage{bc-writings}
+
+\hypersetup{hidelinks}
+
+
+\AddToHook{env/stepcalc/before}{\smallskip}
+\AddToHook{env/stepcalc/after}{\smallskip}
+
+
+\newcommand\KK{\setalge{K}}
+
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\NewDocumentCommand{ \fulldiffeq }{ m m }{y^{\,\prime} + #1 y = #2}
+
+\NewDocumentCommand{ \hdiffeqN }{ m }{\textbf{Ed}_{\mkern1mu #1}}
+\NewDocumentCommand{ \hdiffeq }{ m }{\hdiffeqN{#1} : \fulldiffeq{#1}{0}}
+
+\NewDocumentCommand{ \diffeqN }{ m m }{\hdiffeqN{#1}^{\mkern1mu #2}}
+\NewDocumentCommand{ \diffeq }{ m m }{\diffeqN{#1}{#2} : \fulldiffeq{#1}{#2(t)}}
+
+
+\NewDocumentCommand{ \fullddiffeq }{ m m m }{y^{\,\prime\prime} + #1 y^{\,\prime} + #2 y = #3}
+
+\NewDocumentCommand{ \hddiffeqN }{ m m }{\textbf{Ed}_{\mkern1mu #1, #2}}
+\NewDocumentCommand{ \hddiffeq }{ m m }{\hddiffeqN{#1}{#2} : \fullddiffeq{#1}{#2}{0}}
+
+\NewDocumentCommand{ \ddiffeqN }{ m m m }{\hddiffeqN{#1}{#2}^{\mkern1mu #3}}
+\NewDocumentCommand{ \ddiffeq }{ m m m }{\ddiffeqN{#1}{#2}{#3} : \fullddiffeq{#1}{#2}{#3(t)}}
+
+
+\begin{document}
+
+
+\title{Equations différentielles linéaires d'ordre 1 et 2 à coefficients constants (P.1)}
+\author{Christophe BAL}
+\date{25 Décembre 2026}
+
+\maketitle
+
+\begin{center}
+    \itshape
+    Document, avec son source \LaTeX, disponible sur la page
+
+    \url{https://github.com/bc-writings/bc-public-docs/tree/main/math/analysis/real/exp-via-ln-via-int}.
+\end{center}
+
+
+\bigskip
+
+
+\begin{center}
+    \hrule\vspace{.3em}
+    {
+        \fontsize{1.35em}{1em}\selectfont
+        \textbf{Mentions \og légales \fg}
+    }
+
+    \vspace{0.45em}
+    \doclicenseThis
+    \hrule
+\end{center}
+
+
+\bigskip
+
+
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+
+% ----------------------- %
+
+
+\newpage
+
+\begin{meta-abstract*}
+    Ce document propose une approche élémentaire des équations différentielles linéaires à coefficients constants d'ordre 1 et 2, avec ou sans second membre.
+    Nous nous appuierons juste sur les notions
+    d'exponentielles réelle et complexe, 
+    le théorème fondamental de l'analyse (cas réel et complexe),
+    et le déterminant de dimension 2.
+    \footnote{
+        L'approche matricielle pour les ordres $n \ge 2$ est très élégante, mais elle suppose de maîtriser l'exponentielle d'une matrice, une notion non abordable en début de cursus post-bac.  
+    }
+    Les idées présentées, et complétées au cas réel, ci-après
+    \footnote{
+        La méthode de l'ouvrage cité ne fonctionne que dans $\CC$.
+    }
+    se trouvent dans le divertissant livre \emph{\frquote{Fonctions génératrices et relations de récurrence}} de Paul Jolissaint, aux éditions PPUR (date: 11.05.2015).
+\end{meta-abstract*}
+
+
+% ----------------------- %
+
+
+\section{A l'ordre 1}
+
+Dans cette section, nous utilisons les notations suivantes.
+%
+\begin{itemize}
+    \item $\KK$ désignera soit $\RR$, soit $\CC$.
+
+    \item Pour $a \in \KK^{*}$ et $f: \KK \rightarrow \KK$ dérivable sur $\KK$, 
+    \footnote{
+        Si $\KK = \CC$, la dérivabilité est la $\CC$-dérivabilité.
+    }
+    nous considérons, sur $\KK$, les équations différentielles
+    $\hdiffeq{a}$ et $\diffeq{a}{f}$
+    (elles sont linéaires d'ordre 1 et à coefficient constant).
+    \footnote{
+        Si $a = 0$, nous retombons sur un classique calcul de primitive.
+    }
+\end{itemize}
+
+
+\subsection{\boldmath Cas homogène -- Etude de $\hdiffeq{a}$}
+
+\subimport*{content/}{order-1/homogeneous}
+
+
+\subsection{\boldmath Cas avec un 2\up{d} membre -- Etude de $\diffeq{a}{f}$}
+
+\subimport*{content/}{order-1/non-homogeneous}
+
+
+\subsection{\boldmath Cas particulier d'un 2\up{d} membre constant}
+
+\subimport*{content/}{order-1/cst-forcing-func}
+
+
+\subsection{\boldmath Cas particulier d'un 2\up{d} membre du type $f(t) = c \, \textbf{e}^{r t}$}
+
+\subimport*{content/}{order-1/exp-forcing-func}
+
+
+% ----------------------- %
+
+
+\section{A l'ordre 2}
+
+Dans cette section, nous utilisons les notations suivantes.
+%
+\begin{itemize}
+    \item $\KK$ désignera soit $\RR$, soit $\CC$.
+
+    \item Pour $(a; b) \in \KK^2$ et $f: \KK \rightarrow \KK$ dérivable sur $\KK$,
+    nous considérons, sur $\KK$, les équations différentielles
+    $\hddiffeq{a}{b}$ et $\ddiffeq{a}{b}{f}$
+    (elles sont linéaires d'ordre 2 et à coefficients constants).
+    \footnote{
+        Lorsque $b = 0$, on peut se ramener directement au fait \ref{non-homo-1-cst} via $(y' + ay)' = 0$, \emph{i.e.} $y' + ay = c$ avec $c \in \KK$ .
+    }
+\end{itemize}
+
+
+\subsection{\boldmath Cas homogène complexe -- Etude de $\hddiffeq{a}{b}$}
+
+\subimport*{content/}{order-2/homogeneous-C}
+
+
+\subsection{\boldmath Cas homogène réel -- Etude de $\hddiffeq{a}{b}$}
+
+\subimport*{content/}{order-2/homogeneous-R}
+
+
+\subsection{\boldmath Cas avec un 2\up{d} membre -- Etude de $\ddiffeq{a}{b}{f}$}
+
+\subimport*{content/}{order-2/non-homogeneous}
+
+
+% ----------------------- %
+
+
+\section{Aller plus loin}
+
+\end{document}

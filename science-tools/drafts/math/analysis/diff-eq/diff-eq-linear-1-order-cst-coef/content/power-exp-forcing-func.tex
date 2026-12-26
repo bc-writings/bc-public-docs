@@ -1,0 +1,82 @@
+Pour $f: t \mapsto c t^n \ee^{r t}$ où $n \in \NNs$,
+comme
+$i(t) = c \int_{0}^{t} x^n \ee^{(a + r) x} dx$,
+nous avons deux cas.
+%
+\begin{itemize}
+    \item \textbf{\boldmath Cas 1: $r = - a$.}
+    Ici, $i(t) = c \frac{t^{n+1}}{n+1}$ sur $\KK$.
+
+
+    \item \textbf{\boldmath Cas 2: $r \neq - a$.}
+    Ici, nous calculons $\int_{0}^{t} x^n \ee^{(a + r) x} dx$ via des intégrations par partie.
+
+    \smallskip
+    \noindent
+    \kern-.75em\begin{stepcalc}[style=sar]
+          \int_{0}^{t} x^n \ee^{(a + r) x} dx
+    \explnext{}
+          \hook*[sb]{x^n \frac{1}{a+r} \ee^{(a + r) x}}{x}{0}{t}
+        - \frac{1}{a+r} \int_{0}^{t} n x^{n-1} \ee^{(a + r) x} dx
+    \explnext*{$n > 0$}{}
+          \frac{1}{a+r} t^n \ee^{(a + r) t}
+        - \frac{n}{a+r} \int_{0}^{t} x^{n-1} \ee^{(a + r) x} dx
+    \explnext{}
+        \dots
+    \explnext{}
+          \dsum_{j=1}^{n} \frac{n! (-1)^{n-j}}{j! (a+r)^{n-j+1}} t^j \ee^{(a + r) t}
+        - \frac{n! (-1)^{n-1}}{(a+r)^{n}} \int_{0}^{t} \ee^{(a + r) x} dx
+    \explnext{}
+          \dsum_{j=1}^{n} \frac{n! (-1)^{n-j}}{j! (a+r)^{n-j+1}} t^j \ee^{(a + r) t}
+        + \frac{n! (-1)^{n}}{(a+r)^{n+1}} ( \ee^{(a + r) t} - 1 )
+    \explnext{}
+          \dsum_{j=0}^{n} \frac{n! (-1)^{n-j}}{j! (a+r)^{n-j+1}} t^j \ee^{(a + r) t}
+        - \frac{n! (-1)^{n}}{(a+r)^{n+1}}
+    \end{stepcalc}
+    \smallskip
+
+    \noindent
+    Cette formule se valide sur $\NN$, et non juste $\NNs$, via une récurrence avec l'étape cruciale suivante.
+
+    \smallskip
+    \noindent
+    \kern-.75em\begin{stepcalc}[style=sar]
+          \int_{0}^{t} x^{n+1} \ee^{(a + r) x} dx
+    \explnext{}
+          \hook*[sb]{x^{n+1} \frac{1}{a+r} \ee^{(a + r) x}}{x}{0}{t}
+        - \frac{1}{a+r} \int_{0}^{t} (n+1) x^n \ee^{(a + r) x} dx
+    \explnext{}
+          \frac{1}{a+r} t^{n+1} \ee^{(a + r) t}
+        - \frac{(n+1)}{a+r} \big(
+              \dsum_{j=0}^{n} \frac{n! (-1)^{n-j}}{j! (a+r)^{n-j+1}} t^j \ee^{(a + r) t}
+            - \frac{n! (-1)^{n}}{(a+r)^{n+1}}
+          \big)
+    \explnext{}
+          \frac{1}{a+r} t^{n+1} \ee^{(a + r) t}
+        + \dsum_{j=0}^{n} \frac{(n+1)! (-1)^{n-j+1}}{j! (a+r)^{n-j+2}} t^j \ee^{(a + r) t}
+        + \frac{(n+1)! (-1)^{n}}{(a+r)^{n+2}}
+    \explnext{}
+          \dsum_{j=0}^{n+1} \frac{(n+1)! (-1)^{n+1-j}}{j! (a+r)^{n+1-j+1}} t^j \ee^{(a + r) t}
+        - \frac{(n+1)! (-1)^{n+1}}{(a+r)^{n+1+1}}
+    \end{stepcalc}
+    \smallskip
+\end{itemize}
+
+
+Ceci donne le fait suivant qui généralise le fait \ref{non-homo-1-exp}, et est utile à l'étude d'une équation différentielle linéaire homogène d'ordre $n$ à coefficients constants (mais ceci est une autre histoire).
+
+\begin{fact} \label{non-homo-1-power-exp}
+    \leavevmode
+
+    \begin{enumerate}
+        \item Si $n \in \NN$ et $c \in \KK$,
+        les solutions sur $\KK$ de $\fulldiffeq{a}{c t^n \ee^{- a t}}$ sont de la forme
+        \mbox{$y(t) = \big( k  + c \frac{t^{n+1}}{n+1} \big) \ee^{-at}$}
+        avec $k \in \KK$ une constante.
+
+        \item Si $n \in \NN$, $c \in \KK$, $r \in \KK$ et $r \neq -a$,
+        les solutions sur $\KK$ de $\fulldiffeq{a}{c t^n \ee^{r t}}$ sont de la forme
+        $y(t) = \Big( k + \big( \dsum_{j=0}^{n} \frac{n! (-1)^{n-j}}{j! (a+r)^{n-j+1}} t^j \big) c \ee^{(a + r) t} \Big) \ee^{-at}$
+        avec $k \in \KK$ une constante.
+    \end{enumerate}
+\end{fact}

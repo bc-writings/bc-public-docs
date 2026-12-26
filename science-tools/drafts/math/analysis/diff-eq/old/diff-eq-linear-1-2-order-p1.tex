@@ -11,6 +11,8 @@
 
 \newcommand\KK{\setalge{K}}
 
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
 
 \NewDocumentCommand{ \fulldiffeq }{ m m }{y^{\,\prime} + #1 y = #2}
 
@@ -33,9 +35,9 @@
 \begin{document}
 
 
-\title{Equations différentielles linéaires à coefficients constants d'ordre 1 et 2}
+\title{Equations différentielles linéaires d'ordre 1 et 2 à coefficients constants (P.1)}
 \author{Christophe BAL}
-\date{25 Décembre 2026}
+\date{25 Déc. 2026 - 26 Déc. 2026}
 
 \maketitle
 
@@ -79,11 +81,12 @@
     Ce document propose une approche élémentaire des équations différentielles linéaires à coefficients constants d'ordre 1 et 2, avec ou sans second membre.
     Nous nous appuierons juste sur les notions
     d'exponentielles réelle et complexe, 
-    et le théorème fondamental de l'analyse (cas réel et complexe).
+    le théorème fondamental de l'analyse (cas réel et complexe),
+    et le déterminant de dimension 2.
     \footnote{
         L'approche matricielle pour les ordres $n \ge 2$ est très élégante, mais elle suppose de maîtriser l'exponentielle d'une matrice, une notion non abordable en début de cursus post-bac.  
     }
-    Les idées présentées et complétées ci-après
+    Les idées présentées, et complétées au cas réel, ci-après
     \footnote{
         La méthode de l'ouvrage cité ne fonctionne que dans $\CC$.
     }
@@ -124,12 +127,12 @@ Dans cette section, nous utilisons les notations suivantes.
 \subimport*{content/}{order-1/non-homogeneous}
 
 
-\subsection{\boldmath Cas avec un 2\up{d} membre constant}
+\subsection{\boldmath Cas particulier d'un 2\up{d} membre constant}
 
 \subimport*{content/}{order-1/cst-forcing-func}
 
 
-\subsection{\boldmath Cas avec un 2\up{d} membre du type $f(t) = c \, \textbf{e}^{r t}$}
+\subsection{\boldmath Cas particulier d'un 2\up{d} membre du type $f(t) = c \, \textbf{e}^{r t}$}
 
 \subimport*{content/}{order-1/exp-forcing-func}
 
@@ -147,7 +150,7 @@ Dans cette section, nous utilisons les notations suivantes.
     \item Pour $(a; b) \in \KK^2$ et $f: \KK \rightarrow \KK$ dérivable sur $\KK$,
     nous considérons, sur $\KK$, les équations différentielles
     $\hddiffeq{a}{b}$ et $\ddiffeq{a}{b}{f}$
-    (elles sont linéaires d'ordre 2 et à coefficient constant).
+    (elles sont linéaires d'ordre 2 et à coefficients constants).
     \footnote{
         Lorsque $b = 0$, on peut se ramener directement au fait \ref{non-homo-1-cst} via $(y' + ay)' = 0$, \emph{i.e.} $y' + ay = c$ avec $c \in \KK$ .
     }
@@ -167,5 +170,11 @@ Dans cette section, nous utilisons les notations suivantes.
 \subsection{\boldmath Cas avec un 2\up{d} membre -- Etude de $\ddiffeq{a}{b}{f}$}
 
 \subimport*{content/}{order-2/non-homogeneous}
+
+
+% ----------------------- %
+
+
+\section{Aller plus loin}
 
 \end{document}

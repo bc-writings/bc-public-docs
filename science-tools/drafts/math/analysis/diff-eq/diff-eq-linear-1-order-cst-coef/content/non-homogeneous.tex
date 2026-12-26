@@ -1,8 +1,3 @@
-Procédons par analyse-synthèse.
-
-
-\medskip
-
 \textbf{Analyse.}
 Soit $y$ une solution éventuelle sur $\KK$ de $\diffeq{a}{f}$.
 Posons alors, sur $\KK$, $k(t) = \ee^{at} y(t)$, \emph{i.e.} $y(t) = k(t) \ee^{-at}$.
@@ -34,11 +29,12 @@ $w(t) = \ee^{-a t} \, \int_{0}^{t} f(x) \ee^{a x} dx$.
 
 \textbf{Synthèse.} 
 Soient $w$ la solution particulière précédente, et $y$ une solution quelconque de $\diffeqN{a}{f}$.
-Comme $(y - w)^{\,\prime} + a (y - w) = f(t) - f(t) = 0$ sur $\KK$, le cas homogène nous donne sur $\KK$, 
-$y(t) - w(t) = k \ee^{-at}$,
+Comme $(y - w)^{\,\prime} + a (y - w) = f - f = 0$ sur $\KK$, le cas homogène donne 
+$y(t) - w(t) = k \ee^{-at}$ sur $\KK$,
 c'est-à-dire
-$y(t) = k \ee^{-at} + \ee^{-a t} \, \int_{0}^{t} f(x) \ee^{a x} dx$,
+$y(t) = k \ee^{-at} + \ee^{-a t} \, \int_{0}^{t} f(x) \ee^{a x} dx$ sur $\KK$,
 avec $k \in \KK$ une constante. (voir le fait \ref{homo-1}).
+Nous aboutissons au fait suivant.
 
 \begin{fact} \label{non-homo-1}
     Si $f$ est dérivable sur $\KK$, les solutions sur $\KK$ de $\diffeq{a}{f}$ sont de la forme

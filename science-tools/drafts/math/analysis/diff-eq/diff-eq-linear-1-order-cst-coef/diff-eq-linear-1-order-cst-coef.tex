@@ -1,0 +1,130 @@
+\documentclass[12pt]{amsart}
+
+\usepackage{bc-writings}
+
+\hypersetup{hidelinks}
+
+
+\AddToHook{env/stepcalc/before}{\smallskip}
+\AddToHook{env/stepcalc/after}{\smallskip}
+
+
+\newcommand\KK{\setalge{K}}
+
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\NewDocumentCommand{ \fulldiffeq }{ m m }{y^{\,\prime} + #1 y = #2}
+
+\NewDocumentCommand{ \hdiffeqN }{ m }{\textbf{Ed}_{\mkern1mu #1}}
+\NewDocumentCommand{ \hdiffeq }{ m }{\hdiffeqN{#1} : \fulldiffeq{#1}{0}}
+
+\NewDocumentCommand{ \diffeqN }{ m m }{\hdiffeqN{#1}^{\mkern1mu #2}}
+\NewDocumentCommand{ \diffeq }{ m m }{\diffeqN{#1}{#2} : \fulldiffeq{#1}{#2}}
+
+
+\NewDocumentCommand{ \fullddiffeq }{ m m m }{y^{\,\prime\prime} + #1 y^{\,\prime} + #2 y = #3}
+
+\NewDocumentCommand{ \hddiffeqN }{ m m }{\textbf{Ed}_{\mkern1mu #1, #2}}
+\NewDocumentCommand{ \hddiffeq }{ m m }{\hddiffeqN{#1}{#2} : \fullddiffeq{#1}{#2}{0}}
+
+\NewDocumentCommand{ \ddiffeqN }{ m m m }{\hddiffeqN{#1}{#2}^{\mkern1mu #3}}
+\NewDocumentCommand{ \ddiffeq }{ m m m }{\ddiffeqN{#1}{#2}{#3} : \fullddiffeq{#1}{#2}{#3}}
+
+
+\begin{document}
+
+
+\title{Equations différentielles linéaires d'ordre 1 à coefficients constants}
+\author{Christophe BAL}
+\date{26 Déc. 2026}
+
+\maketitle
+
+\begin{center}
+    \itshape
+    Document, avec son source \LaTeX, disponible sur la page
+
+    \url{https://github.com/bc-writings/bc-public-docs/tree/main/math/analysis/real/exp-via-ln-via-int}.
+\end{center}
+
+
+\bigskip
+
+
+\begin{center}
+    \hrule\vspace{.3em}
+    {
+        \fontsize{1.35em}{1em}\selectfont
+        \textbf{Mentions \og légales \fg}
+    }
+
+    \vspace{0.45em}
+    \doclicenseThis
+    \hrule
+\end{center}
+
+
+\bigskip
+
+
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+
+% ----------------------- %
+
+
+\newpage
+
+\begin{meta-abstract*}
+    Ce document présente la résolution élémentaire et classique des équations différentielles linéaires à coefficients constants du 1\ier\ ordre, avec ou sans second membre.
+    Nous nous appuierons sur les notions d'exponentielles réelle et complexe, ainsi que sur le théorème fondamental de l'analyse (dans les cas réel et complexe).
+\end{meta-abstract*}
+
+
+\medskip
+
+Dans ce document, nous utilisons les notations suivantes.
+%
+\begin{itemize}
+    \item $\KK$ désignera soit $\RR$, soit $\CC$.
+
+    \item Pour $a \in \KK^{*}$ et $f: \KK \rightarrow \KK$ dérivable sur $\KK$, 
+    \footnote{
+        Si $\KK = \CC$, la dérivabilité est la $\CC$-dérivabilité.
+    }
+    nous considérons, sur $\KK$, les équations différentielles
+    $\hdiffeq{a}$ et $\diffeq{a}{f}$
+    (elles sont linéaires d'ordre 1 et à coefficient constant).
+    \footnote{
+        Si $a = 0$, nous retombons sur un classique calcul de primitive.
+    }
+\end{itemize}
+
+
+\section{Cas homogène -- Etude de $\hdiffeq{a}$}
+
+\subimport*{content/}{homogeneous}
+
+
+\section{Cas avec un 2\up{d} membre -- Etude de $\diffeq{a}{f}$}
+
+\subimport*{content/}{non-homogeneous}
+
+
+\section{Avec un 2\up{d} membre constant}
+
+\subimport*{content/}{cst-forcing-func}
+
+
+\section{Avec un 2\up{d} membre de type exponentiel}
+
+\subimport*{content/}{exp-forcing-func}
+
+
+\section{Avec un 2\up{d} membre de type \frquote{puissance fois exponentiel}}
+
+\subimport*{content/}{power-exp-forcing-func}
+
+\end{document}
