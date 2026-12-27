@@ -32,6 +32,10 @@
 \NewDocumentCommand{ \ddiffeq }{ m m m }{\ddiffeqN{#1}{#2}{#3} : \fullddiffeq{#1}{#2}{#3}}
 
 
+\NewDocumentCommand{ \harmodiffeqN }{ m }{\textbf{H}_{\mkern1mu #1}}
+\NewDocumentCommand{ \harmodiffeq }{ m }{\harmodiffeqN{#1} : y^{\,\prime\prime} + #1^2 y = 0}
+
+
 \begin{document}
 
 
@@ -80,7 +84,8 @@
 \begin{meta-abstract*}
     Ce document s'intéresse aux équations différentielles linéaires à coefficients constants du 2\ieme\ ordre, avec ou sans 2\up{d} membre, et ceci sans faire appel aux matrices, ni à la notion de discriminant d'une équation du 2\ieme\ degré.
     \footnote{
-        La méthode présentée, généralisable aux ordres $n > 2$, se trouve dans le divertissant livre \emph{\frquote{Fonctions génératrices et relations de récurrence}} de Paul Jolissaint, aux éditions PPUR (date: 11.05.2015).
+        La méthode présentée est généralisable aux ordres $n > 2$ dans le cas complexe.
+        Elle se trouve dans le divertissant livre \emph{\frquote{Fonctions génératrices et relations de récurrence}} de Paul Jolissaint, aux éditions PPUR (date: 11.05.2015).
         Vous trouverez une méthode très élémentaire via le discriminant d'un trinôme du 2\ieme\ degré, mais non généralisable aux ordres $n > 2$, dans le document \emph{\frquote{Résolution des équations différentielles linéaires du second ordre à coefficients constants}} de Daniel Perrin, qui était consultable via 
         \url{https://www.imo.universite-paris-saclay.fr/~daniel.perrin/CAPES/analyse/inte\%CC\%81grales-e\%CC\%81qua-diff/equadiff2010.pdf}
         le 27.12.2026.

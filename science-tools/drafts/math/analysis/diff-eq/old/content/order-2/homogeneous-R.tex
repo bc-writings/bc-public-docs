@@ -1,3 +1,86 @@
+
+
+\begin{itemize}
+    \item Forcément, $r_1 \neq r_2$ et $\overline{r_1} = r_2$.
+    Notons
+    $r_1 = \alpha + \ii \beta$ 
+    et
+    $r_2 = \alpha - \ii \beta$ 
+    les formes algébriques de $r_1$ et $r_2$. 
+ 
+
+    \item Dans $\CC$, nous avons la solution de $\RR$ dans $\CC$ donnée par $z(t) = \ee^{r_1 t} = \ee^{\alpha t} \ee^{\ii \beta t}$
+    (nous restreignons juste à $\RR$ l'une des solutions définies sur $\CC$ données par le fait \ref{C-homo-2}).
+    \footnote{
+        La suite montre que considérer aussi
+        $\ee^{r_2 t} = \ee^{\alpha t} \ee^{- \ii \beta t}$
+        ne nous sert à rien.
+    }
+
+
+    \item Si $h \in \RRs$, pour $z: \RR \rightarrow \CC$, nous avons:
+
+    \smallskip
+    \noindent
+    \kern-.9em\begin{stepcalc}[style=ar*]
+        \Re\big( \dfrac{z(t + h) - z(t)}{h} \big)
+    \explnext*{$\dfrac{1}{h} \in \RRs$}{}
+        \dfrac{1}{h} \Re\big( z(t + h) - z(t) \big)
+    \explnext{}
+        \dfrac{1}{h} \big( \Re\big( z(t + h) \big) - \Re\big( z(t) \big) \big)
+    \end{stepcalc}
+    \smallskip
+    
+    \noindent
+    Ceci implique que $\Re\big( z^{\,\prime}  \big) = \big( \Re(z) \big)^{\,\prime}$ (la dérivation se fait sur $\RR$, et non sur $\CC$).
+
+
+    \item Nous obtenons:
+
+    \smallskip
+    \noindent
+    \kern-.9em\begin{stepcalc}[style=ar*, ope={\implies}]
+        z^{\,\prime\prime} + a z^{\,\prime} + b z = 0
+    \explnext{}
+        \Re\big( z^{\,\prime\prime} + a z^{\,\prime} + b z \big) = 0
+    \explnext*{Voir le point précédent en \\ se souvenant que $(a ; b) \in \RR^2$.}{}
+        \big( \Re(z) \big)^{\,\prime\prime} + a \big( \Re(z) \big)^{\,\prime} + b \Re(z) = 0
+    \end{stepcalc}
+    \smallskip
+    
+    \noindent
+    Donc,
+    $ \Re\big( \ee^{r_1 t} \big)
+    = \cos(\beta t) e^{\alpha t}$
+    est une solution réelle sur $\RR$ de $\hddiffeq{a}{b}$.
+
+
+    \item Via $\Im$, nous obtenons une autre solution réelle sur $\RR$ de $\hddiffeq{a}{b}$, à savoir $\sin(\beta t) e^{\alpha t}$.
+\end{itemize}
+
+
+Passons maintenant au cas général.
+
+
+
+
+
+
+%
+%Via $\Re$, $\Im$ et les solutions complexes de $\hddiffeqN{a}{b}$, il est rapide d'exhiber les deux solutions particulières
+%$w_1: t \mapsto e^{\alpha t} \cos(\beta t)$
+%et
+%$w_2: t \mapsto e^{\alpha t} \sin(\beta t)$.
+%
+
+
+
+
+%Mais comment justifier que toutes les solutions sont de la forme $t \mapsto k_1 w_1(t) + k_2 w_2(t)$ avec $(k_1 ; k_2) \in \RR$ un couple de constantes?
+
+
+
+
 Pour comprendre la fin de notre preuve, nous allons faire un petit détour via le cas homogène d'ordre 1.
 Une autre façon de montrer le fait \ref{homo-1} est de raisonner comme suit.
 
