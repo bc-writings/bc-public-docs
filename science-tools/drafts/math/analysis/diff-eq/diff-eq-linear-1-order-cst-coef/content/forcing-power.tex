@@ -1,5 +1,6 @@
-Pour $f: t \mapsto c t^n$ où $n \in \NNs$,
-nous calculons $\int_{0}^{t} x^n {\ee}^{a x} dx$ via des intégrations par partie.
+Pour $f: t \mapsto t^n$, où $n \in \NNs$,
+finit le bricolage.
+Nous allons calculer $\int_{0}^{t} x^n {\ee}^{a x} dx$ via des intégrations par partie.
 
 \smallskip
 \begin{stepcalc}[style=sar]
@@ -78,7 +79,38 @@ Cette formule se valide sur $\NN$, et non juste $\NNs$, via une récurrence avec
 Ceci donne le fait suivant.
 
 \begin{fact} \label{non-homo-1-power}
-    Si $n \in \NN$, $c \in \KK$, alors
-    $w: t \mapsto c \dsum_{j=0}^{n} \frac{n!}{j!} \big( \frac{-1}{a} \big)^{n-j+1} t^j$
-    est une solution particulière sur $\KK$ de $\fulldiffeq{a}{c t^n}$.
+    Si $n \in \NN$, alors
+    $w: t \mapsto - \dsum_{j=0}^{n} \frac{n!}{j!} \big( \frac{-1}{a} \big)^{n-j+1} t^j$
+    est une solution particulière sur $\KK$ de $\fulldiffeq{a}{t^n}$.
 \end{fact}
+
+
+\begin{example} \label{forcing-power-2}
+    Par exemple, pour  $\fulldiffeq{a}{t^2}$, nous avons la solution particulière suivante.
+    
+    \smallskip
+    \begin{stepcalc}[style=sar]
+        \displaystyle
+        - \sum_{j=0}^{2} \frac{2!}{j!} \big( \frac{-1}{a} \big)^{3-j} t^j
+    \explnext{}
+        \displaystyle
+        - 2 \big( \frac{-1}{a} \big)^{3}
+        - 2 \big( \frac{-1}{a} \big)^{2} t
+        -   \big( \frac{-1}{a} \big) t^2
+    \explnext{}
+        \displaystyle
+        \frac{1}{a^3} (2 - 2 a t + a^2 t^2)
+    \end{stepcalc}
+    \smallskip
+    
+    Ce qui suit valide que nous avons bien une solution particulière.
+    
+    \smallskip
+    \begin{stepcalc}[style=ar*]
+        (2 - 2 a t + a^2 t^2)^{\,\prime} + a (2 - 2 a t + a^2 t^2)
+    \explnext{}
+        - 2 a + 2 a^2 t + 2 a - 2 a^2 t + a^3 t^2
+    \explnext{}
+        a^3 t^2
+    \end{stepcalc}
+\end{example}

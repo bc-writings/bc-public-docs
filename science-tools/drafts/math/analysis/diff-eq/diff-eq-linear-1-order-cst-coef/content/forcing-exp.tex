@@ -1,15 +1,26 @@
-Pour $f: t \mapsto c \ee^{r t}$, 
-comme
-$i(t) = \int_{0}^{t} c \ee^{r x} \ee^{a x} dx = c \int_{0}^{t} \ee^{(a + r) x} dx$,
-nous avons deux cas.
+Pour $f: t \mapsto \ee^{r t}$, il est évident de considérer $w: t \mapsto k(t) \ee^{rt}$.
+Nous avons alors les équivalences logiques suivantes sur $\KK$.
+
+\smallskip
+\begin{stepcalc}[style=ar*, ope=\implies]
+    w^{\,\prime}(t) + a w(t) = f(t)
+\explnext{}
+    k^{\,\prime}(t) \ee^{rt} + r k(t) \ee^{rt} + a k(t) \ee^{rt} = \ee^{r t}
+\explnext*{$\forall t \in \KK$, $\ee^{r t} \neq 0$}{}
+    k^{\,\prime}(t) + (a + r) k(t) = 1
+\end{stepcalc}
+\smallskip
+
+Deux cas sont possibles.
 %
 \begin{itemize}
     \item \textbf{\boldmath Cas 1: $r = - a$.}
-    Ici, $i(t) = c t$ sur $\KK$.
+    Ici, $k^{\,\prime}(t) = 1$ sur $\KK$,
+    donc $k: t \mapsto t$ convient.
 
 
     \item \textbf{\boldmath Cas 2: $r \neq - a$.}
-    Ici, $i(t) = \frac{c}{a + r} \big( \ee^{(a + r) t} - 1 \big)$ sur $\KK$.
+    Ici, le cas d'un 2\up{d} membre constant donne la solution particulière $k: t \mapsto \frac{1}{a + r}$.
 \end{itemize}
 
 
@@ -19,12 +30,21 @@ Ceci donne directement le fait suivant.
     \leavevmode
     
     \begin{enumerate}
-        \item Si $c \in \KK$, alors
-        $w: t \mapsto c t \ee^{-at}$
-        est une solution particulière sur $\KK$ de $\fulldiffeq{a}{c \ee^{-a t}}$.
+        \item 
+        $w: t \mapsto t \ee^{-at}$
+        est une solution particulière sur $\KK$ de $\fulldiffeq{a}{\ee^{-a t}}$.
 
-        \item Si $c \in \KK$, $r \in \KK$ et $r \neq -a$, alors
-        $w: t \mapsto \frac{1}{a + r} c \ee^{r t} $
-        est une solution particulière sur $\KK$ de $\fulldiffeq{a}{c \ee^{r t}}$.
+        \item Si $r \in \KK$ et $r \neq -a$, alors
+        $w: t \mapsto \frac{1}{a + r} \ee^{r t} $
+        est une solution particulière sur $\KK$ de $\fulldiffeq{a}{\ee^{r t}}$.
     \end{enumerate}
 \end{fact}
+
+
+\begin{remark}
+    Via le fait \ref{non-homo-1}, nous devons calculer
+    $i(t) = \int_{0}^{t} \ee^{r x} \ee^{a x} dx = \int_{0}^{t} \ee^{(a + r) x} dx$.
+    %
+    Lorsque $r = - a$, nous obtenons $i(t) = t$ sur $\KK$,
+    tandis que pour $r \neq - a$, $i(t) = \frac{1}{a + r} \big( \ee^{(a + r) t} - 1 \big)$ sur $\KK$.
+\end{remark}
