@@ -19,14 +19,12 @@ Ceci donne directement le fait suivant.
     \leavevmode
     
     \begin{enumerate}
-        \item Si $c \in \KK$,
-        les solutions sur $\KK$ de $\fulldiffeq{a}{c \ee^{- a t}}$ sont de la forme
-        $y(t) = \big( k  + c t \big) \ee^{-at} $
-        avec $k \in \KK$ une constante.
+        \item Si $c \in \KK$, alors
+        $w: t \mapsto c t \ee^{-at}$
+        est une solution particulière sur $\KK$ de $\fulldiffeq{a}{c \ee^{-a t}}$.
 
-        \item Si $c \in \KK$, $r \in \KK$ et $r \neq -a$,
-        les solutions sur $\KK$ de $\fulldiffeq{a}{c \ee^{r t}}$ sont de la forme
-        $y(t) = \big( k  + \frac{c}{a + r} \ee^{(a + r) t} \big) \ee^{-at} $
-        avec $k \in \KK$ une constante.
+        \item Si $c \in \KK$, $r \in \KK$ et $r \neq -a$, alors
+        $w: t \mapsto \frac{1}{a + r} c \ee^{r t} $
+        est une solution particulière sur $\KK$ de $\fulldiffeq{a}{c \ee^{r t}}$.
     \end{enumerate}
 \end{fact}

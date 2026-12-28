@@ -1,0 +1,34 @@
+Pour $f: t \mapsto c t^n {\ee}^{r t}$ où $n \in \NNs$,
+nous avons deux cas puisque
+$i(t) = c \int_{0}^{t} x^n {\ee}^{(a + r) x} dx$.
+%
+\begin{itemize}
+    \item \textbf{\boldmath Cas 1: $r = - a$.}
+    Ici, $i(t) = c \frac{t^{n+1}}{n+1}$ sur $\KK$.
+
+
+    \item \textbf{\boldmath Cas 2: $r \neq - a$.}
+    Le calcul de $i(t)$ nous ait donné dans la démonstration du fait \ref{non-homo-1-power} en remplaçant $a$ par $(a+r)$.
+    Nous obtenons:
+    $ i(t)
+    = \dsum_{j=0}^{n} 
+          \frac{n!}{j!} \frac{(-1)^{n-j}}{(a+r)^{n-j+1}} t^j {\ee}^{(a+r) t}
+    - \frac{n! (-1)^{n}}{(a+r)^{n+1}}$.
+\end{itemize}
+
+
+Ceci donne le fait suivant qui généralise les faits \ref{non-homo-1-exp} et \ref{non-homo-1-power}.
+
+\begin{fact} \label{non-homo-1-power-exp}
+    \leavevmode
+
+    \begin{enumerate}
+        \item Si $n \in \NN$ et $c \in \KK$, alors
+        $w: t \mapsto c \ee^{-at} \frac{t^{n+1}}{n+1}$
+        est une solution particulière sur $\KK$ de $\fulldiffeq{a}{c t^n \ee^{- a t}}$.
+
+        \item Si $n \in \NN$, $c \in \KK$, $r \in \KK$ et $r \neq -a$, alors
+        $w: t \mapsto c \ee^{r t} \dsum_{j=0}^{n} \frac{n!}{j!} \big( \frac{-1}{a+r} \big)^{n-j+1} t^j$
+        est une solution particulière sur $\KK$ de $\fulldiffeq{a}{c t^n \ee^{r t}}$.
+    \end{enumerate}
+\end{fact}

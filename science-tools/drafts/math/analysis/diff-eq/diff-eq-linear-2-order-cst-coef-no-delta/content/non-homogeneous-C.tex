@@ -1,0 +1,53 @@
+Adaptons la technique du cas homogène complexe.
+Sur $\CC$, nous avons les implications logiques suivantes où $r_1$ et $r_2$ sont les \frquote{deux} racines complexes, éventuellement égales, de $r^2 + a r + b$.
+
+\smallskip
+\begin{stepcalc}[style=ar*, ope=\implies]
+    w^{\,\prime\prime} + a w^{\,\prime} + b w = f
+\explnext*{$z = w^{\,\prime} - r_1 w$}{}
+    z^{\,\prime} - r_2 z = f
+\explnext*{Cf. les équations d'ordre 1. \\ On choisit une constante nulle.}{}
+    \text{$\forall t \in \CC$, 
+    $z(t) = {\ee}^{r_2 t} \int_{0}^{t} f(x) {\ee}^{-r_2 x} dx$}{}
+\explnext{}
+    \text{$\forall t \in \CC$, 
+    $w^{\,\prime}(t) - r_1 w(t) = {\ee}^{r_2 t} \int_{0}^{t} f(x) {\ee}^{-r_2 x} dx$}
+\explnext*{$F(t) = {\ee}^{r_2 t} \int_{0}^{t} f(x) {\ee}^{-r_2 x} dx$}{}
+    \text{$\forall t \in \CC$, 
+    $w^{\,\prime}(t) - r_1 w(t) = F(t)$}
+\explnext*{Cf. les équations d'ordre 1. \\ On choisit une constante nulle.}{}
+    \text{$\forall t \in \CC$, 
+    $w(t) = {\ee}^{r_1 t} \int_{0}^{t} F(x) {\ee}^{-r_1 x} dx $}
+\end{stepcalc}
+\smallskip
+
+Il est aisé de remonter les calculs précédents pour valider que
+$w: t \mapsto {\ee}^{r_1 t} \int_{0}^{t} F(x) {\ee}^{-r_1 x} dx$
+vérifie $w^{\,\prime\prime} + a w^{\,\prime} + b w = f$.
+Pour $F: t \mapsto {\ee}^{r_2 t} \int_{0}^{t} f(x) {\ee}^{-r_2 x} dx$,
+nous avons ensuite:
+
+\smallskip
+\begin{stepcalc}[style=sar]
+      \displaystyle
+      \int_{0}^{t} F(x) {\ee}^{-r_1 x} dx
+\explnext{}
+      \displaystyle
+      \int_{0}^{t} {\ee}^{r_2 x} \big( \int_{0}^{x} f(u) {\ee}^{-r_2 u} du \, \big) {\ee}^{-r_1 x} dx
+\explnext{}
+      \displaystyle
+      \int_{0}^{t} \int_{0}^{x} f(u) {\ee}^{-r_2 u} {\ee}^{(r_2 - r_1) x} du \, dx
+\end{stepcalc}
+\smallskip
+
+
+Nous obtenons le fait suivant donnant une solution dans le cas général, mais qui n'est pas toujours utile dans la pratique.
+
+\begin{fact} \label{non-homo-2-C} 
+    Soient $r_1$ et $r_2$ les \frquote{deux} racines complexes, éventuellement égales, de $r^2 + a r + b$.
+    Si $f$ est dérivable sur $\CC$, les solutions sur $\CC$ de $\ddiffeq{a}{b}{f}$ sont de la forme
+    $ y(t)
+    = h(t)
+    + \ee^{r_1 t} \int_{0}^{t} \int_{0}^{x} f(u) {\ee}^{-r_2 u} {\ee}^{(r_2 - r_1) x} du \, dx$
+    où $h$ est une solution de $\hddiffeq{a}{b}$ sur $\CC$.
+\end{fact}
