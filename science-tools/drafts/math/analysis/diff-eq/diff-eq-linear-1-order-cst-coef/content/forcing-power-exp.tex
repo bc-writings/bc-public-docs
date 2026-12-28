@@ -17,7 +17,7 @@ $i(t) = \int_{0}^{t} x^n {\ee}^{(a + r) x} dx$.
 \end{itemize}
 
 
-Ceci donne le fait suivant qui généralise les faits \ref{non-homo-1-exp} et \ref{non-homo-1-power}.
+Ceci donne le fait suivant qui généralise les faits \ref{non-homo-1-cst}, \ref{non-homo-1-exp} et \ref{non-homo-1-power}.
 
 \begin{fact} \label{non-homo-1-power-exp}
     \leavevmode
@@ -34,7 +34,7 @@ Ceci donne le fait suivant qui généralise les faits \ref{non-homo-1-exp} et \r
 \end{fact}
 
 
-\begin{example}
+\begin{example} \label{forcing-power-2-exp}
     Par exemple,
     $\fulldiffeq{a}{t^2 \ee^{- at}}$ admet la solution particulière $w: t \mapsto \ee^{-at} \frac{t^3}{3}$.
     Les calculs suivants valident cette proposition.
@@ -77,3 +77,47 @@ Ceci donne le fait suivant qui généralise les faits \ref{non-homo-1-exp} et \r
     }
 \end{example}
 
+
+L'exemple précédent montre que l'intérêt du fait \ref{non-homo-1-power-exp} est surtout théorique, ou algorithmique. Par contre, ce dernier a pour conséquence immédiate le fait suivant.
+
+\begin{fact} \label{non-homo-1-poly-exp}
+    Si $P$ est une fonction polynomiale, alors $\fulldiffeq{a}{P(t) \ee^{r t}}$ admet une solution du type $w: t \mapsto Q(t) \ee^{r t}$ avec $Q$ une fonction polynomiale.
+    De plus, nous avons:
+
+    \begin{enumerate}
+        \item Si $r = -a$, alors il suffit d'avoir $Q^{\,\prime} = P$.
+
+        \item Si $r \neq -a$, alors nécessairement $\deg(Q) = \deg(P)$.
+    \end{enumerate}
+\end{fact}
+
+
+\begin{example}
+    Pour $r \in \KK$ tel que $r \neq -a$, exhibons une solution particulière de $\fulldiffeq{a}{t^2 \ee^{r t}}$.
+    Nous savons qu'il en existe une du type $w: t \mapsto Q(t) \ee^{r t}$ avec $Q$ une fonction polynomiale de degré $2$.
+    Posant $Q: t \mapsto m t^2 + p t + q$, nous avons:
+
+    \smallskip
+    \begin{stepcalc}[style=ar*, ope={\iff}]
+        (Q(t) \ee^{rt})^{\,\prime} + a (Q(t) \ee^{rt}) = t^2 \ee^{rt}
+    \explnext*{$\forall t \in \KK$, $\ee^{r t} \neq 0$}{}
+        Q^{\,\prime}(t) + (a + r) Q(t) = t^2
+    \explnext{}
+        2 m t + p + (a + r)(m t^2 + p t + q) = t^2
+    \explnext{}
+        (a + r) m = 1
+        \,\text{ , }\,
+        2 m + (a + r) p = 0
+        \,\text{ , }\,
+        p + (a + r) q = 0
+    \explnext{}
+        m = \dfrac{1}{a+r}
+        \,\text{ , }\,
+        p = - \dfrac{2}{(a+r)^2}
+        \,\text{ , }\,
+        q = \dfrac{2}{(a+r)^3}
+    \end{stepcalc}
+    \smallskip
+    
+    On retrouve la solution calculée dans l'exemple \ref{forcing-power-2-exp}.
+\end{example}
