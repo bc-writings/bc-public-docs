@@ -1,8 +1,8 @@
-Pour $f: t \mapsto c$, nous distinguons deux cas.
+Pour $f: t \mapsto 1$, nous distinguons deux cas.
 %
 \begin{itemize}
     \item \textbf{\boldmath Cas 1: $r_1 r_2 \neq 0$.}
-    Comme $b = r_1 r_2$, nous devinons que $w: t \mapsto \frac{c}{b}$ est une solution particulière.
+    Comme $b = r_1 r_2$, nous devinons que $w: t \mapsto \frac{1}{b}$ est une solution particulière.
 
 
     \item \textbf{\boldmath Cas 2: $r_1 r_2 = 0$.}
@@ -13,15 +13,15 @@ Pour $f: t \mapsto c$, nous distinguons deux cas.
     \kern-.75em\begin{stepcalc}[style=ar*, ope=\implies]
         w^{\,\prime\prime} + a w^{\,\prime} + b w = f
     \explnext{}
-        w^{\,\prime\prime} + a w^{\,\prime} = c
+        w^{\,\prime\prime} + a w^{\,\prime} = 1
     \explnext*{On choisit une constante d'intégration nulle.}{}
-        w^{\,\prime} + a w = c t
+        w^{\,\prime} + a w = t
     \explnext*{Choix proposé pour les équations d'ordre 1.}{}
         \displaystyle
-        w: t \mapsto c \big( ( \frac{-1}{a} )^2 + ( \frac{-1}{a} ) t \big)
+        w: t \mapsto \frac{1}{a^2} - \frac{1}{a} t
     \explnext{}
         \displaystyle
-        w: t \mapsto \frac{c}{a^2} ( 1 - a t )
+        w: t \mapsto \frac{1}{a^2} ( 1 - a t )
     \end{stepcalc}
     \smallskip
     
@@ -36,14 +36,14 @@ Comme les solutions particulières découvertes restent valides dans le cas rée
     \leavevmode
     
     \begin{enumerate}
-        \item Si $c \in \KK$ et $r_1 r_2 \neq 0$, alors
-        $w: t \mapsto \frac{c}{b}$
-        est une solution sur $\KK$ de $\fullddiffeq{a}{b}{c}$.
+        \item Si $b \neq 0$, alors
+        $w: t \mapsto \frac{1}{b}$
+        est une solution sur $\KK$ de $\fullddiffeq{a}{b}{1}$.
 
-        \item Si $c \in \KK$ et $r_1 r_2 = 0$, alors
-        $w: t \mapsto \frac{c}{a^2} ( 1 - a t )$
-        est une solution sur $\KK$ de $\fullddiffeq{a}{b}{c}$,
-        soit ici $y^{\,\prime\prime} + a y^{\,\prime} = c$.
+        \item Si $b = 0$, alors
+        $w: t \mapsto \frac{1}{a^2} ( 1 - a t )$
+        est une solution sur $\KK$ de $\fullddiffeq{a}{b}{1}$,
+        soit ici de $y^{\,\prime\prime} + a y^{\,\prime} = 1$.
     \end{enumerate}
     
     

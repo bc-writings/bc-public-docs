@@ -3,10 +3,13 @@ Comme nous avons
 \mbox{$(y_2 - y_1)^{\,\prime\prime} + a (y_2 - y_1)^{\,\prime} + b (y_2 - y_1) = f - f = 0$}
 sur $\KK$, nous obtenons le fait suivant permettant de se concentrer sur la recherche d'une seule solution particulière de $\ddiffeqN{a}{b}{f}$.
 
-\begin{fact}
+\begin{fact} \label{one-special-sol}
     Deux solutions $y_1$ et $y_2$ de $\ddiffeq{a}{b}{f}$ sur $\KK$ vérifient
     $y_2(t) = y_1(t) + h(t)$ sur $\KK$ où $h$ est une solution de $\hddiffeq{a}{b}$ sur $\KK$.
 \end{fact}
 
 
-De plus, pour $c \in \KK^{*}$, $w$ est une solution particulière de $\ddiffeqN{a}{b}{f}$ si, et seulement si, $c w$ en est de $\ddiffeqN{a}{b}{cf}$. Nous pouvons donc omettre les constantes multiplicatives dans les résultats généraux.
+\begin{remark} \label{ct-multi}
+    De plus, pour $c \in \KK^{*}$, $w$ est une solution particulière de $\ddiffeqN{a}{b}{f}$ si, et seulement si, $c w$ en est de $\ddiffeqN{a}{b}{cf}$. Nous pouvons donc omettre les constantes multiplicatives dans les résultats généraux.
+\end{remark}
+
