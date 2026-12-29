@@ -4,7 +4,7 @@ $i(t) = \int_{0}^{t} x^n {\ee}^{(a + r) x} dx$.
 %
 \begin{itemize}
     \item \textbf{\boldmath Cas 1: $r = - a$.}
-    Ici, $i(t) = \frac{t^{n+1}}{n+1}$ sur $\KK$.
+    Nous avons directement $i(t) = \frac{t^{n+1}}{n+1}$ sur $\KK$.
 
 
     \item \textbf{\boldmath Cas 2: $r \neq - a$.}
@@ -24,11 +24,11 @@ Ceci donne le fait suivant qui généralise les faits \ref{non-homo-1-cst}, \ref
 
     \begin{enumerate}
         \item Si $n \in \NN$, alors
-        $w: t \mapsto \ee^{-at} \frac{t^{n+1}}{n+1}$
+        $p: t \mapsto \ee^{-at} \frac{t^{n+1}}{n+1}$
         est une solution particulière sur $\KK$ de $\fulldiffeq{a}{t^n \ee^{- a t}}$.
 
         \item Si $n \in \NN$, $r \in \KK$ et $r \neq -a$, alors
-        $w: t \mapsto - \ee^{r t} \dsum_{j=0}^{n} \frac{n!}{j!} \big( \frac{-1}{a+r} \big)^{n-j+1} t^j$
+        $p: t \mapsto - \ee^{r t} \dsum_{j=0}^{n} \frac{n!}{j!} \big( \frac{-1}{a+r} \big)^{n-j+1} t^j$
         est une solution particulière sur $\KK$ de $\fulldiffeq{a}{t^n \ee^{r t}}$.
     \end{enumerate}
 \end{fact}
@@ -36,52 +36,52 @@ Ceci donne le fait suivant qui généralise les faits \ref{non-homo-1-cst}, \ref
 
 \begin{example} \label{forcing-power-2-exp}
     Par exemple,
-    $\fulldiffeq{a}{t^2 \ee^{- at}}$ admet la solution particulière $w: t \mapsto \ee^{-at} \frac{t^3}{3}$.
-    Les calculs suivants valident cette proposition.
-    
-    \smallskip
-    \begin{stepcalc}[style=ar*]
-        (t^3 \ee^{-at})^{\,\prime} + a (t^3 \ee^{-at})
-    \explnext{}
-        3 t^2 \ee^{-at} - a t^3 \ee^{-at} + a t^3 \ee^{-at}
-    \explnext{}
-        3 t^2 \ee^{-at}
-    \end{stepcalc}
-    \smallskip
-    
-    Le calcul fait dans l'exemple \ref{forcing-power-2} donne $w: t \mapsto \frac{1}{(a+r)^3} (2 - 2 (a+r) t + (a+r)^2 t^2) \ee^{rt}$ comme solution particulière de $\fulldiffeq{a}{t^2 \ee^{rt}}$ si $r \neq -a$.
-    Ce qui suit valide la proposition.
-    
-    \smallskip
-    {\small
-    \begin{stepcalc}[style=ar*]
-          \big( (2 - 2 (a+r) t + (a+r)^2 t^2) \ee^{rt} \big)^{\,\prime}
-        + a \big( (2 - 2 (a+r) t + (a+r)^2 t^2) \ee^{rt} \big)
-    \explnext{}
-          (- 2 (a+r) + 2 (a+r)^2 t) \ee^{rt} 
-        + (2 - 2 (a+r) t + (a+r)^2 t^2) r \ee^{rt}
-        + a (2 - 2 (a+r) t + (a+r)^2 t^2) \ee^{rt}
-    \explnext{}
-        \ee^{rt} \big(
-              - 2 (a+r) + 2 (a+r)^2 t
-            + 2r - 2r (a+r) t + r (a+r)^2 t^2
-            + 2a - 2a (a+r) t + a (a+r)^2 t^2
-        \big)
-    \explnext{}
-        \ee^{rt} \big(
-            r (a+r)^2 t^2 + a (a+r)^2 t^2
-        \big)
-    \explnext{}
-        (a+r)^3 t^2 \ee^{rt}
-    \end{stepcalc}
-    }
+    $\fulldiffeq{a}{t^2 \ee^{- at}}$ admet la solution particulière $p: t \mapsto \ee^{-at} \frac{t^3}{3}$.
+%    Les calculs suivants valident cette proposition.
+%    
+%    \smallskip
+%    \begin{stepcalc}[style=ar*]
+%        (t^3 \ee^{-at})^{\,\prime} + a (t^3 \ee^{-at})
+%    \explnext{}
+%        3 t^2 \ee^{-at} - a t^3 \ee^{-at} + a t^3 \ee^{-at}
+%    \explnext{}
+%        3 t^2 \ee^{-at}
+%    \end{stepcalc}
+%    \smallskip
+%    
+    Le calcul fait dans l'exemple \ref{forcing-power-2} donne $p: t \mapsto \frac{1}{(a+r)^3} (2 - 2 (a+r) t + (a+r)^2 t^2) \ee^{rt}$ comme solution particulière de $\fulldiffeq{a}{t^2 \ee^{rt}}$ si $r \neq -a$.
+%    Ce qui suit valide la proposition.
+%    
+%    \smallskip
+%    {\small
+%    \begin{stepcalc}[style=ar*]
+%          \big( (2 - 2 (a+r) t + (a+r)^2 t^2) \ee^{rt} \big)^{\,\prime}
+%        + a \big( (2 - 2 (a+r) t + (a+r)^2 t^2) \ee^{rt} \big)
+%    \explnext{}
+%          (- 2 (a+r) + 2 (a+r)^2 t) \ee^{rt} 
+%        + (2 - 2 (a+r) t + (a+r)^2 t^2) r \ee^{rt}
+%        + a (2 - 2 (a+r) t + (a+r)^2 t^2) \ee^{rt}
+%    \explnext{}
+%        \ee^{rt} \big(
+%              - 2 (a+r) + 2 (a+r)^2 t
+%            + 2r - 2r (a+r) t + r (a+r)^2 t^2
+%            + 2a - 2a (a+r) t + a (a+r)^2 t^2
+%        \big)
+%    \explnext{}
+%        \ee^{rt} \big(
+%            r (a+r)^2 t^2 + a (a+r)^2 t^2
+%        \big)
+%    \explnext{}
+%        (a+r)^3 t^2 \ee^{rt}
+%    \end{stepcalc}
+%    }
 \end{example}
 
 
-L'exemple précédent montre que l'intérêt du fait \ref{non-homo-1-power-exp} est surtout théorique. Par contre, ce fait a pour conséquence immédiate ce qui suit.
+L'exemple précédent montre que l'intérêt du fait \ref{non-homo-1-power-exp} est surtout théorique. Par contre, ce fait a pour conséquence immédiate la proposition très pratique suivante.
 
 \begin{fact} \label{non-homo-1-poly-exp}
-    Si $P$ est une fonction polynomiale, alors $\fulldiffeq{a}{P(t) \ee^{r t}}$ admet une solution du type $w: t \mapsto Q(t) \ee^{r t}$ avec $Q$ une fonction polynomiale.
+    Si $P$ est une fonction polynomiale, alors $\fulldiffeq{a}{P(t) \ee^{r t}}$ admet une solution du type $p: t \mapsto Q(t) \ee^{r t}$ avec $Q$ une fonction polynomiale.
     De plus, nous avons:
 
     \begin{enumerate}
@@ -94,30 +94,74 @@ L'exemple précédent montre que l'intérêt du fait \ref{non-homo-1-power-exp} 
 
 \begin{example}
     Pour $r \in \KK$ tel que $r \neq -a$, exhibons une solution particulière de $\fulldiffeq{a}{t^2 \ee^{r t}}$.
-    Nous savons qu'il en existe une du type $w: t \mapsto Q(t) \ee^{r t}$ avec $Q$ une fonction polynomiale de degré $2$.
-    Posant $Q: t \mapsto m t^2 + p t + q$, nous avons:
+    Nous savons qu'il en existe une du type $p: t \mapsto Q(t) \ee^{r t}$ avec $Q$ une fonction polynomiale de degré $2$.
+    Posant $Q: t \mapsto A t^2 + B t + C$, nous avons:
 
     \smallskip
     \begin{stepcalc}[style=ar*, ope={\iff}]
+        \forall t \in \KK,
         (Q(t) \ee^{rt})^{\,\prime} + a (Q(t) \ee^{rt}) = t^2 \ee^{rt}
     \explnext*{$\forall t \in \KK$, $\ee^{r t} \neq 0$}{}
+        \forall t \in \KK,
         Q^{\,\prime}(t) + (a + r) Q(t) = t^2
     \explnext{}
-        2 m t + p + (a + r)(m t^2 + p t + q) = t^2
+        \forall t \in \KK,
+        2 A t + B + (a + r)(A t^2 + B t + C) = t^2
     \explnext{}
-        (a + r) m = 1
+        (a + r) A = 1
         \,\text{ , }\,
-        2 m + (a + r) p = 0
+        2 A + (a + r) B = 0
         \,\text{ , }\,
-        p + (a + r) q = 0
+        B + (a + r) C = 0
     \explnext{}
-        m = \dfrac{1}{a+r}
+        A = \dfrac{1}{a+r}
         \,\text{ , }\,
-        p = - \dfrac{2}{(a+r)^2}
+        B = - \dfrac{2}{(a+r)^2}
         \,\text{ , }\,
-        q = \dfrac{2}{(a+r)^3}
+        C = \dfrac{2}{(a+r)^3}
     \end{stepcalc}
     \smallskip
     
-    On retrouve la solution calculée dans l'exemple \ref{forcing-power-2-exp} via un système qui est très simple à résoudre.
+    On retrouve la solution calculée dans l'exemple \ref{forcing-power-2-exp} via un système très simple à résoudre.
 \end{example}
+
+
+Considérons l'approche précédente en calculant une solution particulière de $\fulldiffeq{a}{P(t) \ee^{r t}}$ lorsque $r \in \KK$, $r \neq -a$ et $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$.
+Nous savons qu'une telle solution peut être de la forme $p: t \mapsto Q(t) \ee^{r t}$ avec $Q(t) = \dsum_{k=0}^{n} \beta_k t^k$ où $\beta_n \neq 0$.
+Ceci nous conduit aux équivalences logiques suivantes.
+
+\smallskip
+\begin{stepcalc}[style=ar*, ope={\iff}]
+    \forall t \in \KK,
+    (Q(t) \ee^{rt})^{\,\prime} + a (Q(t) \ee^{rt}) = P(t) \ee^{rt}
+\explnext*{$\forall t \in \KK$, $\ee^{r t} \neq 0$}{}
+    \forall t \in \KK,
+      \dsum_{k=1}^{n} \beta_k k t^{k-1} + (a + r) \dsum_{k=0}^{n} \beta_k t^k
+    = \dsum_{k=0}^{n} \alpha_k t^k
+\explnext{}
+    \forall t \in \KK,
+      \dsum_{k=0}^{n-1} \beta_{k+1} (k + 1) t^k + (a + r) \dsum_{k=0}^{n} \beta_k t^k
+    = \dsum_{k=0}^{n} \alpha_k t^k
+\explnext{}
+    \begin{cases}
+        (a + r) \beta_n = \alpha_n \\
+        \forall k \in \ZintervalC{0}{n-1},
+        (k + 1) \beta_{k+1} + (a + r) \beta_k = \alpha_k
+    \end{cases}
+\end{stepcalc}
+\smallskip
+
+D'un point de vue algorithme, et aussi humain, la résolution du système précédent est bien plus efficace que l'emploi répété de la formule du fait \ref{non-homo-1-power-exp}. Ceci mérite d'être exhibé.
+
+\begin{fact} \label{non-homo-1-poly-exp-efficient}
+    Soient $r \in \KK$, $r \neq -a$ et $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$.
+    
+    Notons $Q(t) = \dsum_{k=0}^{n} \beta_k t^k$ où les coefficients $\beta_k$ vérifient le système de Cramer suivant.
+    \[\begin{cases}
+        (a + r) \beta_n = \alpha_n \\
+        \forall k \in \ZintervalC{0}{n-1},
+        (k + 1) \beta_{k+1} + (a + r) \beta_k = \alpha_k
+    \end{cases}\]
+    
+    La fonction $p: t \mapsto Q(t) \ee^{r t}$ est une solution de $\fulldiffeq{a}{P(t) \ee^{r t}}$.
+\end{fact}
