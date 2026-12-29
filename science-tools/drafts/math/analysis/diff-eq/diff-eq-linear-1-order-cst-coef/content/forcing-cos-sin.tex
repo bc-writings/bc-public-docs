@@ -1,19 +1,19 @@
 Les formules d'Euler montrent qu'un 2\up{d} membre du type $f: t \mapsto \cos(\omega t)$ ou $f: t \mapsto \sin(\omega t)$ se traite dans $\CC$ directement via le fait \ref{non-homo-1-exp}.
-Nous allons donc nous restreindre au cas réel, donc supposer $a \in \RR$. Commençons par nous intéresser au cas $f: t \mapsto \cos(\omega t)$ où $\omega \in \RR$.
+Nous allons donc nous restreindre au cas réel, c'est-à-dire supposer $a \in \RR$. Commençons par nous intéresser au cas $f: t \mapsto \cos(\omega t)$ où $\omega \in \RRs$.
 Nous pouvons faire les observations suivantes.
 
 \begin{itemize}
     \item Le fait \ref{non-homo-1-exp} donne la solution particulière 
-    $w_1: t \mapsto \frac{1}{a + \ii \omega } \ee^{\ii \omega t}$
+    $p_1: t \mapsto \frac{1}{a + \ii \omega } \ee^{\ii \omega t}$
     de $\fulldiffeq{a}{\ee^{\ii \omega t}}$ sur $\CC$ (et non sur $\RR$).
 
 
     \item Nous avons aussi la solution particulière 
-    $w_2: t \mapsto \frac{1}{a - \ii \omega } \ee^{- \ii \omega t} $
+    $p_2: t \mapsto \frac{1}{a - \ii \omega } \ee^{- \ii \omega t} $
     de $\fulldiffeq{a}{\ee^{- \ii \omega t}}$ sur $\CC$.
 
 
-    \item Donc, $w = \frac12(w_1 + w_2)$ est une solution particulière de $\fulldiffeq{a}{\cos(\omega t)}$ sur $\CC$.
+    \item Donc, $p = \frac12(p_1 + p_2)$ est une solution particulière de $\fulldiffeq{a}{\cos(\omega t)}$ sur $\CC$.
     
     
     \item Ensuite, si $h \in \RRs$, pour $z: \RR \rightarrow \CC$ dérivable, nous avons:
@@ -33,7 +33,7 @@ Nous pouvons faire les observations suivantes.
     Ceci implique que $\Re\big( z^{\,\prime}  \big) = \big( \Re(z) \big)^{\,\prime}$ (la dérivation se fait sur $\RR$, et non sur $\CC$).
     
     
-    \item Les deux points précédents donnent que $\fulldiffeq{a}{\cos(\omega t)}$ admet sur $\RR$ la solution particulière $\Re(w)$.
+    \item Les deux points précédents donnent que $\fulldiffeq{a}{\cos(\omega t)}$ admet sur $\RR$ la solution particulière $\Re(p)$.
     
     
     \item Pour $t \in \RR$, nous avons:
@@ -41,11 +41,11 @@ Nous pouvons faire les observations suivantes.
     \smallskip
     \noindent
     \kern-.75em\begin{stepcalc}[style=sar]
-        4 \Re\big(w(t)\big)
+        4 \Re\big(p(t)\big)
     \explnext{}
-        2 ( w(t) + \overline{w(t)} )
+        2 ( p(t) + \overline{p(t)} )
     \explnext{}
-        w_1(t) + w_2(t) + \overline{w_1(t)} + \overline{w_2(t)}
+        p_1(t) + p_2(t) + \overline{p_1(t)} + \overline{p_2(t)}
     \explnext{}
         \displaystyle
           \frac{1}{a + \ii \omega } {\ee}^{\ii \omega t}
@@ -69,79 +69,43 @@ Nous pouvons faire les observations suivantes.
     \end{stepcalc}
     
     
-    \item Sur $\RR$, nous aboutissons à la solution particulière $w: t \mapsto \frac{1}{a^2 + \omega^2} \big( a \cos(\omega t) + \omega \sin(\omega t) \big)$.
+    \item Sur $\RR$, nous aboutissons à la solution particulière $p: t \mapsto \frac{1}{a^2 + \omega^2} \big( a \cos(\omega t) + \omega \sin(\omega t) \big)$.
 \end{itemize}
 
 
-Pour $f: t \mapsto \sin(\omega t)$, la démarche est similaire en passant via $\Im$ au lieu de $\Re$. Dans les grandes lignes, nous avons ce qui suit.
+Pour $f: t \mapsto \sin(\omega t)$, soit on reprend la démarche précédente via $\Im$, soit on raisonne, plues efficacement, comme suit.
 
-\begin{itemize}
-    \item $w = \frac{1}{2\ii}(w_1 - w_2)$ est une solution particulière de $\fulldiffeq{a}{\sin(\omega t)}$ sur $\CC$.
-    
-    
-    \item Pour $z: \RR \rightarrow \CC$ dérivable, $\Im\big( z^{\,\prime}  \big) = \big( \Im(z) \big)^{\,\prime}$ est valide.
-    
-    
-    \item Donc, $\fulldiffeq{a}{\sin(\omega t)}$ admet sur $\RR$ la solution particulière $\Im(w)$.
-    
-    
-    \item Pour $t \in \RR$, nous avons:
-    
-    \smallskip
-    \noindent
-    \kern-.75em\begin{stepcalc}[style=sar]
-        4 \ii \Im\big(w(t)\big)
-    \explnext{}
-        2 \ii ( w(t) + \overline{w(t)} )
-    \explnext*{$\frac{1}{\ii} = -\ii$}{}
-        w_1(t) - w_2(t) + \ii \, \overline{(- \ii w_1(t))} - \ii \, \overline{(- \ii w_2(t))}
-    \explnext{}
-        w_1(t) - w_2(t) - \overline{w_1(t)} + \overline{w_2(t)}
-    \explnext{}
-        \displaystyle
-              \frac{1}{a + \ii \omega } {\ee}^{\ii \omega t}
-            - \frac{1}{a - \ii \omega } {\ee}^{- \ii \omega t}
-            %
-            - \frac{1}{a - \ii \omega } {\ee}^{- \ii \omega t}
-            + \frac{1}{a + \ii \omega } {\ee}^{\ii \omega t}
-    \explnext{}
-        \displaystyle
-        \frac{2}{a^2 + \omega^2} \big(
-              (a - \ii \omega) {\ee}^{\ii \omega t}
-            - (a + \ii \omega) {\ee}^{- \ii \omega t}
-        \big)
-%    \explnext{}
-%        \displaystyle
-%        \frac{4 \ii}{a^2 + \omega^2} \big(
-%              a \sin(\omega t) - \omega \cos(\omega t)
-%        \big)
-    \end{stepcalc}
-    
-    \noindent
-    Donc,
-    $\displaystyle
-     4 \ii \Im\big(w(t)\big) = \frac{4 \ii}{a^2 + \omega^2} \big(
-        a \sin(\omega t) - \omega \cos(\omega t)
-     \big)$.   
-    
-    \item Sur $\RR$, nous aboutissons à la solution particulière $w: t \mapsto \frac{1}{a^2 + \omega^2} \big( a \sin(\omega t) - \omega \cos(\omega t) \big)$.
-\end{itemize}
+\smallskip
+\begin{stepcalc}[style=ar*, ope=\implies]
+    \text{$p$ est une solution particulière de $\fulldiffeq{a}{\cos(\omega t)}$}
+\explnext{}
+    p^{\,\prime} + a p = \cos(\omega t)
+    \text{ sur $\RR$}
+\explnext{}
+    p^{\,\prime\prime} + a p^{\,\prime} = - \omega \sin(\omega t)
+    \text{ sur $\RR$}
+\explnext{}
+    \text{$(- \frac{1}{\omega} p^{\,\prime})$ est une solution particulière de $\fulldiffeq{a}{\sin(\omega t)}$}
+\end{stepcalc}
+\smallskip
 
 
 En résumé, nous avons le fait suivant.
 
 \begin{fact} \label{non-homo-1-cos-sin}
-    Soit $(a;\omega) \in \RRs \times \RR$.
-    \footnote{
-        Les deux expressions obtenues ne sont pas trop compliquées à retenir pour résoudre plus généralement
-        $\fulldiffeq{a}{A \cos(\omega t) + B \sin(\omega t)}$ sur $\RR$ où $(A;B) \in \RR^2$.
-    }
+    Soit $(a;\omega) \in \big( \RRs \big)^2$.
     %
     \begin{enumerate}
-        \item $w: t \mapsto \frac{1}{a^2 + \omega^2} \big( a \cos(\omega t) + \omega \sin(\omega t) \big)$
+        \item $p: t \mapsto \frac{1}{a^2 + \omega^2} \big( a \cos(\omega t) + \omega \sin(\omega t) \big)$
         est une solution particulière de $\fulldiffeq{a}{\cos(\omega t)}$ sur $\RR$.
 
-        \item $w: t \mapsto \frac{1}{a^2 + \omega^2} \big( a \sin(\omega t) - \omega \cos(\omega t) \big)$
+        \item $p: t \mapsto \frac{1}{a^2 + \omega^2} \big( a \sin(\omega t) - \omega \cos(\omega t) \big)$
         est une solution particulière de $\fulldiffeq{a}{\sin(\omega t)}$ sur $\RR$.
     \end{enumerate}
 \end{fact}
+
+
+\begin{remark}
+    Les deux expressions ci-dessus ne sont pas compliquées à retenir pour résoudre plus généralement
+    $\fulldiffeq{a}{A \cos(\omega t) + B \sin(\omega t)}$ sur $\RR$ où $(A;B) \in \RR^2$.
+\end{remark}

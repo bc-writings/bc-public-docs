@@ -1,9 +1,9 @@
-Pour $f: t \mapsto \ee^{r t}$, il est évident de considérer $w: t \mapsto k(t) \ee^{rt}$.
-Nous avons alors les équivalences logiques suivantes sur $\KK$.
+Pour $f: t \mapsto \ee^{r t}$, il est évident de considérer $p: t \mapsto k(t) \ee^{rt}$.
+Nous avons alors les implications logiques suivantes sur $\KK$.
 
 \smallskip
 \begin{stepcalc}[style=ar*, ope=\implies]
-    w^{\,\prime}(t) + a w(t) = f(t)
+    p^{\,\prime}(t) + a p(t) = f(t)
 \explnext{}
     k^{\,\prime}(t) \ee^{rt} + r k(t) \ee^{rt} + a k(t) \ee^{rt} = \ee^{r t}
 \explnext*{$\forall t \in \KK$, $\ee^{r t} \neq 0$}{}
@@ -15,27 +15,27 @@ Deux cas sont possibles.
 %
 \begin{itemize}
     \item \textbf{\boldmath Cas 1: $r = - a$.}
-    Ici, $k^{\,\prime}(t) = 1$ sur $\KK$,
-    donc $k: t \mapsto t$ convient.
+    Comme $k^{\,\prime}(t) = 1$ sur $\KK$,
+    $k: t \mapsto t$ convient.
 
 
     \item \textbf{\boldmath Cas 2: $r \neq - a$.}
-    Ici, le cas d'un 2\up{d} membre constant donne la solution particulière $k: t \mapsto \frac{1}{a + r}$.
+    Le cas d'un 2\up{d} membre constant donne la solution particulière $k: t \mapsto \frac{1}{a + r}$.
 \end{itemize}
 
 
-Ceci donne directement le fait suivant.
+Nous aboutissons au fait suivant.
 
 \begin{fact} \label{non-homo-1-exp}
     \leavevmode
     %
     \begin{enumerate}
         \item 
-        $w: t \mapsto t \ee^{-at}$
+        $p: t \mapsto t \ee^{-at}$
         est une solution particulière sur $\KK$ de $\fulldiffeq{a}{\ee^{-a t}}$.
 
         \item Si $r \in \KK$ et $r \neq -a$, alors
-        $w: t \mapsto \frac{1}{a + r} \ee^{r t} $
+        $p: t \mapsto \frac{1}{a + r} \ee^{r t} $
         est une solution particulière sur $\KK$ de $\fulldiffeq{a}{\ee^{r t}}$.
     \end{enumerate}
 \end{fact}
