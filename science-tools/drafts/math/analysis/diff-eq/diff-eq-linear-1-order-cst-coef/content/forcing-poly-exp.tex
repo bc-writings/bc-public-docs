@@ -19,6 +19,7 @@ $i(t) = \int_{0}^{t} x^n {\ee}^{(a + r) x} dx$.
 
 Ceci donne le fait suivant qui généralise les faits \ref{non-homo-1-cst}, \ref{non-homo-1-exp} et \ref{non-homo-1-power}.
 
+\newpage
 \begin{fact} \label{non-homo-1-power-exp}
     \leavevmode
 
@@ -97,7 +98,6 @@ L'exemple précédent montre que le fait \ref{non-homo-1-power-exp} est surtout 
     Nous savons qu'il en existe une du type $p: t \mapsto Q(t) \ee^{r t}$ avec $Q$ une fonction polynomiale de degré $2$.
     Posant $Q: t \mapsto A t^2 + B t + C$, nous avons:
 
-    \smallskip
     \begin{stepcalc}[style=ar*, ope={\iff}]
         \forall t \in \KK,
         (Q(t) \ee^{rt})^{\,\prime} + a (Q(t) \ee^{rt}) = t^2 \ee^{rt}
@@ -120,7 +120,6 @@ L'exemple précédent montre que le fait \ref{non-homo-1-power-exp} est surtout 
         \,\text{ , }\,
         C = \dfrac{2}{(a+r)^3}
     \end{stepcalc}
-    \smallskip
     
     On retrouve la solution calculée dans l'exemple \ref{forcing-power-2-exp} via un système très simple à résoudre.
 \end{example}
@@ -134,7 +133,6 @@ Une telle solution peut être de la forme $p: t \mapsto Q(t) \ee^{r t}$ avec $Q(
 
 Ceci nous conduit aux équivalences logiques suivantes.
 
-\smallskip
 \begin{stepcalc}[style=ar*, ope={\iff}]
     \forall t \in \KK,
     (Q(t) \ee^{rt})^{\,\prime} + a (Q(t) \ee^{rt}) = P(t) \ee^{rt}
@@ -153,7 +151,6 @@ Ceci nous conduit aux équivalences logiques suivantes.
         (k + 1) \beta_{k+1} + (a + r) \beta_k = \alpha_k
     \end{cases}
 \end{stepcalc}
-\smallskip
 
 D'un point de vue algorithmique, et aussi humain, la résolution du système de Cramer précédent est plus efficace que l'emploi répété de la formule du fait \ref{non-homo-1-power-exp}. Ceci mérite d'être exhibé.
 

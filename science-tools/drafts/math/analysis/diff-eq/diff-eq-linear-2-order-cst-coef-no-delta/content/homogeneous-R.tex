@@ -9,7 +9,6 @@ Suivons les idées du document de D. Perrin cité plus haut, en commençant par 
     Nous perdons ici le caractère généralisable des méthodes vues jusqu'ici. Ceci étant dit, ce qui suit est très accessible.
 }
 
-\smallskip
 \begin{stepcalc}[style=ar*, ope=\iff]
     w^{\,\prime\prime} + a w^{\,\prime} + b w = 0
 \explnext{$w:t \mapsto k(t) \ee^{rt}$ \emph{i.e.} $k:t \mapsto w(t) \ee^{-rt}$ %
@@ -20,7 +19,6 @@ Suivons les idées du document de D. Perrin cité plus haut, en commençant par 
 \explnext*{$\forall t \in \RR$, $\ee^{rt}\neq 0$.}{}
     k^{\,\prime\prime} + ( 2 r + a ) k^{\,\prime} + ( r^2 + a r + b ) k = 0
 \end{stepcalc}
-\smallskip
 
 Choisir $r = - \frac{a}{2}$ élimine le terme en $k^{\,\prime}$.
 Nous faisons ce choix qui a les conséquences suivantes.
@@ -80,8 +78,6 @@ Nous faisons ce choix qui a les conséquences suivantes.
     $w: t \mapsto w(0) \cos(\beta t) + \frac{w^{\,\prime}(0)}{\beta} \sin(\beta t)$,
     ceci achevant la résolution sur $\RR$ de $\harmodiffeqN{\beta}$.
 
-    \newpage
-%    \smallskip
     \noindent
     \kern-.75em\begin{stepcalc}[style=ar*, ope=\implies]
         h^{\,\prime\prime} + d^2 h = 0
@@ -90,6 +86,14 @@ Nous faisons ce choix qui a les conséquences suivantes.
     \explnext{}
         \frac12 \big( (h^{\,\prime}) ^2 + d^2 h^2 \big)^{\,\prime} = 0
     \explnext{}
+        \big( (h^{\,\prime}) ^2 + d^2 h^2 \big)^{\,\prime} = 0
+    \end{stepcalc}
+    
+    \noindent
+    Suite des implications.
+    
+    \noindent
+    \kern-.75em\begin{stepcalc}[style=ar*, ope=\implies]
         \big( (h^{\,\prime}) ^2 + d^2 h^2 \big)^{\,\prime} = 0
     \explnext*{$c \in \RR$ est une constante.}{}
         (h^{\,\prime}) ^2 + d^2 h^2 = c

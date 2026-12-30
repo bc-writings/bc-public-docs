@@ -4,6 +4,9 @@
 
 \hypersetup{hidelinks}
 
+\usepackage[useregional]{datetime2}
+\DTMlangsetup[french]{abbr}
+
 
 \AddToHook{env/stepcalc/before}{\smallskip}
 \AddToHook{env/stepcalc/after}{\smallskip}
@@ -37,7 +40,7 @@
 
 \title{Equations différentielles linéaires d'ordre 1 à coefficient constant}
 \author{Christophe BAL}
-\date{26 Déc. 2026 - 30 Déc. 2026}
+\date{\DTMdate{2026-12-26} - \DTMdate{2026-12-30}}
 
 \maketitle
 
@@ -141,12 +144,12 @@ Dans ce document, nous utilisons les notations suivantes.
 \subimport*{content/}{forcing-power}
 
 
-\subsection{Produit d'une exponentielle par un polynôme}
+\subsection{Produit d'un polynôme par une exponentielle }
 
 \subimport*{content/}{forcing-poly-exp}
 
 
-\subsection{Produit d'une exponentielle par une fonction trigonométrique simple}
+\subsection{Produit d'un polynôme par une fonction trigonométrique simple}
 
 \subimport*{content/}{forcing-poly-trig}
 

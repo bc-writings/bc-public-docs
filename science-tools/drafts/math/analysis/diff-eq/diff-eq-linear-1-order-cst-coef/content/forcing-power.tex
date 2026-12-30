@@ -2,7 +2,6 @@ Pour $f: t \mapsto t^n$, où $n \in \NNs$,
 finit le bricolage.
 Nous allons calculer $\int_{0}^{t} x^n {\ee}^{a x} dx$ via des intégrations par partie.
 
-\smallskip
 \begin{stepcalc}[style=sar]
       \displaystyle
       \int_{0}^{t} x^n {\ee}^{a x} dx
@@ -45,7 +44,6 @@ Nous allons calculer $\int_{0}^{t} x^n {\ee}^{a x} dx$ via des intégrations par
 
 Cette formule se valide sur $\NN$, et non juste $\NNs$, via une récurrence avec l'étape cruciale suivante.
 
-\smallskip
 \begin{stepcalc}[style=sar]
       \displaystyle
       \int_{0}^{t} x^{n+1} {\ee}^{a x} dx
@@ -73,7 +71,6 @@ Cette formule se valide sur $\NN$, et non juste $\NNs$, via une récurrence avec
           \frac{(n+1)!}{j!} \frac{(-1)^{n+1-j}}{a^{n+1-j+1}} t^j {\ee}^{a t}
     - \frac{(n+1)! (-1)^{n+1}}{a^{n+1+1}}
 \end{stepcalc}
-\smallskip
 
 
 Ceci donne le fait suivant.
@@ -88,7 +85,6 @@ Ceci donne le fait suivant.
 \begin{example} \label{forcing-power-2}
     Par exemple, pour  $\fulldiffeq{a}{t^2}$, nous avons la solution particulière suivante.
     
-    \smallskip
     \begin{stepcalc}[style=sar]
         \displaystyle
         - \sum_{j=0}^{2} \frac{2!}{j!} \big( \frac{-1}{a} \big)^{3-j} t^j
