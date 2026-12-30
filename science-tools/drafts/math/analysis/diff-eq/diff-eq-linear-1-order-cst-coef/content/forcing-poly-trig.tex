@@ -1,1 +1,39 @@
-P(t) cos(w t) : utile ordre n >= 2
+Comme pour les fonctions trigonométriques simples, nous nous limitons au cas réel en cherchant des solutions particulière de $\fulldiffeq{a}{P(t) \cos(\omega t)}$ et $\fulldiffeq{a}{P(t) \sin(\omega t)}$ lorsque 
+$(a;\omega) \in \big( \RRs \big)^2$
+et
+$P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$ et $\big( \alpha_k )_{0\leq k \leq n} \subset \RR$.
+%
+Commençons par étudier $\fulldiffeq{a}{P(t) \cos(\omega t)}$ par analyse-synthèse.
+
+
+\medskip
+
+\textbf{Analyse.}
+%
+\begin{itemize}
+    \item Le fait \ref{non-homo-1-poly-exp-syst} donne une solution 
+    $p_1: t \mapsto Q_1(t) \ee^{\ii \omega t}$
+    de $\fulldiffeq{a}{P(t) \ee^{\ii \omega t}}$ sur $\CC$
+    avec $Q_1(t) = \dsum_{k=0}^{n} \beta_{1,k} t^k$ où les coefficients vérifient le système complexe de Cramer suivant.
+    \[\begin{cases}
+        (a + \ii \omega) \beta_{1,n} = \alpha_n \\
+        \forall k \in \ZintervalC{0}{n-1},
+        (k + 1) \beta_{1,k+1} + (a + \ii \omega) \beta_{1,k} = \alpha_k
+    \end{cases}\]
+
+    \item Nous avons aussi une solution 
+    $p_2: t \mapsto Q_2(t) \ee^{- \ii \omega t}$
+    de $\fulldiffeq{a}{P(t) \ee^{- \ii \omega t}}$ sur $\CC$
+    avec $Q_2(t) = \dsum_{k=0}^{n} \beta_{2,k} t^k$ où les coefficients vérifient le système complexe de Cramer suivant.
+    \[\begin{cases}
+        (a - \ii \omega) \beta_{2,n} = \alpha_n \\
+        \forall k \in \ZintervalC{0}{n-1},
+        (k + 1) \beta_{2,k+1} + (a - \ii \omega) \beta_{2,k} = \alpha_k
+    \end{cases}\]
+\end{itemize}
+
+
+\medskip
+
+\textbf{Synthèse.}
+XXXXXXX
