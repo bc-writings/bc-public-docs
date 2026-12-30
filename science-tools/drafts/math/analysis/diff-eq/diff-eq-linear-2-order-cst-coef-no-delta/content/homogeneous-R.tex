@@ -6,40 +6,30 @@ $r_2 = \alpha - \ii \beta$
 les formes algébriques de $r_1$ et $r_2$.
 Suivons les idées du document de D. Perrin cité plus haut, en commençant par noter les équivalences logiques suivantes où $r \in \RR$.
 \footnote{
-    Nous perdons ici le caractère généralisable des méthodes vues jusqu'ici. Ceci étant dit, ce qui suit est très accessible.
+    Nous perdons ici le caractère généralisable des méthodes vues jusqu'ici, mais nous gagnons une méthode très accessible.
 }
 
 \begin{stepcalc}[style=ar*, ope=\iff]
     w^{\,\prime\prime} + a w^{\,\prime} + b w = 0
 \explnext{$w:t \mapsto k(t) \ee^{rt}$ \emph{i.e.} $k:t \mapsto w(t) \ee^{-rt}$ %
-          (il est \\ naturel d'essayer ce type de paramétrage).}
+       \\ (ce choix est naturel)}
+    \forall t \in \RR,
     ( r^2 k + 2 r k ^{\,\prime} + k ^{\,\prime\prime} ) \ee^{rt} + a ( r k + k ^{\,\prime} ) \ee^{rt} + b k \ee^{rt} = 0
 \explnext{}
+    \forall t \in \RR,
     \big( k^{\,\prime\prime} + ( 2 r + a ) k^{\,\prime} + ( r^2 + a r + b ) k \big) \ee^{rt} = 0
 \explnext*{$\forall t \in \RR$, $\ee^{rt}\neq 0$.}{}
     k^{\,\prime\prime} + ( 2 r + a ) k^{\,\prime} + ( r^2 + a r + b ) k = 0
 \end{stepcalc}
 
-Choisir $r = - \frac{a}{2}$ élimine le terme en $k^{\,\prime}$.
-Nous faisons ce choix qui a les conséquences suivantes.
+En choisissant $r = - \frac{a}{2} = \frac{r_1 + r_2}{2} = \alpha$, nous éliminons le terme en $k^{\,\prime}$, et obtenons les conséquences suivantes.
 %
 \begin{itemize}
-    \item
-    \begin{stepcalc}[style=sar]
-        - \dfrac{a}{2}
-    \explnext{}
-        \dfrac{r_1 + r_2}{2}
-    \explnext{}
-        \alpha
-    \end{stepcalc}
-
-
     \item
     \begin{stepcalc}[style=sar]
         r^2 + a r + b
     \explnext{}
         \dfrac{a^2}{4} - \dfrac{a^2}{2} + b
-        \quad (r = - \frac{a}{2})
     \explnext{}
         \dfrac{4b - a^2}{4}
     \explnext{}
