@@ -3,9 +3,10 @@ $(a;\omega) \in \RRs \times \RRs$
 et
 $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$ et $\big( \alpha_k )_{0 \leq k \leq n} \subset \RR$.
 %
-Commençons par étudier $\fulldiffeq{a}{P(t) \cos(\omega t)}$.
-%
 \begin{itemize}
+    \item Commençons par étudier $\fulldiffeq{a}{P(t) \cos(\omega t)}$.
+
+
     \item Le fait \ref{forcing-poly-exp-syst} donne une solution 
     $p_1: t \mapsto Q_c(t) \ee^{\ii \omega t}$
     de $\fulldiffeq{a}{P(t) \ee^{\ii \omega t}}$ sur $\CC$
@@ -19,23 +20,24 @@ Commençons par étudier $\fulldiffeq{a}{P(t) \cos(\omega t)}$.
 
 
     \item Par passage au conjugué, il est immédiat que
-    $p_2: t \mapsto \overline{Q_c(t)} \ee^{- \ii \omega t}$
+    $p_2: t \mapsto \overline{Q_c(t) \ee^{\ii \omega t}}$
     est une solution de $\fulldiffeq{a}{P(t) \ee^{- \ii \omega t}}$ sur $\RR$ (et non sur $\CC$).
 
 
-    \item Donc, $\fulldiffeq{a}{\cos(\omega t)}$ admet sur $\RR$ la solution particulière $\frac12 (p_1 + p_2)$.
+    \item Donc, $\fulldiffeq{a}{\cos(\omega t)}$ admet sur $\RR$ la solution particulière $\Re(p_1)$.
 
 
-    \item En développant $\frac12 (p_1 + p_2)$, nous obtenons que $\fulldiffeq{a}{P(t) \cos(\omega t)}$ admet sur $\RR$ une solution du type $p: t \mapsto R_1(t) \cos(\omega t) + R_2(t) \sin(\omega t)$ avec $R_1$ et $R_2$ deux fonctions polynomiales réelles de degré au plus $n$.
+    \item En développant  $\Re(p_1) = \frac12 (p_1 + p_2)$, nous obtenons que $\fulldiffeq{a}{P(t) \cos(\omega t)}$ admet sur $\RR$ une solution du type $p: t \mapsto R_1(t) \cos(\omega t) + R_2(t) \sin(\omega t)$ avec $R_1$ et $R_2$ deux fonctions polynomiales réelles de degré au plus $n$.
+    \footnote{
+        Obtenir les coefficients de $R_1$ et $R_2$ via un système réel est envisageable en évaluant $\fulldiffeq{a}{P(t) \cos(\omega t)}$ et ses \frquote{dériveés} en $t = 0$.
+        D'un point de vue théorique, cela demanderait l'usage de la formule de dérivation de Leibniz, et l'auteur de ces lignes préfère battre en retraite. Au moins aujourd'hui...
+    }
 
 
-    \item Obtenir les coefficients de $R_1$ et $R_2$ via un système réel est envisageable en évaluant $\fulldiffeq{a}{P(t) \cos(\omega t)}$ et ses \frquote{dériveés} en $t = 0$.
-    Pour de \frquote{petites} valeurs de $n$, cela est acceptable (voir l'exemple \ref{forcing-poly-trig-exa}).
-    Par contre, d'un point de vue théorique, cela demanderait l'usage de la formule de dérivation de Leibniz, et l'auteur de ces lignes préfère battre en retraite.
+    \item Le cas de $\fulldiffeq{a}{P(t) \sin(\omega t)}$ se traite de façon similaire, mais ici la solution particulière est $\Im(p_1)$.
 \end{itemize}
 
 
-Le cas de $\fulldiffeq{a}{P(t) \sin(\omega t)}$ se traite de façon similaire, mais ici la solution particulière est $\frac{1}{2 \ii} (p_1 - p_2)$.
 Nous aboutissons aux deux faits suivants.
 
 %\newpage
@@ -53,10 +55,10 @@ Nous aboutissons aux deux faits suivants.
     \end{cases}\]
     %
     \begin{enumerate}
-        \item $p: t \mapsto \frac{1}{2} \big( Q_c(t) \ee^{\ii \omega t} + \overline{Q_c(t)} \ee^{- \ii \omega t} \big)$
+        \item $p: t \mapsto \Re \big( Q_c(t) \big)$
         est une solution particulière de $\fulldiffeq{a}{P(t) \cos(\omega t)}$ sur $\RR$.
 
-        \item $p: t \mapsto \frac{1}{2 \ii} \big( Q_c(t) \ee^{\ii \omega t} - \overline{Q_c(t)} \ee^{- \ii \omega t} \big)$
+        \item $p: t \mapsto \Im \big( Q_c(t) \big)$
         est une solution particulière de $\fulldiffeq{a}{P(t) \sin(\omega t)}$ sur $\RR$.
     \end{enumerate}
 \end{fact}
@@ -91,114 +93,96 @@ Nous aboutissons aux deux faits suivants.
 
 \begin{example} \label{forcing-poly-trig-exa}
     Etudions $\fulldiffeq{3}{(1 + t^2) \cos t}$ sur $\RR$.
-    %
-    \begin{enumerate}
-        \item Le fait \ref{forcing-poly-trig-syst} nous conduit aux équivalences logiques suivantes.
+    Le fait \ref{forcing-poly-trig-syst} nous conduit aux équivalences logiques suivantes.
     
-        \noindent\leavevmode\kern-.75em
-        \begin{stepcalc}[style=ar*, ope={\iff}]
-            \begin{cases}
-                (3 + \ii) \beta_2 = 1
-                \\
-                2 \beta_2 + (3 + \ii) \beta_1 = 0
-                \\
-                \beta_1 + (3 + \ii) \beta_0 = 1
-            \end{cases}
-        \explnext{}
-            \begin{cases}
-                \beta_2 = \frac{1}{10} (3 - \ii)
-                \\
-                \beta_1 = - \frac{2}{100} (3 - \ii)^2
-                \\
-                \beta_0 = \frac{1}{10} (3 - \ii) + \frac{2}{1000} (3 - \ii)^3
-            \end{cases}
-        \explnext{}
-            \begin{cases}
-                \beta_2 = \frac{1}{10} (3 - \ii)
-                \\
-                \beta_1 = \frac{1}{100} (-16 + 12 \ii)
-                \\
-                \beta_0 = \frac{1}{10} (3 - \ii) + \frac{1}{1000} (36 - 52 \ii)
-            \end{cases}
-        \explnext{}
-            \begin{cases}
-                \beta_2 = \frac{1}{10} (3 - \ii)
-                \\
-                \beta_1 = \frac{1}{100} (-16 + 12 \ii)
-                \\
-                \beta_0 = \frac{1}{1000} (336 - 152 \ii)
-            \end{cases}
-        \end{stepcalc}
-        
-        \noindent
-        Donc $Q_c(t) = \frac{1}{1000} \big( (300 - 100 \ii) t^2 + (-160 + 120 \ii) t + (336 - 152 \ii) \big)$.
-        
-        \noindent
-        Pour $t \in \RR$, nous avons ensuite:
+
+    \begin{stepcalc}[style=ar*, ope={\iff}]
+        \begin{cases}
+            (3 + \ii) \beta_2 = 1
+            \\
+            2 \beta_2 + (3 + \ii) \beta_1 = 0
+            \\
+            \beta_1 + (3 + \ii) \beta_0 = 1
+        \end{cases}
+    \explnext{}
+        \begin{cases}
+            \beta_2 = \frac{1}{10} (3 - \ii)
+            \\
+            \beta_1 = - \frac{2}{100} (3 - \ii)^2
+            \\
+            \beta_0 = \frac{1}{10} (3 - \ii) + \frac{2}{1000} (3 - \ii)^3
+        \end{cases}
+    \explnext{}
+        \begin{cases}
+            \beta_2 = \frac{1}{10} (3 - \ii)
+            \\
+            \beta_1 = \frac{1}{100} (-16 + 12 \ii)
+            \\
+            \beta_0 = \frac{1}{10} (3 - \ii) + \frac{1}{1000} (36 - 52 \ii)
+        \end{cases}
+    \explnext{}
+        \begin{cases}
+            \beta_2 = \frac{1}{10} (3 - \ii)
+            \\
+            \beta_1 = \frac{1}{100} (-16 + 12 \ii)
+            \\
+            \beta_0 = \frac{1}{1000} (336 - 152 \ii)
+        \end{cases}
+    \end{stepcalc}
+
+    Donc $Q_c(t) = \frac{1}{1000} \big( (300 - 100 \ii) t^2 + (-160 + 120 \ii) t + (336 - 152 \ii) \big)$.
     
-        \noindent\leavevmode\kern-.75em
-        \begin{stepcalc}[style=ar*]
-            1000 \big( Q_c(t) \ee^{\ii t} + \overline{Q_c(t)} \ee^{- \ii t} \big)
-        % ----
-        \explnext{}
-              \big( (300 - 100 \ii) t^2 + (-160 + 120 \ii) t + (336 - 152 \ii) \big) \ee^{\ii t}
-        \explnext[]{} 
-            \quad {} + 
-               \big( (300 - 100 \ii) t^2 + (-160 - 120 \ii) t + (336 + 152 \ii) \big) \ee^{- \ii t}
-        % ----
-        \explnext{}
-              (300 t^2 - 160 t + 336) 2 \cos t
-            + (100 t^2 - 120 t + 152) 2 \sin t
-        \end{stepcalc}
-       
-        \vspace{-\medskipamount}
-        \noindent
-        Finalement,
-        $p: t \mapsto \frac{1}{1000} \big( (300 t^2 - 160 t + 336) \cos t + (100 t^2 - 120 t + 152) \sin t \big)$
-        est une solution particulière sur $\RR$ de
-        $\fulldiffeq{3}{(1 + t^2) \cos t}$.
-        Le caclul suivant permet de vérifier qu'aucune erreur n'a été commise dans les calculs.
+    Pour $t \in \RR$, nous avons ensuite:
     
-        \noindent\leavevmode\kern-.75em
-        \begin{stepcalc}[style=ar*]
-            1000 p^{\,\prime}(t) - 1000(1 + t^2) \cos t
-        % ----
-        \explnext{}
-                (600 t - 160) \cos t
-              + (- 300 t^2 + 160 t - 336) \sin t
-        \explnext[]{} 
-            \quad {} + 
-                 (200 t - 120) \sin t
-               + (100 t^2 - 120 t + 152) \cos t
-        \explnext[]{} 
-            \quad {} +
-               (- 1000 t^2 - 1000) \cos t
-        % ----
-        \explnext{}
-              (- 900 t^2 + 480 t - 1008) \cos t
-            + (- 300 t^2 + 360 t - 456) \sin t
-        % ----
-        \explnext{}
-              3 \big(
-                  (- 300 t^2 + 160 t - 336) \cos t
-                + (- 100 t^2 + 120 t - 152) \sin t
-              \big)
-        % ----
-        \explnext{}
+    \begin{stepcalc}[style=ar*]
+        1000 \big( Q_c(t) \ee^{\ii t} + \overline{Q_c(t) \ee^{\ii t}} \big)
+    % ----
+    \explnext{}
+          \big( (300 - 100 \ii) t^2 + (-160 + 120 \ii) t + (336 - 152 \ii) \big) \ee^{\ii t}
+    \explnext[]{} 
+        \quad {}
+          + \big(
+              (300 - 100 \ii) t^2 + (-160 - 120 \ii) t + (336 + 152 \ii) 
+          \big) \ee^{- \ii t}
+    % ----
+    \explnext{}
+          (300 t^2 - 160 t + 336) 2 \cos t
+        + (100 t^2 - 120 t + 152) 2 \sin t
+    \end{stepcalc}
+
+    Finalement,
+    $p: t \mapsto \frac{1}{1000} \big( (300 t^2 - 160 t + 336) \cos t + (100 t^2 - 120 t + 152) \sin t \big)$
+    est une solution particulière sur $\RR$ de
+    $\fulldiffeq{3}{(1 + t^2) \cos t}$.
+    Le calcul suivant permet de vérifier qu'aucune erreur n'a été commise dans les calculs.
+    
+    \begin{stepcalc}[style=ar*]
+        1000 p^{\,\prime}(t) - 1000(1 + t^2) \cos t
+    % ----
+    \explnext{}
+            (600 t - 160) \cos t
+          + (- 300 t^2 + 160 t - 336) \sin t
+    \explnext[]{} 
+        \quad {} 
+          + (200 t - 120) \sin t
+          + (100 t^2 - 120 t + 152) \cos t
+    \explnext[]{} 
+        \quad {}
+          + (- 1000 t^2 - 1000) \cos t
+    % ----
+    \explnext{}
+          (- 900 t^2 + 480 t - 1008) \cos t
+        + (- 300 t^2 + 360 t - 456) \sin t
+    % ----
+    \explnext{}
+        3 \big(
+              (- 300 t^2 + 160 t - 336) \cos t
+            + (- 100 t^2 + 120 t - 152) \sin t
+        \big)
+    % ----
+    \explnext{}
               - 3 \times 1000 p(t)
-        \end{stepcalc}
+    \end{stepcalc}
         
-        \vspace{-\medskipamount}
-        \noindent
-        Bien que fastidieux, les calculs précédents restent humainement acceptables.
-
-
-        \item Le fait \ref{forcing-poly-trig-real-form} nous donne une solution de la forme $p: t \mapsto Q_1(t) \cos(\omega t) + Q_2(t) \sin(\omega t)$ 
-        où $Q_1: \RR \rightarrow \RR$ 
-        et
-        $Q_2: \RR \rightarrow \RR$ 
-        sont deux fonctions polynomiales de degré au plus $2$.
-        %
-        Posons $Q_1: t \mapsto A t^2 + B t + C$ et $Q_2: t \mapsto D t^2 + E t + F$.
-    \end{enumerate}
+    Bien que fastidieux, les calculs précédents restent humainement acceptables.
 \end{example}
