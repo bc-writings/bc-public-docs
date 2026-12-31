@@ -1,4 +1,4 @@
-Comme pour les fonctions trigonométriques simples, nous nous limitons au cas réel en cherchant des solutions particulières de $\fulldiffeq{a}{P(t) \cos(\omega t)}$ et $\fulldiffeq{a}{P(t) \sin(\omega t)}$ lorsque 
+Comme pour les fonctions trigonométriques simples, nous nous limitons au cas réel en cherchant des solutions sur $\RR$ de $\fulldiffeq{a}{P(t) \cos(\omega t)}$ et $\fulldiffeq{a}{P(t) \sin(\omega t)}$ lorsque 
 $(a;\omega) \in \RRs \times \RRs$
 et
 $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$ et $\big( \alpha_k )_{0 \leq k \leq n} \subset \RR$.
@@ -12,11 +12,14 @@ $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$ et $\big( \alpha_k )
     de $\fulldiffeq{a}{P(t) \ee^{\ii \omega t}}$ sur $\CC$
     où $Q_c(t) = \dsum_{k=0}^{n} \beta_{k} t^k$,
     les coefficients complexes vérifiant le système de Cramer suivant.
-    \[\begin{cases}
-        (a + \ii \omega) \beta_{n} = \alpha_n \\
-        \forall k \in \ZintervalC{0}{n-1},
-        (k + 1) \beta_{k+1} + (a + \ii \omega) \beta_{k} = \alpha_k
-    \end{cases}\]
+    \[
+    \begin{cases}
+        \phantom{(k + 1) \beta_{k+1} + {}}
+        (a + \ii \omega) \beta_n = \alpha_n \\
+        (k + 1) \beta_{k+1} + (a + \ii \omega) \beta_k = \alpha_k
+        \,\,\,\text{pour $k \in \ZintervalC{0}{n-1}$}
+    \end{cases}
+    \]
 
 
     \item Par passage au conjugué, il est immédiat que
@@ -30,7 +33,8 @@ $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$ et $\big( \alpha_k )
     \item En développant  $\Re(p_1) = \frac12 (p_1 + p_2)$, nous obtenons que $\fulldiffeq{a}{P(t) \cos(\omega t)}$ admet sur $\RR$ une solution du type $p: t \mapsto R_1(t) \cos(\omega t) + R_2(t) \sin(\omega t)$ avec $R_1$ et $R_2$ deux fonctions polynomiales réelles de degré au plus $n$.
     \footnote{
         Obtenir les coefficients de $R_1$ et $R_2$ via un système réel est envisageable en évaluant $\fulldiffeq{a}{P(t) \cos(\omega t)}$ et ses \frquote{dériveés} en $t = 0$.
-        D'un point de vue théorique, cela demanderait l'usage de la formule de dérivation de Leibniz, et l'auteur de ces lignes préfère battre en retraite. Au moins aujourd'hui...
+        D'un point de vue théorique, cela demanderait l'usage de la formule de dérivation de Leibniz.
+        Malheureusement, l'auteur de ces lignes préfère battre en retraite. Au moins aujourd'hui...
     }
 
 
@@ -48,17 +52,20 @@ Nous aboutissons aux deux faits suivants.
     $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$ et $\big( \alpha_k )_{0 \leq k \leq n} \subset \RR$.
     
     Notons $Q_c(t) = \dsum_{k=0}^{n} \beta_{k} t^k$ où les coefficients complexes vérifiant le système de Cramer suivant.
-    \[\begin{cases}
-        (a + \ii \omega) \beta_{n} = \alpha_n \\
-        \forall k \in \ZintervalC{0}{n-1},
-        (k + 1) \beta_{k+1} + (a + \ii \omega) \beta_{k} = \alpha_k
-    \end{cases}\]
+    \[
+    \begin{cases}
+        \phantom{(k + 1) \beta_{k+1} + {}}
+        (a + \ii \omega) \beta_n = \alpha_n \\
+        (k + 1) \beta_{k+1} + (a + \ii \omega) \beta_k = \alpha_k
+        \,\,\,\text{pour $k \in \ZintervalC{0}{n-1}$}
+    \end{cases}
+    \]
     %
     \begin{enumerate}
-        \item $p: t \mapsto \Re \big( Q_c(t) \big)$
+        \item $p: t \mapsto \Re \big( Q_c(t) \ee^{\ii \omega t} \big)$
         est une solution particulière de $\fulldiffeq{a}{P(t) \cos(\omega t)}$ sur $\RR$.
 
-        \item $p: t \mapsto \Im \big( Q_c(t) \big)$
+        \item $p: t \mapsto \Im \big( Q_c(t) \ee^{\ii \omega t} \big)$
         est une solution particulière de $\fulldiffeq{a}{P(t) \sin(\omega t)}$ sur $\RR$.
     \end{enumerate}
 \end{fact}
@@ -97,40 +104,34 @@ Nous aboutissons aux deux faits suivants.
     
 
     \begin{stepcalc}[style=ar*, ope={\iff}]
-        \begin{cases}
-            (3 + \ii) \beta_2 = 1
-            \\
-            2 \beta_2 + (3 + \ii) \beta_1 = 0
-            \\
-            \beta_1 + (3 + \ii) \beta_0 = 1
-        \end{cases}
+        \systeme{% Un petit hack!
+                        (3 + \ii) \beta_2 = 1,
+            2 \beta_2 + (3 + \ii) \beta_1 = 0,    
+            \beta_1   + (3 + \ii) \beta_0 = 1
+        }
     \explnext{}
-        \begin{cases}
-            \beta_2 = \frac{1}{10} (3 - \ii)
-            \\
-            \beta_1 = - \frac{2}{100} (3 - \ii)^2
-            \\
+        \systeme{
+            \beta_2 = \frac{1}{10} (3 - \ii),
+            \beta_1 = - \frac{2}{100} (3 - \ii)^2,    
             \beta_0 = \frac{1}{10} (3 - \ii) + \frac{2}{1000} (3 - \ii)^3
-        \end{cases}
+        }
     \explnext{}
-        \begin{cases}
-            \beta_2 = \frac{1}{10} (3 - \ii)
-            \\
-            \beta_1 = \frac{1}{100} (-16 + 12 \ii)
-            \\
+        \systeme{
+            \beta_2 = \frac{1}{10} (3 - \ii),
+            \beta_1 = \frac{1}{100} (-16 + 12 \ii),    
             \beta_0 = \frac{1}{10} (3 - \ii) + \frac{1}{1000} (36 - 52 \ii)
-        \end{cases}
+        }
     \explnext{}
-        \begin{cases}
-            \beta_2 = \frac{1}{10} (3 - \ii)
-            \\
-            \beta_1 = \frac{1}{100} (-16 + 12 \ii)
-            \\
+        \systeme{
+            \beta_2 = \frac{1}{10} (3 - \ii),
+            \beta_1 = \frac{1}{100} (-16 + 12 \ii),    
             \beta_0 = \frac{1}{1000} (336 - 152 \ii)
-        \end{cases}
+        }
     \end{stepcalc}
 
     Donc $Q_c(t) = \frac{1}{1000} \big( (300 - 100 \ii) t^2 + (-160 + 120 \ii) t + (336 - 152 \ii) \big)$.
+    
+    \smallskip
     
     Pour $t \in \RR$, nous avons ensuite:
     
