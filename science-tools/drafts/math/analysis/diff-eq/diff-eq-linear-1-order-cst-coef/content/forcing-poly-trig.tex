@@ -6,7 +6,7 @@ $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$ et $\big( \alpha_k )
 Commençons par étudier $\fulldiffeq{a}{P(t) \cos(\omega t)}$.
 %
 \begin{itemize}
-    \item Le fait \ref{non-homo-1-poly-exp-syst} donne une solution 
+    \item Le fait \ref{forcing-poly-exp-syst} donne une solution 
     $p_1: t \mapsto Q_c(t) \ee^{\ii \omega t}$
     de $\fulldiffeq{a}{P(t) \ee^{\ii \omega t}}$ sur $\CC$
     où $Q_c(t) = \dsum_{k=0}^{n} \beta_{k} t^k$,
@@ -27,8 +27,10 @@ Commençons par étudier $\fulldiffeq{a}{P(t) \cos(\omega t)}$.
 
 
     \item En développant $\frac12 (p_1 + p_2)$, nous obtenons que $\fulldiffeq{a}{P(t) \cos(\omega t)}$ admet sur $\RR$ une solution du type $p: t \mapsto R_1(t) \cos(\omega t) + R_2(t) \sin(\omega t)$ avec $R_1$ et $R_2$ deux fonctions polynomiales réelles de degré au plus $n$.
-    Obtenir les coefficients de $R_1$ et $R_2$ via un système réel est envisageable en évaluant $\fulldiffeq{a}{P(t) \cos(\omega t)}$ et ses \frquote{dériveés} en $t = 0$.
-    Pour de \frquote{petites} valeurs de $n$, cela fonctionne bien comme nous le verrons bientôt.
+
+
+    \item Obtenir les coefficients de $R_1$ et $R_2$ via un système réel est envisageable en évaluant $\fulldiffeq{a}{P(t) \cos(\omega t)}$ et ses \frquote{dériveés} en $t = 0$.
+    Pour de \frquote{petites} valeurs de $n$, cela est acceptable (voir l'exemple \ref{forcing-poly-trig-exa}).
     Par contre, d'un point de vue théorique, cela demanderait l'usage de la formule de dérivation de Leibniz, et l'auteur de ces lignes préfère battre en retraite.
 \end{itemize}
 
@@ -36,8 +38,8 @@ Commençons par étudier $\fulldiffeq{a}{P(t) \cos(\omega t)}$.
 Le cas de $\fulldiffeq{a}{P(t) \sin(\omega t)}$ se traite de façon similaire, mais ici la solution particulière est $\frac{1}{2 \ii} (p_1 - p_2)$.
 Nous aboutissons aux deux faits suivants.
 
-
-\begin{fact} \label{non-homo-1-poly-trig-syst}
+%\newpage
+\begin{fact} \label{forcing-poly-trig-syst}
     Soit
     $(a;\omega) \in \RRs \times \RRs$
     et 
@@ -60,7 +62,7 @@ Nous aboutissons aux deux faits suivants.
 \end{fact}
 
 
-\begin{fact} \label{non-homo-1-poly-trig-real-form}
+\begin{fact} \label{forcing-poly-trig-real-form}
     Soit
     $(a;\omega) \in \RRs \times \RRs$
     et 
@@ -87,11 +89,11 @@ Nous aboutissons aux deux faits suivants.
 \end{fact}
 
 
-\begin{example}
+\begin{example} \label{forcing-poly-trig-exa}
     Etudions $\fulldiffeq{3}{(1 + t^2) \cos t}$ sur $\RR$.
     %
     \begin{enumerate}
-        \item Le fait \ref{non-homo-1-poly-trig-syst} nous conduit aux équivalences logiques suivantes.
+        \item Le fait \ref{forcing-poly-trig-syst} nous conduit aux équivalences logiques suivantes.
     
         \noindent\leavevmode\kern-.75em
         \begin{stepcalc}[style=ar*, ope={\iff}]
@@ -169,8 +171,8 @@ Nous aboutissons aux deux faits suivants.
                  (200 t - 120) \sin t
                + (100 t^2 - 120 t + 152) \cos t
         \explnext[]{} 
-            \quad {} -
-               (1000 + 1000t^2) \cos t
+            \quad {} +
+               (- 1000 t^2 - 1000) \cos t
         % ----
         \explnext{}
               (- 900 t^2 + 480 t - 1008) \cos t
@@ -191,7 +193,7 @@ Nous aboutissons aux deux faits suivants.
         Bien que fastidieux, les calculs précédents restent humainement acceptables.
 
 
-        \item Le fait \ref{non-homo-1-poly-trig-real-form} nous donne une solution de la forme $p: t \mapsto Q_1(t) \cos(\omega t) + Q_2(t) \sin(\omega t)$ 
+        \item Le fait \ref{forcing-poly-trig-real-form} nous donne une solution de la forme $p: t \mapsto Q_1(t) \cos(\omega t) + Q_2(t) \sin(\omega t)$ 
         où $Q_1: \RR \rightarrow \RR$ 
         et
         $Q_2: \RR \rightarrow \RR$ 

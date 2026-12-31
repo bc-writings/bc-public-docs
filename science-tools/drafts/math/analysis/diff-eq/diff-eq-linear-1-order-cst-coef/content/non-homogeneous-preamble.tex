@@ -1,2 +1,27 @@
-Selon le fait \ref{non-homo-1}, nous pouvons nous contenter de rechercher une seule solution particulière de $\diffeqN{a}{f}$.
-De plus, pour $c \in \KK^{*}$, nous avons: $p$ est une solution particulière de $\diffeqN{a}{f}$ si, et seulement si, $c p$ en est une de $\diffeqN{a}{cf}$. Nous pouvons donc omettre les constantes multiplicatives dans les résultats généraux.
+Les faits suivants sont immédiats à justifier (si besoin, voir le fait \ref{non-homo-1} pour la 1\iere\ proposition).
+
+
+\begin{fact}[Structure de droite affine] \label{single-sol}
+    Pour tout couple de solutions $y_1$ et $y_2$ de $\diffeqN{a}{f}$ sur $\KK$, il existe $k \in \KK$ tel que
+    $y_2(t) = y_1(t) + k \ee^{-at}$ sur $\KK$.
+\end{fact}
+
+
+\begin{fact}[Principe de proportionnalité] \label{proportion}
+    Pour $c \in \KK^{*}$, les affirmations suivantes sont équivalentes.
+    %
+    \begin{enumerate}
+        \item $p$ est une solution de $\diffeqN{a}{f}$ sur $\KK$.
+        
+        \item $c p$ est une solution de $\diffeqN{a}{cf}$ sur $\KK$.
+    \end{enumerate}
+\end{fact}
+
+
+\begin{fact}[Principe de superposition] \label{superposition}
+    Si $y_1$ est une solution de $\diffeqN{a}{f}$ sur $\KK$,
+    et
+    $y_2$ une solution de $\diffeqN{a}{g}$ sur $\KK$,
+    alors
+    $(y_1 + y_2)$ est une solution de $\diffeqN{a}{f+g}$ sur $\KK$.
+\end{fact}
