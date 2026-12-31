@@ -9,10 +9,20 @@ Suivant les idées du document de D. Perrin cité en note de bas de page plus ha
 \explnext{$w:t \mapsto k(t) \ee^{rt}$ \emph{i.e.} $k:t \mapsto w(t) \ee^{-rt}$ %
        \\ (ce choix est naturel)}
     \forall t \in \RR,
-    ( r^2 k + 2 r k ^{\,\prime} + k ^{\,\prime\prime} ) \ee^{rt} + a ( r k + k ^{\,\prime} ) \ee^{rt} + b k \ee^{rt} = 0
+      ( r^2 k(t) + 2 r k^{\,\prime}(t) + k^{\,\prime\prime}(t) ) \ee^{rt}
+\explnext[]{} 
+    \phantom{\forall t \in \RR,}
+    \quad {}
+      + a ( r k(t) + k^{\,\prime}(t) ) \ee^{rt}
+      + b k \ee^{rt} = 0
 \explnext{}
     \forall t \in \RR,
-    \big( k^{\,\prime\prime} + ( 2 r + a ) k^{\,\prime} + ( r^2 + a r + b ) k \big) \ee^{rt} = 0
+    \big( 
+          k^{\,\prime\prime}(t)
+        + ( 2 r + a ) k^{\,\prime}(t) 
+        + ( r^2 + a r + b ) k(t)
+    \big)
+    \ee^{rt} = 0
 \explnext*{$\forall t \in \RR$, $\ee^{rt}\neq 0$.}{}
     k^{\,\prime\prime} + ( 2 r + a ) k^{\,\prime} + ( r^2 + a r + b ) k = 0
 \end{stepcalc}
@@ -45,12 +55,12 @@ En choisissant $r = - \frac{a}{2} = \frac{r_1 + r_2}{2} = \alpha$, nous élimino
     $w_1: t \mapsto \cos(\beta t)$
     et
     $w_2: t \mapsto \sin(\beta t)$
-    sont deux solutions particulières réelles de $\harmodiffeqN{\beta}$ sur $\RR$.
+    sont deux solutionss réelles de $\harmodiffeqN{\beta}$ sur $\RR$.
 
 
     \item Plus généralement,
     $p: t \mapsto k_1 \cos(\beta t) + k_2 \sin(\beta t)$
-    est une solution particulière où $(k_1 ; k_2) \in \RR$ est un couple de constantes.
+    est une solution où $(k_1 ; k_2) \in \RR^2$ est un couple de constantes.
 
 
     \item Soit $w$ une solution quelconque de $\harmodiffeqN{\beta}$ sur $\RR$.
@@ -92,7 +102,7 @@ En choisissant $r = - \frac{a}{2} = \frac{r_1 + r_2}{2} = \alpha$, nous élimino
     \vspace{-\medskipamount}
     \item Finalement, les solutions sont du type
     $\ee^{\alpha t} \big( k_1 \cos(\beta t) + k_2 \sin(\beta t) \big)$
-    avec $(k_1 ; k_2) \in \CC$ un couple de constantes.
+    avec $(k_1 ; k_2) \in \RR^2$ un couple de constantes.
 \end{itemize}
 
 

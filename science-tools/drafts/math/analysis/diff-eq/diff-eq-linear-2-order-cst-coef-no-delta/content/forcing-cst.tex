@@ -2,7 +2,7 @@ Pour $f: t \mapsto 1$, nous distinguons deux cas.
 %
 \begin{itemize}
     \item \textbf{\boldmath Cas 1: $r_1 r_2 \neq 0$.}
-    Comme $b = r_1 r_2$, nous devinons que $w: t \mapsto \frac{1}{b}$ est une solution particulière.
+    Comme $b = r_1 r_2$, nous devinons que $w: t \mapsto \frac{1}{b}$ est une solution.
 
 
     \item \textbf{\boldmath Cas 2: $r_1 r_2 = 0$.}
@@ -13,21 +13,19 @@ Pour $f: t \mapsto 1$, nous distinguons deux cas.
         w^{\,\prime\prime} + a w^{\,\prime} + b w = f
     \explnext{}
         w^{\,\prime\prime} + a w^{\,\prime} = 1
-    \explnext*{On choisit une constante d'intégration nulle.}{}
-        w^{\,\prime} + a w = t
     \explnext*{Choix proposé pour les équations d'ordre 1.}{}
-        w: t \mapsto \frac{1}{a^2} - \frac{1}{a} t
-    \explnext{}
-        w: t \mapsto \frac{1}{a^2} ( 1 - a t )
+        w^{\,\prime}: t \mapsto \frac{1}{a}
+    \explnext*{Choix d'une constante d'intégration nulle.}{}
+        w: t \mapsto \frac{1}{a} t
     \end{stepcalc}
     
     \vspace{-\medskipamount}
     \noindent
-    Il est aisé de remonter les calculs précédents pour valider que nous avons bien une solution particulière.
+    Il est aisé de valider que $w$ est bien une solution.
 \end{itemize}
 
 
-Comme les solutions particulières découvertes restent valides dans le cas réel, nous obtenons le fait ci-après.
+Comme les solutionss découvertes restent valides dans le cas réel, nous obtenons le fait ci-après.
 
 \begin{fact} \label{non-homo-2-cst}
     \leavevmode
@@ -38,7 +36,7 @@ Comme les solutions particulières découvertes restent valides dans le cas rée
         est une solution sur $\KK$ de $\fullddiffeq{a}{b}{1}$.
 
         \item Si $b = 0$, alors
-        $w: t \mapsto \frac{1}{a^2} ( 1 - a t )$
+        $w: t \mapsto \frac{1}{a} t$
         est une solution sur $\KK$ de $\fullddiffeq{a}{b}{1}$,
         soit ici de $y^{\,\prime\prime} + a y^{\,\prime} = 1$.
     \end{enumerate}

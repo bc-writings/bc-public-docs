@@ -106,4 +106,13 @@ En résumé, nous avons le fait suivant.
 \begin{remark}
     Les deux expressions ci-dessus ne sont pas compliquées à retenir pour résoudre plus généralement
     $\fulldiffeq{a}{A \cos(\omega t) + B \sin(\omega t)}$ sur $\RR$ où $(A;B) \in \RR^2$.
+    Voici une astuce mnémotechnique: voir les coefficients des deux cas comme ceux d'une matrice qui n'est autre que l'inverse de
+    $\begin{pNiceArray}{cc}[small, last-col]
+           a & - \omega
+         & \leftarrow \, ( \cos(\omega t) )^{\,\prime} = - \omega \sin(\omega t)
+         \\
+           \omega & a
+         & \leftarrow \, ( \sin(\omega t) )^{\,\prime} = \omega \cos(\omega t)
+     \end{pNiceArray}$
+     \,($a$ correspond au 2\up{d} membre, et $\pm \omega$ à sa dérivée).
 \end{remark}
