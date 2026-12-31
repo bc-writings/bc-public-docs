@@ -1,0 +1,221 @@
+Commençons avec $f: t \mapsto t^n$, où $n \in \NNs$
+en calculant $\int_{0}^{t} x^n {\ee}^{a x} dx$ via des intégrations par partie.
+
+\begin{stepcalc}[style=sar]
+      \displaystyle
+      \int_{0}^{t} x^n {\ee}^{a x} dx
+\explnext{}
+      \displaystyle
+      \hook*[sb]{x^n \frac{1}{a} {\ee}^{a x}}{x}{0}{t}
+    - \frac{1}{a} \int_{0}^{t} n x^{n-1} {\ee}^{a x} dx
+\explnext*{$n > 0$}{}
+      \displaystyle
+      \frac{1}{a} t^n {\ee}^{a t}
+    - \frac{n}{a} \int_{0}^{t} x^{n-1} {\ee}^{a x} dx
+\explnext[\vdots]{}
+\explnext{}
+      \displaystyle
+      \sum_{j=1}^{n} 
+          \frac{n!}{j!} \frac{(-1)^{n-j}}{a^{n-j+1}} t^j {\ee}^{a t}
+    + \frac{n! (-1)^{n}}{a^{n}} \int_{0}^{t} {\ee}^{a x} dx
+\explnext{}
+      \displaystyle
+      \sum_{j=1}^{n} 
+          \frac{n!}{j!} \frac{(-1)^{n-j}}{a^{n-j+1}} t^j {\ee}^{a t}
+    + \frac{n! (-1)^{n}}{a^{n+1}} ( {\ee}^{a t} - 1 )
+\explnext{}
+      \displaystyle
+      \sum_{j=0}^{n} 
+          \frac{n!}{j!} \frac{(-1)^{n-j}}{a^{n-j+1}} t^j {\ee}^{a t}
+    + \frac{n! (-1)^{n+1}}{a^{n+1}}
+\end{stepcalc}
+
+%Donc,
+%$ \displaystyle
+%  \int_{0}^{t} x^n {\ee}^{a x} dx
+%= \sum_{j=0}^{n} 
+%      \frac{n!}{j!} \frac{(-1)^{n-j}}{a^{n-j+1}} t^j {\ee}^{a t}
+%- \frac{n! (-1)^{n}}{a^{n+1}}$.
+      
+
+Cette formule se valide sur $\NN$, et non juste $\NNs$, via une récurrence avec l'étape cruciale suivante.
+
+\begin{stepcalc}[style=sar]
+      \displaystyle
+      \int_{0}^{t} x^{n+1} {\ee}^{a x} dx
+    \explnext{}
+      \displaystyle
+      \hook*[sb]{x^{n+1} \frac{1}{a} {\ee}^{a x}}{x}{0}{t}
+    - \frac{1}{a} \int_{0}^{t} (n+1) x^n {\ee}^{a x} dx
+    \explnext{}
+      \displaystyle
+      \frac{1}{a} t^{n+1} {\ee}^{a t}
+    - \frac{(n+1)}{a} \big(
+          \sum_{j=0}^{n} 
+               \frac{n!}{j!} \frac{(-1)^{n-j}}{a^{n-j+1}} t^j {\ee}^{a t}
+        + \frac{n! (-1)^{n+1}}{a^{n+1}}
+      \big)
+\explnext{}
+      \displaystyle
+      \frac{1}{a} t^{n+1} {\ee}^{a t}
+    + \sum_{j=0}^{n} 
+          \frac{(n+1)!}{j!} \frac{(-1)^{n-j+1}}{a^{n-j+2}} t^j {\ee}^{a t}
+    + \frac{(n+1)! (-1)^{n+2}}{a^{n+2}}
+\explnext{}
+      \displaystyle
+      \sum_{j=0}^{n+1} 
+          \frac{(n+1)!}{j!} \frac{(-1)^{(n+1)-j}}{a^{(n+1)-j+1}} t^j {\ee}^{a t}
+    + \frac{(n+1)! (-1)^{(n+1)+1}}{a^{(n+1)+1}}
+\end{stepcalc}
+
+
+Donc, nous avons la solution
+$p: t \mapsto \dsum_{j=0}^{n} \frac{n!}{j!} \frac{(-1)^{n-j}}{a^{n-j+1}} t^j {\ee}^{a t}$.
+
+Comme
+$ \frac{(-1)^{n-j}}{a^{n-j+1}}
+= - \big( \frac{-1}{a} \big)^{n+1-j}$,
+nous aboutissons au fait suivant.
+
+\begin{fact} \label{forcing-power}
+    Si $n \in \NN$, alors
+    $p: t \mapsto - \dsum_{j=0}^{n} \frac{n!}{j!}  \big( \frac{-1}{a} \big)^{n+1-j} t^j$
+    est une solution sur $\KK$ de $\fulldiffeq{a}{t^n}$.
+\end{fact}
+
+
+\begin{example} \label{forcing-power-2-exa}
+    Par exemple, pour  $\fulldiffeq{a}{t^2}$, nous avons la solution suivante.
+    
+    \begin{stepcalc}[style=sar]
+        \displaystyle
+        - \dsum_{j=0}^{2} \frac{2!}{j!}  \big( \frac{-1}{a} \big)^{3-j} t^j
+    \explnext{}
+        \displaystyle
+        - \big( \frac{-2}{a^3} + \frac{2}{a^2} t + \frac{-1}{a} t^2 \big)
+    \explnext{}
+        \displaystyle
+        \frac{1}{a^3} (2 - 2 a t + a^2 t^2)
+    \end{stepcalc}
+%    \smallskip
+%    
+%    Ce qui suit valide que nous avons bien une solution.
+%    
+%    \smallskip
+%    \begin{stepcalc}[style=ar*]
+%        (2 - 2 a t + a^2 t^2)^{\,\prime} + a (2 - 2 a t + a^2 t^2)
+%    \explnext{}
+%        - 2 a + 2 a^2 t + 2 a - 2 a^2 t + a^3 t^2
+%    \explnext{}
+%        a^3 t^2
+%    \end{stepcalc}
+\end{example}
+
+
+Pour les polynômes, le fait \ref{forcing-power} est trop coûteux en calculs pour être utile en pratique, aussi bien pour un humain que pour un ordinateur.
+Par contre, ce fait a pour conséquence la proposition très pratique suivante.
+
+\begin{fact} \label{forcing-poly}
+    Si $P \in \polyset{\KK}$, alors
+    $\fulldiffeq{a}{P(t)}$ admet une solution du type $p: t \mapsto Q(t)$
+    avec $Q \in \polyset{\KK}$ de même degré que $P$.
+\end{fact}
+
+
+\begin{example}
+    Exhibons une solution de $\fulldiffeq{a}{1 + 3 t^2}$.
+    Nous savons qu'il en existe une du type $p: t \mapsto Q(t)$ avec $Q \in \polyset{\KK}$ de degré $2$.
+    Posant $Q: t \mapsto A t^2 + B t + C$, nous obtenons:
+
+    \begin{stepcalc}[style=ar*, ope={\iff}]
+        \forall t \in \KK,
+        Q^{\,\prime} (t) + a Q(t) = 1 + 3 t^2
+    \explnext{}
+        \forall t \in \KK,
+        2 A t + B + a (A t^2 + B t + C) = 1 + 3 t^2
+    \explnext*{$\KK$ est un corps commutatif infini.}{}
+        \systeme{
+                  a A = 3,
+            2 A + a B = 0,
+              B + a C = 1
+        }
+    \explnext{}
+        A = \frac{3}{a},
+        B = - \frac{6}{a^2}
+        \text{ et }
+        C = \frac{1}{a} + \frac{6}{a^3}
+    \end{stepcalc}
+    
+    Donc,
+    $p: t \mapsto \frac{1}{a^3} ( a^2 + 6 - 6 a t + 3 a^2 t^2 )$.
+\end{example}
+
+
+\smallskip
+
+Nous allons généraliser ce qui précède à $\fulldiffeq{a}{P(t)}$ lorsque
+$P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$.
+
+Nous savons qu'il existe une solution de la forme $p: t \mapsto Q(t)$ avec $Q(t) = \dsum_{k=0}^{n} \beta_k t^k$ où $\beta_n \neq 0$.
+
+Ceci nous conduit aux équivalences logiques suivantes.
+
+\begin{stepcalc}[style=ar*, ope={\iff}]
+    \forall t \in \KK,
+        Q^{\,\prime} (t) + a Q(t) = P(t)
+\explnext{}
+    \forall t \in \KK,
+      \dsum_{k=1}^{n} \beta_k k t^{k-1} + a \dsum_{k=0}^{n} \beta_k t^k
+    = \dsum_{k=0}^{n} \alpha_k t^k
+\explnext{}
+    \forall t \in \KK,
+      \dsum_{k=0}^{n-1} \beta_{k+1} (k + 1) t^k + a \dsum_{k=0}^{n} \beta_k t^k
+    = \dsum_{k=0}^{n} \alpha_k t^k
+\explnext*{$\KK$ est un corps commutatif infini.}{}
+    \begin{cases}
+        a \beta_n = \alpha_n \\
+        \forall k \in \ZintervalC{0}{n-1},
+        (k + 1) \beta_{k+1} + a \beta_k = \alpha_k
+    \end{cases}
+\end{stepcalc}
+
+D'un point de vue algorithmique, et aussi humain, la résolution du système de Cramer précédent est plus efficace que l'emploi répété de la formule du fait \ref{forcing-power}. Ceci mérite d'être exhibé.
+
+\begin{fact} \label{forcing-poly-syst}
+    Soit $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$.
+    
+    Notons $Q(t) = \dsum_{k=0}^{n} \beta_k t^k$ où les coefficients $\beta_k$ vérifient le système de Cramer suivant.
+    \[
+    \begin{cases}
+        \phantom{(k + 1) \beta_{k+1} + {}}
+        a \beta_n = \alpha_n \\
+        (k + 1) \beta_{k+1} + a \beta_k = \alpha_k
+        \,\,\,\text{pour $k \in \ZintervalC{0}{n-1}$}
+    \end{cases}
+    \]
+    
+    La fonction $p: t \mapsto Q(t)$ est une solution de $\fulldiffeq{a}{P(t)}$.
+\end{fact}
+
+
+%\newpage
+\begin{remark} \label{forcing-poly-syst-explained}
+    La forme \frquote{développée} du système ci-dessus se retient très facilement.
+    \[
+    \left\{
+        \begin{array}{r *{2}{@{\;} c @{\;} l}}
+                       &   & a \beta_n     & =      & \alpha_n
+             \\
+             n \beta_n & + & a \beta_{n-1} & =      & \alpha_{n-1}
+             \\
+                       &   &               & \vdots &
+             \\
+             3 \beta_3 & + & a \beta_2     & = & \alpha_2
+             \\
+             2 \beta_2 & + & a \beta_1     & = & \alpha_1
+             \\
+               \beta_1 & + & a \beta_0     & = & \alpha_0
+    \end{array}
+    \right.
+    \]
+\end{remark}

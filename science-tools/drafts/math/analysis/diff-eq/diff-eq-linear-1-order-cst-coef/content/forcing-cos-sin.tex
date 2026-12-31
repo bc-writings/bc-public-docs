@@ -3,17 +3,17 @@ Nous allons donc nous restreindre au cas réel, c'est-à-dire supposer $a \in \R
 Nous pouvons faire les observations suivantes.
 
 \begin{itemize}
-    \item Le fait \ref{forcing-exp} donne sur $\CC$, et non sur $\RR$, la solution particulière 
+    \item Le fait \ref{forcing-exp} donne sur $\CC$, et non sur $\RR$, la solution 
     $p_1: t \mapsto \frac{1}{a + \ii \omega } \ee^{\ii \omega t}$
     de $\fulldiffeq{a}{\ee^{\ii \omega t}}$.
 
 
-    \item Nous avons aussi sur $\CC$ la solution particulière 
+    \item Nous avons aussi sur $\CC$ la solution 
     $p_2: t \mapsto \frac{1}{a - \ii \omega } \ee^{- \ii \omega t} $
     de $\fulldiffeq{a}{\ee^{- \ii \omega t}}$.
 
 
-    \item Donc, $p = \frac12(p_1 + p_2)$ est une solution particulière de $\fulldiffeq{a}{\cos(\omega t)}$ sur $\CC$.
+    \item Donc, $p = \frac12(p_1 + p_2)$ est une solution de $\fulldiffeq{a}{\cos(\omega t)}$ sur $\CC$.
     
     
     \item Ensuite, si $h \in \RRs$, pour $z: \RR \rightarrow \CC$ dérivable, nous avons:
@@ -33,7 +33,7 @@ Nous pouvons faire les observations suivantes.
     Ceci implique que $\Re\big( z^{\,\prime}  \big) = \big( \Re(z) \big)^{\,\prime}$ (la dérivation se fait sur $\RR$, et non sur $\CC$).
     
     
-    \item Les deux points précédents donnent que $\fulldiffeq{a}{\cos(\omega t)}$ admet sur $\RR$ la solution particulière $\Re(p)$.
+    \item Les deux points précédents donnent que $\fulldiffeq{a}{\cos(\omega t)}$ admet sur $\RR$ la solution $\Re(p)$.
     
     
     \item Pour $t \in \RR$, nous avons:
@@ -69,14 +69,14 @@ Nous pouvons faire les observations suivantes.
     \end{stepcalc}
     
     \vspace{-\medskipamount}
-    \item Sur $\RR$, nous aboutissons à la solution particulière $p: t \mapsto \frac{1}{a^2 + \omega^2} \big( a \cos(\omega t) + \omega \sin(\omega t) \big)$.
+    \item Sur $\RR$, nous aboutissons à la solution $p: t \mapsto \frac{1}{a^2 + \omega^2} \big( a \cos(\omega t) + \omega \sin(\omega t) \big)$.
 \end{itemize}
 
 
 Pour $f: t \mapsto \sin(\omega t)$, soit on reprend la démarche précédente via $\Im$, soit on raisonne, plus efficacement, comme suit.
 
 \begin{stepcalc}[style=ar*, ope=\implies]
-    \text{$p$ est une solution particulière de $\fulldiffeq{a}{\cos(\omega t)}$}
+    \text{$p$ est une solution de $\fulldiffeq{a}{\cos(\omega t)}$}
 \explnext{}
     \forall t \in \RR,
     p^{\,\prime}(t) + a p(t) = \cos(\omega t)
@@ -84,7 +84,7 @@ Pour $f: t \mapsto \sin(\omega t)$, soit on reprend la démarche précédente vi
     \forall t \in \RR,
     p^{\,\prime\prime}(t) + a p^{\,\prime}(t) = - \omega \sin(\omega t)
 \explnext{}
-    \text{$(- \frac{1}{\omega} p^{\,\prime})$ est une solution particulière de $\fulldiffeq{a}{\sin(\omega t)}$}
+    \text{$(- \frac{1}{\omega} p^{\,\prime})$ est une solution de $\fulldiffeq{a}{\sin(\omega t)}$}
 \end{stepcalc}
 
 
@@ -95,10 +95,10 @@ En résumé, nous avons le fait suivant.
     %
     \begin{enumerate}
         \item $p: t \mapsto \frac{1}{a^2 + \omega^2} \big( a \cos(\omega t) + \omega \sin(\omega t) \big)$
-        est une solution particulière de $\fulldiffeq{a}{\cos(\omega t)}$ sur $\RR$.
+        est une solution de $\fulldiffeq{a}{\cos(\omega t)}$ sur $\RR$.
 
         \item $p: t \mapsto \frac{1}{a^2 + \omega^2} \big( a \sin(\omega t) - \omega \cos(\omega t) \big)$
-        est une solution particulière de $\fulldiffeq{a}{\sin(\omega t)}$ sur $\RR$.
+        est une solution de $\fulldiffeq{a}{\sin(\omega t)}$ sur $\RR$.
     \end{enumerate}
 \end{fact}
 

@@ -20,6 +20,9 @@
 \renewcommand{\Im}{\operatorname{Im}}
 
 
+\NewDocumentCommand{ \polyset }{ m }{\setgeo{P}[#1]}
+
+
 \NewDocumentCommand{ \fulldiffeq }{ m m }{y^{\,\prime} + #1 y = #2}
 \NewDocumentCommand{ \fulldiffeqminus }{ m m }{y^{\,\prime} - #1 y = #2}
 
@@ -111,8 +114,8 @@ Dans ce document, nous utilisons les notations suivantes.
     \footnote{
         Si $a = 0$, nous retombons sur un classique calcul de primitive.
     }
-%
-%    \item Il est parfois utile de considérer $\diffeqminus{\alpha}{f}$ où $\alpha \in \KK^{*}$.
+
+    \item $\polyset{\KK}$ désignera les fonctions polynomiales de $\KK$ dans $\KK$.
 \end{itemize}
 
 
@@ -133,7 +136,7 @@ Dans ce document, nous utilisons les notations suivantes.
 \subimport*{content/}{non-homogeneous-preamble}
 
 
-\subsection{Fonction constante}
+\subsection{Constante}
 
 \subimport*{content/}{forcing-cst}
 
@@ -148,9 +151,9 @@ Dans ce document, nous utilisons les notations suivantes.
 \subimport*{content/}{forcing-cos-sin}
 
 
-\subsection{Fonction puissance}
+\subsection{Polynômes}
 
-\subimport*{content/}{forcing-power}
+\subimport*{content/}{forcing-poly}
 
 
 \subsection{Produit d'un polynôme par une exponentielle }

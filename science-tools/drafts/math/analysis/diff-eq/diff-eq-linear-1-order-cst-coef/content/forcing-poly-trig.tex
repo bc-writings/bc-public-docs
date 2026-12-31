@@ -44,6 +44,28 @@ $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$ et $\big( \alpha_k )
 
 Nous aboutissons aux deux faits suivants.
 
+
+\begin{fact} \label{forcing-poly-trig-real-form}
+    Soit
+    $(a;\omega) \in \RRs \times \RRs$
+    et 
+    $P \in \polyset{\RR}$ de degré $n$.
+    %
+    \begin{enumerate}
+        \item Il existe $Q_1 \in \polyset{\RR}$ et $Q_2 \in \polyset{\RR}$ de degré au plus $n$ telles que 
+        $\fulldiffeq{a}{P(t) \cos(\omega t)}$ admet
+        $p: t \mapsto Q_1(t) \cos(\omega t) + Q_2(t) \sin(\omega t)$
+        comme solution sur $\RR$.
+
+
+        \item Il existe $R_1 \in \polyset{\RR}$ et $R_2 \in \polyset{\RR}$ de degré au plus $n$ telles que 
+        $\fulldiffeq{a}{P(t) \sin(\omega t)}$ admet 
+        $p: t \mapsto R_1(t) \cos(\omega t) + R_2(t) \sin(\omega t)$
+        comme solution sur $\RR$.
+    \end{enumerate}
+\end{fact}
+
+
 %\newpage
 \begin{fact} \label{forcing-poly-trig-syst}
     Soit
@@ -51,7 +73,7 @@ Nous aboutissons aux deux faits suivants.
     et 
     $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$ et $\big( \alpha_k )_{0 \leq k \leq n} \subset \RR$.
     
-    Notons $Q_c(t) = \dsum_{k=0}^{n} \beta_{k} t^k$ où les coefficients complexes vérifiant le système de Cramer suivant.
+    Notons $Q_c(t) = \dsum_{k=0}^{n} \beta_{k} t^k$ où les coefficients complexes vérifiant le système de Cramer suivant.%
     \[
     \begin{cases}
         \phantom{(k + 1) \beta_{k+1} + {}}
@@ -60,6 +82,8 @@ Nous aboutissons aux deux faits suivants.
         \,\,\,\text{pour $k \in \ZintervalC{0}{n-1}$}
     \end{cases}
     \]
+    
+    Nous avons alors:
     %
     \begin{enumerate}
         \item $p: t \mapsto \Re \big( Q_c(t) \ee^{\ii \omega t} \big)$
@@ -71,31 +95,10 @@ Nous aboutissons aux deux faits suivants.
 \end{fact}
 
 
-\begin{fact} \label{forcing-poly-trig-real-form}
-    Soit
-    $(a;\omega) \in \RRs \times \RRs$
-    et 
-    $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$ et $\big( \alpha_k )_{0 \leq k \leq n} \subset \RR$.
-    %
-    \begin{enumerate}
-        \item Il existe deux fonctions polynomiales 
-        $Q_1: \RR \rightarrow \RR$ 
-        et
-        $Q_2: \RR \rightarrow \RR$ 
-        de degré au plus $n$ telles que 
-        $p: t \mapsto Q_1(t) \cos(\omega t) + Q_2(t) \sin(\omega t)$
-        soit une solution de $\fulldiffeq{a}{P(t) \cos(\omega t)}$ sur $\RR$.
-
-
-        \item Il existe deux fonctions polynomiales 
-        $R_1: \RR \rightarrow \RR$ 
-        et
-        $R_2: \RR \rightarrow \RR$ 
-        de degré au plus $n$ telles que 
-        $p: t \mapsto R_1(t) \cos(\omega t) + R_2(t) \sin(\omega t)$
-        soit une solution de $\fulldiffeq{a}{P(t) \sin(\omega t)}$ sur $\RR$.
-    \end{enumerate}
-\end{fact}
+\begin{remark}
+    La forme \frquote{développée} du système ci-dessus se retient très facilement:
+    voir la remarque \ref{forcing-poly-syst-explained} en remplaçant $a$ par $(a + \ii \omega)$.
+\end{remark}
 
 
 \begin{example} \label{forcing-poly-trig-exa}
@@ -155,7 +158,7 @@ Nous aboutissons aux deux faits suivants.
     $p: t \mapsto \frac{1}{1000} \big( (300 t^2 - 160 t + 336) \cos t + (100 t^2 - 120 t + 152) \sin t \big)$
     est une solution particulière sur $\RR$ de
     $\fulldiffeq{3}{(1 + t^2) \cos t}$.
-    Le calcul suivant permet de vérifier qu'aucune erreur n'a été commise dans les calculs.
+    Le calcul suivant permet de vérifier qu'aucune erreur n'a été commise ci-dessus.
     
     \begin{stepcalc}[style=ar*]
         1000 p^{\,\prime}(t) - 1000(1 + t^2) \cos t

@@ -1,6 +1,6 @@
 \textbf{Analyse.}
 Soit $y$ une solution éventuelle sur $\KK$ de $\diffeq{a}{f}$.
-Posons alors, sur $\KK$, $k(t) = \ee^{at} y(t)$, \emph{i.e.} $y(t) = k(t) \ee^{-at}$.
+Posons $k(t) = \ee^{at} y(t)$ sur $\KK$, \emph{i.e.} $y(t) = k(t) \ee^{-at}$ sur $\KK$.
 \footnote{
     Ceci petit jeu d'écritures est appelé \emph{\frquote{méthode de la variation de la constante}}.
 }
@@ -16,20 +16,20 @@ Nous avons alors les implications logiques suivantes sur $\KK$.
     k^{\,\prime}(t) = f(t) \ee^{at}
 \end{stepcalc}
 
-Comme $f$ et $\exp$ sont dérivables sur $\KK$, le théorème fondamental de l'analyse, cas réel ou complexe, donne la solution particulière
+Comme $f$ et $\exp$ sont dérivables sur $\KK$, le théorème fondamental de l'analyse, cas réel ou complexe, donne la solution
 $k: t \in \KK \mapsto \int_{0}^{t} f(x) \ee^{a x} dx \in \KK$.
 (ici, nous intégrons sur l'intervalle géométrique allant de $0$ à $t$, c'est-à-dire sur l'ensemble des nombres de $\KK$ de la forme $0 + \lambda t$ avec $\lambda \in \RR$ vérifiant $0 \leq \lambda \leq 1$).
-Nous obtenons ainsi la solution particulière définie sur $\KK$ par 
-$p(t) = \ee^{-a t} \, \int_{0}^{t} f(x) \ee^{a x} dx$.
+Nous obtenons ainsi, sur $\KK$, la solution 
+$p: t \mapsto \ee^{-a t} \, \int_{0}^{t} f(x) \ee^{a x} dx$.
 
 
 \medskip
 
 \textbf{Synthèse.} 
-Soient $p$ la solution particulière précédente, et $y$ une solution quelconque de $\diffeqN{a}{f}$.
+Soient $p$ la solution précédente, et $y$ une solution quelconque de $\diffeqN{a}{f}$.
 Comme $(y - p)^{\,\prime} + a (y - p) = f - f = 0$ sur $\KK$, le cas homogène donne 
 $y(t) - p(t) = k \ee^{-at}$,
-soit
+c'est-à-dire
 $y(t) = k \ee^{-at} + \ee^{-a t} \, \int_{0}^{t} f(x) \ee^{a x} dx$ sur $\KK$
 avec $k \in \KK$ une constante (cf le fait \ref{homo-1}).
 Nous aboutissons au fait général suivant.
