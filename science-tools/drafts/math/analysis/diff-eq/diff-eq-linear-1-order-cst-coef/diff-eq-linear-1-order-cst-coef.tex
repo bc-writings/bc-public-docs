@@ -21,6 +21,7 @@
 
 
 \NewDocumentCommand{ \polyset }{ m }{\setgeo{P}[#1]}
+\NewDocumentCommand{ \polysetdeg }{ m m }{\setgeo*{P}{#2}[#1]}
 
 
 \NewDocumentCommand{ \fulldiffeq }{ m m }{y^{\,\prime} + #1 y = #2}
@@ -99,6 +100,7 @@
 
 \medskip
 
+
 Dans ce document, nous utilisons les notations suivantes.
 %
 \begin{itemize}
@@ -115,7 +117,9 @@ Dans ce document, nous utilisons les notations suivantes.
         Si $a = 0$, nous retombons sur un classique calcul de primitive.
     }
 
-    \item $\polyset{\KK}$ désignera les fonctions polynomiales de $\KK$ dans $\KK$.
+    \item $\polyset{\KK}$ désignera les fonctions polynomiales de $\KK$ dans $\KK$,
+    $\polysetdeg{\KK}{n} = \setgene{P \in \polyset{\KK}, \deg P = n}$ et
+    $\polysetdeg{\KK}{\leq n} = \setgene{P \in \polyset{\KK}, \deg P \leq n}$.
 \end{itemize}
 
 

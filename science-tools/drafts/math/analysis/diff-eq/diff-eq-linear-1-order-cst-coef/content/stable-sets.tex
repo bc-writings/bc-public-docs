@@ -1,8 +1,9 @@
-Les faits \ref{forcing-poly-exp} et \ref{forcing-poly-trig-real-form}
+Les faits \ref{forcing-poly}, \ref{forcing-poly-exp} et \ref{forcing-poly-trig-real-form}
 \footnote{
     Se souvenir des principes de proportionnalité (fait \ref{proportion}) et de superposition (fait \ref{superposition}) qui ont leur similaire pour la classe des polynômes.
 }
-montrent que certains ensembles de fonctions $f$ sont tels que $\diffeqN{a}{f}$ admet une solution du même type que $f$. Nous allons préciser ceci pour conclure ce document.
+montrent que certaines fonctions $f$ sont telles que $\diffeqN{a}{f}$ admet une solution du même type que $f$.
+Nous allons préciser ceci pour conclure ce document.
 
 
 \begin{defi}
@@ -16,12 +17,20 @@ montrent que certains ensembles de fonctions $f$ sont tels que $\diffeqN{a}{f}$ 
 
 
 \begin{example}
-    Selon les faits \ref{forcing-poly-exp} et \ref{forcing-poly-trig-real-form}, nous avons:
+    Les faits cités ci-dessus donnent que, pour $n \in \NN$, $\omega \in \RRs$ et $r \in \KK$, $r \neq -a$, les ensembles suivants sont stables relativement à $\hdiffeq{a}$.
     %
     \begin{enumerate}
-        \item JJJJJJJJJJ
-
-        \item JJJJJJJJJJ
+        \item $\setproba*{P}{n} 
+             = \setgene{t \mapsto P(t), P \in \polysetdeg{\KK}{n}}$
+             
+        \item $\setproba*{E}{n} 
+             = \setgene{t \mapsto P(t) \ee^{rt}, P \in \polysetdeg{\KK}{n}}$
+             
+        \item $\setproba*{T}{n} 
+             = \setgene{t \mapsto P_1(t) \cos(\omega t) + P_2(t) \sin(\omega t), P_1 \in \polysetdeg{\RR}{\leq n} \text{ et } P_2 \in \polysetdeg{\RR}{\leq n}}$
+             
+             \noindent
+             Ici, on considère $\hdiffeq{a}$ uniquement sur $\RR$.
     \end{enumerate}
 \end{example}
     
