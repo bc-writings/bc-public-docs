@@ -1,5 +1,5 @@
 Adaptons la technique du cas homogène complexe.
-Sur $\CC$, nous avons les implications logiques suivantes où $r_1$ et $r_2$ sont les \frquote{deux} racines complexes, éventuellement égales, de $r^2 + a r + b$.
+Sur $\CC$, nous avons les implications logiques suivantes.
 
 \begin{stepcalc}[style=ar*, ope=\implies]
     w^{\,\prime\prime} + a w^{\,\prime} + b w = f
@@ -40,10 +40,9 @@ nous avons ensuite:
 Nous obtenons le fait suivant donnant une solution dans le cas général, mais qui n'est pas toujours utile dans la pratique.
 
 \begin{fact} \label{non-homo-2-C} 
-    Soient $r_1$ et $r_2$ les \frquote{deux} racines complexes, éventuellement égales, de $r^2 + a r + b$.
     Si $f$ est dérivable sur $\CC$, les solutions sur $\CC$ de $\ddiffeq{a}{b}{f}$ sont de la forme
     $ y(t)
     = h(t)
     + \ee^{r_1 t} \int_{0}^{t} \int_{0}^{x} f(u) {\ee}^{-r_2 u} {\ee}^{(r_2 - r_1) x} du \, dx$
-    où $h$ est une solution de $\hddiffeq{a}{b}$ sur $\CC$.
+    où $h$ est une solution de $\hddiffeq{a}{b}$.
 \end{fact}

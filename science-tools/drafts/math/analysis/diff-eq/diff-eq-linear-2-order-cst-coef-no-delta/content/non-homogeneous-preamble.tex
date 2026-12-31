@@ -1,15 +1,34 @@
-Soient $y_1$ et $y_2$ deux solutions de $\ddiffeqN{a}{b}{f}$.
-Comme nous avons
-\mbox{$(y_2 - y_1)^{\,\prime\prime} + a (y_2 - y_1)^{\,\prime} + b (y_2 - y_1) = f - f = 0$}
-sur $\KK$, nous obtenons le fait suivant permettant de se concentrer sur la recherche d'une seule solution particulière de $\ddiffeqN{a}{b}{f}$.
+Les faits suivants se justifient immédiatement
+\footnote{
+    Pour le 1\ier, noter que $(y_2 - y_1)^{\,\prime\prime} + a (y_2 - y_1)^{\,\prime} + b (y_2 - y_1) = f - f = 0$si $y_1$ et $y_2$ sont deux solutions de $\ddiffeqN{a}{b}{f}$
+}.
+Appliqués aux cas particuliers qui suivent, ils permettent d'en traiter d'autres par combinaison linéaire, à une solution de $\hddiffeq{a}{b}$ près.
 
-\begin{fact} \label{one-special-sol}
-    Deux solutions $y_1$ et $y_2$ de $\ddiffeq{a}{b}{f}$ sur $\KK$ vérifient
-    $y_2(t) = y_1(t) + h(t)$ sur $\KK$ où $h$ est une solution de $\hddiffeq{a}{b}$ sur $\KK$.
+
+\begin{fact}[Structure de plan affine] \label{single-sol}
+    Sur $\KK$, pour tout couple de solutions $y_1$ et $y_2$ de $\ddiffeqN{a}{b}{f}$,
+    il existe $h$ une solution de $\hddiffeq{a}{b}$ telle que
+    $y_2(t) = y_1(t) + h(t)$ sur $\KK$.
 \end{fact}
 
 
-\begin{remark} \label{ct-multi}
-    De plus, pour $c \in \KK^{*}$, $w$ est une solution particulière de $\ddiffeqN{a}{b}{f}$ si, et seulement si, $c w$ en est de $\ddiffeqN{a}{b}{cf}$. Nous pouvons donc omettre les constantes multiplicatives dans les résultats généraux.
-\end{remark}
+\begin{fact}[Proportionnalité] \label{proportion}
+    Pour $c \in \KK^{*}$, les affirmations suivantes sont équivalentes.
+    %
+    \begin{enumerate}
+        \item $p$ est une solution de $\ddiffeqN{a}{b}{f}$ sur $\KK$.
+        
+        \item $c p$ est une solution de $\ddiffeqN{a}{b}{\,cf}$ sur $\KK$.
+    \end{enumerate}
+\end{fact}
+
+
+\begin{fact}[Superposition] \label{superposition}
+    Sur $\KK$, 
+    si $y_1$ et $y_2$ sont de solution de $\ddiffeqN{a}{b}{f}$ et $\ddiffeqN{a}{b}{g}$ respectivement,
+    alors
+    $(y_1 + y_2)$ est une solution de $\ddiffeqN{a}{b}{f+g}$.
+\end{fact}
+
+
 

@@ -1,10 +1,5 @@
-Soient $r_1$ et $r_2$ les \frquote{deux} racines, éventuellement égales, de $r^2 + a r + b$ où $(a ; b) \in \RR^2$.
-Si $(r_1 ; r_2) \in \RR^2$, la démarche de la section précédente reste valable dans $\RR$, donc il nous reste à traiter le cas de racines complexes non réelles.
-Notons $r_1 = \alpha + \ii \beta$ 
-et
-$r_2 = \alpha - \ii \beta$ 
-les formes algébriques de $r_1$ et $r_2$.
-Suivons les idées du document de D. Perrin cité plus haut, en commençant par noter les équivalences logiques suivantes où $r \in \RR$.
+Si $(r_1 ; r_2) \in \RR^2$, la démarche de la section précédente reste valable dans $\RR$, donc traitons le cas $(r_1;r_2) \in (\CC - \RR)^2$.
+Suivant les idées du document de D. Perrin cité en note de bas de page plus haut, nous notons les équivalences logiques suivantes où $r \in \RR$.
 \footnote{
     Nous perdons ici le caractère généralisable des méthodes vues jusqu'ici, mais nous gagnons une méthode très accessible.
 }
@@ -29,15 +24,15 @@ En choisissant $r = - \frac{a}{2} = \frac{r_1 + r_2}{2} = \alpha$, nous élimino
     \begin{stepcalc}[style=sar]
         r^2 + a r + b
     \explnext{}
-        \dfrac{a^2}{4} - \dfrac{a^2}{2} + b
+        \frac{a^2}{4} - \frac{a^2}{2} + b
     \explnext{}
-        \dfrac{4b - a^2}{4}
+        \frac{4b - a^2}{4}
     \explnext{}
-        \dfrac{4 r_1 r_2 - (r_1 + r_2)^2}{4}
+        \frac{4 r_1 r_2 - (r_1 + r_2)^2}{4}
     \explnext{}
-        - \dfrac{(r_1 - r_2)^2}{4}
+        - \frac{(r_1 - r_2)^2}{4}
     \explnext{}
-        - \dfrac{(2 \ii \beta)^2}{4}
+        - \frac{(2 \ii \beta)^2}{4}
     \explnext{}
         \beta^2
     \end{stepcalc}
@@ -94,6 +89,7 @@ En choisissant $r = - \frac{a}{2} = \frac{r_1 + r_2}{2} = \alpha$, nous élimino
     \end{stepcalc}
 
 
+    \vspace{-\medskipamount}
     \item Finalement, les solutions sont du type
     $\ee^{\alpha t} \big( k_1 \cos(\beta t) + k_2 \sin(\beta t) \big)$
     avec $(k_1 ; k_2) \in \CC$ un couple de constantes.
@@ -103,8 +99,7 @@ En choisissant $r = - \frac{a}{2} = \frac{r_1 + r_2}{2} = \alpha$, nous élimino
 Nous aboutissons au fait suivant.
 
 \begin{fact} \label{R-homo-2}
-    Soient $(a;b) \in \RR^2$, ainsi que $r_1$ et $r_2$ les \frquote{deux} racines complexes, éventuellement égales, de $r^2 + a r + b$.
-    Les solutions sur $\RR$ de $\hddiffeq{a}{b}$ sont de l'une des trois formes suivantes où $(k_1 ; k_2) \in \RR$ est un couple de constantes.
+    Les solutions sur $\RR$ de $\hddiffeq{a}{b}$ sont de l'une des trois formes suivantes où $(k_1 ; k_2) \in \RR^2$ est un couple de constantes.
     
     \begin{enumerate}
         \item Si $r_1 = r_2$, donc $r_1 \in \RR$,

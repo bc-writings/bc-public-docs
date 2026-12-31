@@ -17,6 +17,11 @@
 \renewcommand{\Re}{\operatorname{Re}}
 \renewcommand{\Im}{\operatorname{Im}}
 
+
+\NewDocumentCommand{ \polyset }{ m }{\setgeo{P}[#1]}
+\NewDocumentCommand{ \polysetdeg }{ m m }{\setgeo*{P}{#2}[#1]}
+
+
 \NewDocumentCommand{ \fulldiffeq }{ m m }{y^{\,\prime} + #1 y = #2}
 
 \NewDocumentCommand{ \hdiffeqN }{ m }{\textbf{Ed}_{\mkern1mu #1}}
@@ -44,7 +49,7 @@
 
 \title{Equations différentielles linéaires d'ordre 2 à coefficients constants sans $\Delta$}
 \author{Christophe BAL}
-\date{\DTMdate{2026-12-27} - \DTMdate{2026-12-30}}
+\date{\DTMdate{2026-12-27} - \DTMdate{2026-12-31}}
 
 \maketitle
 
@@ -87,9 +92,9 @@
 \begin{meta-abstract*}
     Ce document s'intéresse aux équations différentielles linéaires à coefficients constants du 2\ieme\ ordre, avec ou sans 2\up{d} membre, et ceci sans faire appel aux matrices, ni à la notion de discriminant d'une équation du 2\ieme\ degré.
     \footnote{
-        La méthode présentée est généralisable aux ordres $n > 2$ dans le cas complexe.
-        Elle se trouve dans le divertissant livre \emph{\frquote{Fonctions génératrices et relations de récurrence}} de Paul Jolissaint, aux éditions PPUR (date de parution: \DTMdate{2015-05-11}).
-        Vous trouverez une méthode très élémentaire via le discriminant d'un trinôme du 2\ieme\ degré, mais non généralisable aux ordres $n > 2$, dans le document \emph{\frquote{Résolution des équations différentielles linéaires du second ordre à coefficients constants}} de Daniel Perrin via 
+        La méthode présentée est généralisable aux ordres $n > 2$ dans le cas complexe:
+        sur ce sujet, lire le divertissant livre \emph{\frquote{Fonctions génératrices et relations de récurrence}} de Paul Jolissaint, aux éditions PPUR (date de parution: \DTMdate{2015-05-11}).
+        Vous trouverez une méthode de résolution très élémentaire via le discriminant d'un trinôme du 2\ieme\ degré, mais non généralisable aux ordres $n > 2$, dans le document \emph{\frquote{Résolution des équations différentielles linéaires du second ordre à coefficients constants}} de Daniel Perrin via 
         \url{https://www.imo.universite-paris-saclay.fr/~daniel.perrin/CAPES/analyse/inte\%CC\%81grales-e\%CC\%81qua-diff/equadiff2010.pdf},
         qui était consultable le \DTMdate{2026-12-27}
     }
@@ -100,7 +105,7 @@
 
 \medskip
 
-Dans ce texte, nous utilisons les notations suivantes.
+Dans ce texte, nous utiliserons les notations suivantes.
 %
 \begin{itemize}
     \item $\KK$ désignera soit $\RR$, soit $\CC$.
@@ -113,6 +118,16 @@ Dans ce texte, nous utilisons les notations suivantes.
     \footnote{
         Lorsque $(a;b) = (0;0)$, nous avons $y^{\,\prime\prime} = 0$ et $y^{\,\prime\prime} = f$ qui se résolvent par double intégration (au moins en théorie).
     }
+    
+    \item $r_1$ et $r_2$ désigneront les \frquote{deux} racines complexes, éventuellement égales, de $r^2 + a r + b$.
+    Lorsque $(r_1;r_2) \in (\CC - \RR)^2$, nous notersons $r_1 = \alpha + \ii \beta$ 
+    et
+    $r_2 = \alpha - \ii \beta$
+    les formes algébriques de $r_1$ et $r_2$.
+
+    \item $\polyset{\KK}$ désignera les fonctions polynomiales sur $\KK$,
+    $\polysetdeg{\KK}{n} = \setgene{P \in \polyset{\KK}, \deg P = n}$ et
+    $\polysetdeg{\KK}{\leq n} = \setgene{P \in \polyset{\KK}, \deg P \leq n}$.
 \end{itemize}
 
 
@@ -130,7 +145,7 @@ Dans ce texte, nous utilisons les notations suivantes.
 
 \section{Etude de $\ddiffeq{a}{b}{f}$}
 
-\subsection{Une seule solution suffit}
+\subsection{Quelques principes simples}
 
 \subimport*{content/}{non-homogeneous-preamble}
 
@@ -147,16 +162,38 @@ Dans ce texte, nous utilisons les notations suivantes.
 
 \section{Avec des 2\up{ds} membres simples}
 
-Grâce aux fait \ref{non-homo-2-R} et \ref{one-special-sol}, et à la remarque \ref{ct-multi}, nous pouvons nous contenter d'exhiber une solution particulière complexe de $\ddiffeq{a}{b}{f}$ en choisissant $f$ à une constante multiplicative près. 
-Dans cette section, $r_1$ et $r_2$ désignent les \frquote{deux} racines complexes, éventuellement égales, de $r^2 + a r + b$.
-
-\subsection{2\up{d} membre constant}
+\subsection{Constante}
 
 \subimport*{content/}{forcing-cst}
 
 
-\subsection{2\up{d} membre exponentiel}
+\subsection{Exponentielle}
 
 \subimport*{content/}{forcing-exp}
+
+
+%\subsection{Fonctions trigonométriques simples}
+%
+%\subimport*{content/}{forcing-cos-sin}
+%
+%
+%\subsection{Polynômes}
+%
+%\subimport*{content/}{forcing-poly}
+%
+%
+%\subsection{Produit d'un polynôme par une exponentielle }
+%
+%\subimport*{content/}{forcing-poly-exp}
+%
+%
+%\subsection{Produit d'un polynôme par une fonction trigonométrique simple}
+%
+%\subimport*{content/}{forcing-poly-trig}
+%
+%
+%\subsection{Ensembles stables}
+%
+%\subimport*{content/}{stable-sets}
 
 \end{document}
