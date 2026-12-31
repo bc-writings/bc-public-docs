@@ -17,13 +17,18 @@
 \renewcommand{\Re}{\operatorname{Re}}
 \renewcommand{\Im}{\operatorname{Im}}
 
+
 \NewDocumentCommand{ \fulldiffeq }{ m m }{y^{\,\prime} + #1 y = #2}
+\NewDocumentCommand{ \fulldiffeqminus }{ m m }{y^{\,\prime} - #1 y = #2}
+
 
 \NewDocumentCommand{ \hdiffeqN }{ m }{\textbf{Ed}_{\mkern1mu #1}}
 \NewDocumentCommand{ \hdiffeq }{ m }{\hdiffeqN{#1} : \fulldiffeq{#1}{0}}
 
+
 \NewDocumentCommand{ \diffeqN }{ m m }{\hdiffeqN{#1}^{\mkern1mu #2}}
 \NewDocumentCommand{ \diffeq }{ m m }{\diffeqN{#1}{#2} : \fulldiffeq{#1}{#2}}
+\NewDocumentCommand{ \diffeqminus }{ m m }{\diffeqN{-#1}{#2} : \fulldiffeqminus{#1}{#2}}
 
 
 \NewDocumentCommand{ \fullddiffeq }{ m m m }{y^{\,\prime\prime} + #1 y^{\,\prime} + #2 y = #3}
@@ -40,7 +45,7 @@
 
 \title{Equations différentielles linéaires d'ordre 1 à coefficient constant}
 \author{Christophe BAL}
-\date{\DTMdate{2026-12-26} - \DTMdate{2026-12-30}}
+\date{\DTMdate{2026-12-26} - \DTMdate{2026-12-31}}
 
 \maketitle
 
@@ -104,6 +109,8 @@ Dans ce document, nous utilisons les notations suivantes.
     \footnote{
         Si $a = 0$, nous retombons sur un classique calcul de primitive.
     }
+%
+%    \item Il est parfois utile de considérer $\diffeqminus{\alpha}{f}$ où $\alpha \in \KK^{*}$.
 \end{itemize}
 
 
@@ -152,5 +159,10 @@ Dans ce document, nous utilisons les notations suivantes.
 \subsection{Produit d'un polynôme par une fonction trigonométrique simple}
 
 \subimport*{content/}{forcing-poly-trig}
+
+
+\subsection{Ensembles stables}
+
+\subimport*{content/}{stable-sets}
 
 \end{document}

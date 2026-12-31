@@ -3,14 +3,14 @@ Nous allons donc nous restreindre au cas réel, c'est-à-dire supposer $a \in \R
 Nous pouvons faire les observations suivantes.
 
 \begin{itemize}
-    \item Le fait \ref{non-homo-1-exp} donne la solution particulière 
+    \item Le fait \ref{non-homo-1-exp} donne sur $\CC$, et non sur $\RR$, la solution particulière 
     $p_1: t \mapsto \frac{1}{a + \ii \omega } \ee^{\ii \omega t}$
-    de $\fulldiffeq{a}{\ee^{\ii \omega t}}$ sur $\CC$ (et non sur $\RR$).
+    de $\fulldiffeq{a}{\ee^{\ii \omega t}}$.
 
 
-    \item Nous avons aussi la solution particulière 
+    \item Nous avons aussi sur $\CC$ la solution particulière 
     $p_2: t \mapsto \frac{1}{a - \ii \omega } \ee^{- \ii \omega t} $
-    de $\fulldiffeq{a}{\ee^{- \ii \omega t}}$ sur $\CC$.
+    de $\fulldiffeq{a}{\ee^{- \ii \omega t}}$.
 
 
     \item Donc, $p = \frac12(p_1 + p_2)$ est une solution particulière de $\fulldiffeq{a}{\cos(\omega t)}$ sur $\CC$.
@@ -73,16 +73,16 @@ Nous pouvons faire les observations suivantes.
 \end{itemize}
 
 
-Pour $f: t \mapsto \sin(\omega t)$, soit on reprend la démarche précédente via $\Im$, soit on raisonne, plues efficacement, comme suit.
+Pour $f: t \mapsto \sin(\omega t)$, soit on reprend la démarche précédente via $\Im$, soit on raisonne, plus efficacement, comme suit.
 
 \begin{stepcalc}[style=ar*, ope=\implies]
     \text{$p$ est une solution particulière de $\fulldiffeq{a}{\cos(\omega t)}$}
 \explnext{}
     \forall t \in \RR,
-    p^{\,\prime} + a p = \cos(\omega t)
+    p^{\,\prime}(t) + a p(t) = \cos(\omega t)
 \explnext{}
     \forall t \in \RR,
-    p^{\,\prime\prime} + a p^{\,\prime} = - \omega \sin(\omega t)
+    p^{\,\prime\prime}(t) + a p^{\,\prime}(t) = - \omega \sin(\omega t)
 \explnext{}
     \text{$(- \frac{1}{\omega} p^{\,\prime})$ est une solution particulière de $\fulldiffeq{a}{\sin(\omega t)}$}
 \end{stepcalc}
@@ -91,7 +91,7 @@ Pour $f: t \mapsto \sin(\omega t)$, soit on reprend la démarche précédente vi
 En résumé, nous avons le fait suivant.
 
 \begin{fact} \label{non-homo-1-cos-sin}
-    Soit $(a;\omega) \in \big( \RRs \big)^2$.
+    Soit $(a;\omega) \in \RRs \times \RRs$.
     %
     \begin{enumerate}
         \item $p: t \mapsto \frac{1}{a^2 + \omega^2} \big( a \cos(\omega t) + \omega \sin(\omega t) \big)$
