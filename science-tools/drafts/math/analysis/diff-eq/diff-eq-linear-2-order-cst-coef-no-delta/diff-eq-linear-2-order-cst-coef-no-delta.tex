@@ -10,6 +10,9 @@
 \DTMlangsetup[french]{abbr}
 
 
+\AddToHook{cmd/bibitem/before}{\medskip}
+
+
 \AddToHook{env/stepcalc/before}{\medskip}
 \AddToHook{env/stepcalc/after}{\medskip}
 
@@ -218,8 +221,8 @@ Dans ce texte, nous utiliserons les notations suivantes.
 \newpage
 \section*{Annexe : dériver un déterminant}
 \addcontentsline{toc}{section}{Annexe : dériver un déterminant} \label{diff-det}
-%
-%\subimport*{content/}{diff-det}
+
+\subimport*{content/}{diff-det}
 
 % -------------------- %
 

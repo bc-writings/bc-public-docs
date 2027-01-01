@@ -1,0 +1,31 @@
+Pour des fonctions $a$, $b$, $c$ et $d$ dérivables sur $\RR$, nous considérons le déterminant suivant.
+\[
+    \setproba{D}(t)
+    =
+    \begin{vmatrix}
+        a(t) & b(t)
+        \\
+        c(t) & d(t)
+    \end{vmatrix}
+\]
+
+
+Etudions la dérivabilité de $\setproba{D}$.
+Pour $(t;h) \in \RR^2$, nosu avons:
+
+\begin{stepcalc}[style=ar*]
+    \setproba{D}(t+h) - \setproba{D}(t)
+% ----------
+\explnext{}
+    \begin{vmatrix}
+        a(t+h) & b(t+h)
+        \\
+        c(t+h) & d(t+h)
+    \end{vmatrix}
+    -
+    \begin{vmatrix}
+        a(t) & b(t)
+        \\
+        c(t) & d(t)
+    \end{vmatrix}
+\end{stepcalc}
