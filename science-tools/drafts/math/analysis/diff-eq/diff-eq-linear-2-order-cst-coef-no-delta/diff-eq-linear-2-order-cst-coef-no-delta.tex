@@ -4,6 +4,8 @@
 
 \hypersetup{hidelinks}
 
+\usepackage{systeme}
+
 \usepackage[useregional]{datetime2}
 \DTMlangsetup[french]{abbr}
 
@@ -19,11 +21,10 @@
 
 
 \NewDocumentCommand{ \polyset }{ m }{\setgeo{P}[#1]}
-\NewDocumentCommand{ \polysetdeg }{ m m }{\setgeo*{P}{#2}[#1]}
+\NewDocumentCommand{ \polysetdeg }{ m m }{\setgeo*{P}{\!#2}[#1]}
 
 
 \NewDocumentCommand{ \fulldiffeq }{ m m }{y^{\,\prime} + #1 y = #2}
-
 \NewDocumentCommand{ \hdiffeqN }{ m }{\textbf{Ed}_{\mkern1mu #1}}
 \NewDocumentCommand{ \hdiffeq }{ m }{\hdiffeqN{#1} : \fulldiffeq{#1}{0}}
 
@@ -32,7 +33,6 @@
 
 
 \NewDocumentCommand{ \fullddiffeq }{ m m m }{y^{\,\prime\prime} + #1 y^{\,\prime} + #2 y = #3}
-
 \NewDocumentCommand{ \hddiffeqN }{ m m }{\textbf{Ed}_{\mkern1mu #1, #2}}
 \NewDocumentCommand{ \hddiffeq }{ m m }{\hddiffeqN{#1}{#2} : \fullddiffeq{#1}{#2}{0}}
 
@@ -40,8 +40,9 @@
 \NewDocumentCommand{ \ddiffeq }{ m m m }{\ddiffeqN{#1}{#2}{#3} : \fullddiffeq{#1}{#2}{#3}}
 
 
+\NewDocumentCommand{ \fullpseudoharmodiffeq }{ m m }{y^{\,\prime\prime} + #1 y = #2}
 \NewDocumentCommand{ \harmodiffeqN }{ m }{\textbf{H}_{\mkern1mu #1}}
-\NewDocumentCommand{ \harmodiffeq }{ m }{\harmodiffeqN{#1} : y^{\,\prime\prime} + #1^2 y = 0}
+\NewDocumentCommand{ \harmodiffeq }{ m }{\harmodiffeqN{#1} : \fullpseudoharmodiffeq{#1^2}{0}}
 
 
 \begin{document}
@@ -49,7 +50,7 @@
 
 \title{Equations différentielles linéaires d'ordre 2 à coefficients constants sans $\Delta$}
 \author{Christophe BAL}
-\date{\DTMdate{2026-12-27} - \DTMdate{2026-12-31}}
+\date{\DTMdate{2026-12-27} - \DTMdate{2027-01-01}}
 
 \maketitle
 
@@ -90,16 +91,16 @@
 \newpage
 
 \begin{meta-abstract*}
-    Ce document s'intéresse aux équations différentielles linéaires à coefficients constants du 2\ieme\ ordre, avec ou sans 2\up{d} membre, et ceci sans faire appel aux matrices, ni à la notion de discriminant d'une équation du 2\ieme\ degré.
+    Ce document étudie les équations différentielles linéaires du 2\ieme\ ordre à coefficients constants, réels ou complexes, avec ou sans second membre, à l'aide des racines d'un trinôme du second degré, sans recourir au discriminant,
     \footnote{
-        La méthode présentée est généralisable aux ordres $n > 2$ dans le cas complexe:
-        sur ce sujet, lire le divertissant livre \emph{\frquote{Fonctions génératrices et relations de récurrence}} de Paul Jolissaint, aux éditions PPUR (date de parution: \DTMdate{2015-05-11}).
-        Vous trouverez une méthode de résolution très élémentaire via le discriminant d'un trinôme du 2\ieme\ degré, mais non généralisable aux ordres $n > 2$, dans le document \emph{\frquote{Résolution des équations différentielles linéaires du second ordre à coefficients constants}} de Daniel Perrin via 
-        \url{https://www.imo.universite-paris-saclay.fr/~daniel.perrin/CAPES/analyse/inte\%CC\%81grales-e\%CC\%81qua-diff/equadiff2010.pdf},
-        qui était consultable le \DTMdate{2026-12-27}
+        La méthode présentée est facilement généralisable aux ordres $n > 2$ dans le cas complexe:
+        sur ce sujet, lire le divertissant \cite{jolissaint}.
     }
-    Nous supposons connues les solutions des équations différentielles linéaires à coefficient constant du 1\ier\ ordre avec un 2\up{d} membre relativement simple: voir, par exemple, \frquote{Equations différentielles linéaires d'ordre 1 à coefficients constants} consultable via
-    \url{https://github.com/bc-writings/bc-public-docs/tree/main/math/analysis/diff-eq/diff-eq-linear-1-order-cst-coef}.
+    et en utilisant en plus, pour le cas réel, une approche matricielle sans faire appel à l'exponentielle matricielle.
+    \footnote{
+        Bien qu'extrêmement élégante, l'approche par l'exponentielle matricielle impose d'introduire au préalable cette notion, ce qui exige un certain nombre de développements préparatoires.
+    }
+    Nous supposons connues les solutions des équations différentielles linéaires du 1\ier\ ordre à coefficient constant avec un 2\up{d} membre simple: voir, par exemple, \cite{bal}.
 \end{meta-abstract*}
 
 
@@ -116,7 +117,7 @@ Dans ce texte, nous utiliserons les notations suivantes.
     $\hddiffeq{a}{b}$ et $\ddiffeq{a}{b}{f}$
     (elles sont linéaires d'ordre 2 et à coefficients constants).
     \footnote{
-        Lorsque $(a;b) = (0;0)$, nous avons $y^{\,\prime\prime} = 0$ et $y^{\,\prime\prime} = f$ qui se résolvent par double intégration (au moins en théorie).
+        Lorsque $(a;b) = (0;0)$, nous avons $y^{\,\prime\prime} = 0$ et $y^{\,\prime\prime} = f$ qui se résolvent par double intégration.
     }
     
     \item $r_1$ et $r_2$ désigneront les \frquote{deux} racines complexes, éventuellement égales, de $r^2 + a r + b$.
@@ -124,6 +125,8 @@ Dans ce texte, nous utiliserons les notations suivantes.
     et
     $r_2 = \alpha - \ii \beta$
     les formes algébriques de $r_1$ et $r_2$.
+    %
+    L'équation $r^2 + a r + b = 0$ est nommée \frquote{équation caractéristique} de $\hddiffeq{a}{b}$.
 
     \item $\polyset{\KK}$ désignera les fonctions polynomiales sur $\KK$,
     $\polysetdeg{\KK}{n} = \setgene{P \in \polyset{\KK}, \deg P = n}$ et
@@ -136,12 +139,12 @@ Dans ce texte, nous utiliserons les notations suivantes.
 
 \section{Etude de $\hddiffeq{a}{b}$}
 
-\subsection{Cas homogène complexe}
+\subsection{Cas complexe}
 
 \subimport*{content/}{homogeneous-C}
 
 
-\subsection{Cas homogène réel}
+\subsection{Cas réel}
 
 \subimport*{content/}{homogeneous-R}
 
@@ -156,12 +159,12 @@ Dans ce texte, nous utiliserons les notations suivantes.
 \subimport*{content/}{non-homogeneous-preamble}
 
 
-\subsection{Dans l'ensemble des nombres complexes}
+\subsection{Cas complexe}
 
 \subimport*{content/}{non-homogeneous-C}
 
 
-\subsection{Dans l'ensemble des nombres réels}
+\subsection{Cas réel}
 
 \subimport*{content/}{non-homogeneous-R}
 
@@ -207,5 +210,23 @@ Dans ce texte, nous utiliserons les notations suivantes.
 %\section{Ensembles stables}
 %
 %\subimport*{content/}{stable-sets}
+%
+%
+% -------------------- %
+
+
+\newpage
+\section*{Annexe : dériver un déterminant}
+\addcontentsline{toc}{section}{Annexe : dériver un déterminant} \label{diff-det}
+%
+%\subimport*{content/}{diff-det}
+
+% -------------------- %
+
+
+\newpage
+\begin{thebibliography}{XXXXXXXXX}
+    \subimport*{content/}{biblio}
+\end{thebibliography}
 
 \end{document}

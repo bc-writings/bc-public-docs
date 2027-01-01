@@ -21,7 +21,7 @@
 
 
 \NewDocumentCommand{ \polyset }{ m }{\setgeo{P}[#1]}
-\NewDocumentCommand{ \polysetdeg }{ m m }{\setgeo*{P}{#2}[#1]}
+\NewDocumentCommand{ \polysetdeg }{ m m }{\setgeo*{P}{\!#2}[#1]}
 
 
 \NewDocumentCommand{ \fulldiffeq }{ m m }{y^{\,\prime} + #1 y = #2}

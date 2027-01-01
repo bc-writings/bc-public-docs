@@ -1,13 +1,11 @@
 Si $(r_1 ; r_2) \in \RR^2$, la démarche de la section précédente reste valable dans $\RR$, donc traitons le cas $(r_1;r_2) \in (\CC - \RR)^2$.
-Suivant les idées du document de D. Perrin cité en note de bas de page plus haut, nous notons les équivalences logiques suivantes où $r \in \RR$.
-\footnote{
-    Nous perdons ici le caractère généralisable des méthodes vues jusqu'ici, mais nous gagnons une méthode très accessible.
-}
+Le pas important consiste à se ramener à une équation du type $\fullpseudoharmodiffeq{d}{0}$.
+Pour ce faire, reprenons une idée de \cite{perrin} en notant les équivalences logiques suivantes où $r \in \RR$.
 
 \begin{stepcalc}[style=ar*, ope=\iff]
     w^{\,\prime\prime} + a w^{\,\prime} + b w = 0
-\explnext{$w:t \mapsto k(t) \ee^{rt}$ \emph{i.e.} $k:t \mapsto w(t) \ee^{-rt}$ %
-       \\ (ce choix est naturel)}
+\explnext{$w:t \mapsto k(t) \ee^{rt}$, \emph{i.e.} $k:t \mapsto w(t) \ee^{-rt}$ %
+       \\ (un choix naturel, car $\ee^{rt}$ reste lors des dérivations)}
     \forall t \in \RR,
       ( r^2 k(t) + 2 r k^{\,\prime}(t) + k^{\,\prime\prime}(t) ) \ee^{rt}
 \explnext[]{} 
@@ -27,7 +25,13 @@ Suivant les idées du document de D. Perrin cité en note de bas de page plus ha
     k^{\,\prime\prime} + ( 2 r + a ) k^{\,\prime} + ( r^2 + a r + b ) k = 0
 \end{stepcalc}
 
-En choisissant $r = - \frac{a}{2} = \frac{r_1 + r_2}{2} = \alpha$, nous éliminons le terme en $k^{\,\prime}$, et obtenons les conséquences suivantes.
+Le choix $r = - \frac{a}{2} = \frac{r_1 + r_2}{2} = \alpha$ élimine le terme en $k^{\,\prime}$ et donne les conséquences suivantes.%
+\footnote{
+    Pour celles et ceux qui insultent la géométrie, il est intéressant de se souvenir que 
+    $\setgeo{D}: x = - \frac{a}{2}$
+    est l'axe de symétrie de la parabole
+    $\setgeo{P}: y = x^2 + a x + b$.
+}
 %
 \begin{itemize}
     \item
@@ -40,9 +44,9 @@ En choisissant $r = - \frac{a}{2} = \frac{r_1 + r_2}{2} = \alpha$, nous élimino
     \explnext{}
         \frac{4 r_1 r_2 - (r_1 + r_2)^2}{4}
     \explnext{}
-        - \frac{(r_1 - r_2)^2}{4}
+        - \big( \frac{r_1 - r_2}{2} \big)^2
     \explnext{}
-        - \frac{(2 \ii \beta)^2}{4}
+        - (\ii \beta)^2
     \explnext{}
         \beta^2
     \end{stepcalc}
@@ -55,51 +59,194 @@ En choisissant $r = - \frac{a}{2} = \frac{r_1 + r_2}{2} = \alpha$, nous élimino
     $w_1: t \mapsto \cos(\beta t)$
     et
     $w_2: t \mapsto \sin(\beta t)$
-    sont deux solutionss réelles de $\harmodiffeqN{\beta}$ sur $\RR$.
-
-
-    \item Plus généralement,
+    sont deux solutions réelles de $\harmodiffeqN{\beta}$ sur $\RR$.
+    Plus généralement,
     $p: t \mapsto k_1 \cos(\beta t) + k_2 \sin(\beta t)$
     est une solution où $(k_1 ; k_2) \in \RR^2$ est un couple de constantes.
 
 
-    \item Soit $w$ une solution quelconque de $\harmodiffeqN{\beta}$ sur $\RR$.
-    Comme
-    $p: t \mapsto w(0) \cos(\beta t) + \frac{w^{\,\prime}(0)}{\beta} \sin(\beta t)$
-    est une solution vérifiant
-    $p(0) = w(0)$ et $p^{\,\prime}(0) = w^{\,\prime}(0)$,
-    la solution $h = p - w$ est telle que $h(0) = h^{\,\prime}(0) = 0$.
-    Ce qui suit montre que $h$ est nulle sur $\RR$, autrement dit 
-    $w: t \mapsto w(0) \cos(\beta t) + \frac{w^{\,\prime}(0)}{\beta} \sin(\beta t)$,
-    ceci achevant la résolution sur $\RR$ de $\harmodiffeqN{\beta}$.
+    \item Inspiré par \cite{jolissaint}, considérons le déterminant suivant où $j \in \setgene{1;2}$.
+    \[
+        W_{w_j;w}(t)
+        = 
+        \begin{vmatrix}
+              w_j(t)
+            & w(t)
+            \\
+              w_j^{\,\prime}(t) 
+            & w^{\,\prime}(t)
+        \end{vmatrix}
+    \]
+    
+    \vspace{-\medskipamount}
+    \noindent
+    Selon l'annexe page \pageref{diff-det}, nous avons:
 
     \noindent
-    \kern-.75em\begin{stepcalc}[style=ar*, ope=\implies]
-        h^{\,\prime\prime} + d^2 h = 0
-    \explnext*{${} \times h^{\,\prime}$}{}
-        h^{\,\prime\prime} h^{\,\prime} + d^2 h h^{\,\prime} = 0
+    \kern-.75em\begin{stepcalc}[style=sar]
+        W_{w_j;w}^{\,\prime}(t)
     \explnext{}
-        \frac12 \big( (h^{\,\prime}) ^2 + d^2 h^2 \big)^{\,\prime} = 0
+        \begin{vmatrix}
+              w_j^{\,\prime}(t)
+            & w^{\,\prime}(t)
+            \\
+              w_j^{\,\prime}(t)
+            & w^{\,\prime}(t)
+        \end{vmatrix}
+        +
+        \begin{vmatrix}
+              w_j(t)
+            & w(t)
+            \\
+              w_j^{\,\prime\prime}(t)
+            & w^{\,\prime\prime}(t)
+        \end{vmatrix}
     \explnext{}
-        \big( (h^{\,\prime}) ^2 + d^2 h^2 \big)^{\,\prime} = 0
+        \begin{vmatrix}
+              w_j(t)
+            & w(t)
+            \\
+              w_j^{\,\prime\prime}(t)
+            & w^{\,\prime\prime}(t)
+        \end{vmatrix}
+    \explnext{}
+        \begin{vmatrix}
+              w_j(t)
+            & w(t)
+            \\
+              - \beta^2 w_j(t)
+            & - \beta^2 w(t)
+        \end{vmatrix}
+    \explnext{}
+        0
     \end{stepcalc}
     
+    \vspace{-\medskipamount}
     \noindent
-    {\small (\emph{suite des implications})}
+    Donc, pour  $j \in \setgene{1;2}$,
+    $W_{w_j;w}: t \mapsto c_j$ où $c_j \in \RR$ est une constante.
     
+
+    \item D'autre part, un calcul direct nous donne:
+
     \noindent
-    \kern-.75em\begin{stepcalc}[style=ar*, ope=\implies]
-        \big( (h^{\,\prime}) ^2 + d^2 h^2 \big)^{\,\prime} = 0
-    \explnext*{$c \in \RR$ est une constante.}{}
-        (h^{\,\prime}) ^2 + d^2 h^2 = c
-    \explnext*{$h(0) = h^{\,\prime}(0) = 0$}{}
-        (h^{\,\prime}) ^2 + d^2 h^2 = 0
-    \explnext*{$h: \RR \to \RR$, $h^{\,\prime}: \RR \to \RR$ et $d \in \RRs$.}{}
-        h = 0
+    \kern-.75em\begin{stepcalc}[style=sar]
+        W_{w_1;w_2}(t)
+    \explnext{}
+        \begin{vmatrix}
+              \cos(\beta t)
+            & \sin(\beta t)
+            \\
+              - \beta \sin(\beta t)
+            & \beta \cos(\beta t)
+        \end{vmatrix}
+    \explnext{}
+        \beta \big( \cos^2(\beta t) + \sin^2(\beta t) \big)
+    \explnext{}
+        \beta
+    \end{stepcalc}
+    
+    \vspace{-\medskipamount}
+    \noindent
+    Donc,
+    $W_{w_1;w_2}: t \mapsto \beta$ où $\beta \in \RRs$.
+    En particulier, $\forall t \in \RR$, la matrice
+    $\begin{psmallmatrix}
+          w_1(t)
+        & w_2(t)
+        \\
+          w_1^{\,\prime}(t)
+        & w_2^{\,\prime}(t)
+    \end{psmallmatrix}$
+    est inversible d'inverse
+    $\frac{1}{\beta}
+    \begin{psmallmatrix}
+          w_2^{\,\prime}(t)
+        & - w_2(t)
+        \\
+          - w_1^{\,\prime}(t)
+        & w_1(t)
+    \end{psmallmatrix}$.
+
+
+    \item Les deux points précédents nous donnent:
+
+    \noindent
+    \kern-.75em\begin{stepcalc}[style=ar*, ope=\iff]
+        \begin{cases}
+            w_1(t) w^{\,\prime}(t) - w_1^{\,\prime}(t) w(t) = k_1
+            \\
+            w_2(t) w^{\,\prime}(t) - w_2^{\,\prime}(t) w(t) = k_2
+        \end{cases}
+    % ----------
+    \explnext{}
+        \begin{pmatrix}
+              w_1(t)
+            & w_2(t)
+            \\
+              w_1^{\,\prime}(t)
+            & w_2^{\,\prime}(t)
+        \end{pmatrix}
+        \begin{pmatrix}
+            w^{\,\prime}(t)
+            \\
+            - w(t)
+        \end{pmatrix}
+        =
+        \begin{pmatrix}
+            c_1
+            \\
+            c_2
+        \end{pmatrix}
+    % ----------
+    \explnext{}
+        \begin{pmatrix}
+            w^{\,\prime}(t)
+            \\
+            - w(t)
+        \end{pmatrix}
+        =
+        \dfrac{1}{\beta}
+        \begin{pmatrix}
+              w_2^{\,\prime}(t)
+            & - w_2(t)
+            \\
+              - w_1^{\,\prime}(t)
+            & w_1(t)
+        \end{pmatrix}
+        \begin{pmatrix}
+            c_1
+            \\
+            c_2
+        \end{pmatrix}
+    % ----------
+    \explnext{}
+        \begin{pmatrix}
+            w^{\,\prime}(t)
+            \\
+            - w(t)
+        \end{pmatrix}
+        =
+        \dfrac{1}{\beta}
+        \begin{pmatrix}
+            c_1 w_2^{\,\prime}(t) - c_2 w_2(t)
+            \\
+            - c_1 w_1^{\,\prime}(t) + c_2 w_1(t)
+        \end{pmatrix}
     \end{stepcalc}
 
 
     \vspace{-\medskipamount}
+    \item Donc,
+    $w: t \mapsto \frac{1}{\beta} \big( c_1 w_1^{\,\prime}(t) - c_2 w_1(t) \big)$.
+    Or,
+    $w_1(t) = \cos(\beta t)$
+    et
+    $w_1^{\,\prime}(t) = - \beta \sin(\beta t)$,
+    donc $w$ est du type
+    $k_1 \cos(\beta t) + k_2 \sin(\beta t) $.
+
+
     \item Finalement, les solutions sont du type
     $\ee^{\alpha t} \big( k_1 \cos(\beta t) + k_2 \sin(\beta t) \big)$
     avec $(k_1 ; k_2) \in \RR^2$ un couple de constantes.
@@ -123,3 +270,141 @@ Nous aboutissons au fait suivant.
         où $\alpha \pm \ii \beta$ sont les formes algébriques de $r_1$ et $r_2$.
     \end{enumerate}
 \end{fact}
+
+
+\begin{remark}
+    Voici une autre méthode de résolution de $\harmodiffeq{\beta}$ sur $\RR$ que l'on trouve dans \cite{perrin}.
+    \footnote{
+        Nous perdons le caractère généralisable des méthodes vues jusqu'ici, tout en gagnant une méthode très accessible et très efficace qui s'appuie elle aussi sur les racines de l'équation caractéristique.
+    }
+    %
+    Nous savons que $p: t \mapsto k_1 \cos(\beta t) + k_2 \sin(\beta t)$ est une solution où $(k_1 ; k_2) \in \RR^2$ est un couple de constantes.
+    Considérons alors $w$ une solution quelconque.
+    Il est immédiat que 
+    $p: t \mapsto w(0) \cos(\beta t) + \frac{w^{\,\prime}(0)}{\beta} \sin(\beta t)$
+    est une solution  vérifiant
+    $p(0) = w(0)$ et $p^{\,\prime}(0) = w^{\,\prime}(0)$.
+    Dès lors, la solution $h = p - w$ est telle que $h(0) = h^{\,\prime}(0) = 0$.
+    Ce qui suit montre que $h: t \mapsto 0$.
+    Autrement dit, nous avons:
+    $w: t \mapsto w(0) \cos(\beta t) + \frac{w^{\,\prime}(0)}{\beta} \sin(\beta t)$
+    est de la forme $k_1 \cos(\beta t) + k_2 \sin(\beta t)$.
+    Ceci achève la résolution de $\harmodiffeqN{\beta}$ sur $\RR$.
+    
+    \begin{stepcalc}[style=ar*, ope=\implies]
+        h^{\,\prime\prime} + d^2 h = 0
+    \explnext*{${} \times h^{\,\prime}$}{}
+        h^{\,\prime\prime} h^{\,\prime} + d^2 h h^{\,\prime} = 0
+    \explnext{}
+        \frac12 \big( (h^{\,\prime}) ^2 + d^2 h^2 \big)^{\,\prime} = 0
+    \explnext{}
+        \big( (h^{\,\prime}) ^2 + d^2 h^2 \big)^{\,\prime} = 0
+    \end{stepcalc}
+    
+    \noindent
+    {\small (\emph{suite des implications})}
+    
+    \noindent
+    \kern-.75em\begin{stepcalc}[style=ar*, ope=\implies]
+        \big( (h^{\,\prime}) ^2 + d^2 h^2 \big)^{\,\prime} = 0
+    \explnext*{$c \in \RR$ est une constante.}{}
+        (h^{\,\prime}) ^2 + d^2 h^2 = c
+    \explnext*{$h(0) = h^{\,\prime}(0) = 0$}{}
+        (h^{\,\prime}) ^2 + d^2 h^2 = 0
+    \explnext*{$h: \RR \to \RR$, $h^{\,\prime}: \RR \to \RR$ et $d \in \RRs$.}{}
+        h = 0
+    \end{stepcalc}
+\end{remark}
+
+
+\begin{remark}
+    Dans \cite{jolissaint}, les auteurs misent tout sur l'équation $\fullpseudoharmodiffeq{d}{0}$ en raisonnant comme suit.
+    %
+    \begin{itemize}
+        \item En reprennant la preuve précédente, nous devons résoudre $\fullpseudoharmodiffeq{d}{0}$ où $d = - \big( \frac{r_1 - r_2}{2} \big)^2$ est de signe inconnu.
+
+
+        \item Le cas $d = 0$ est résolu immédiatement via une double intégration, tandis que le cas $d > 0$ est traité comme nous l'avons fait.
+
+
+        \item Pour $d < 0$, posons $d = - \lambda^2$ où $\lambda \in \RRs$, de sorte que nous souhaitons résoudre $y^{\,\prime\prime} - \lambda^2 y = 0$.
+        Selon les dérivées usuelles, cette équation admet les solutions réelles
+        $w_1: t \mapsto \ee^{\lambda t}$
+        et
+        $w_2: t \mapsto \ee^{- \lambda t}$.
+        La fin de la preuve mime celle que nous avons faite avec
+        $\cos(\beta t)$ et $\sin(\beta t)$ pour résoudre $y^{\,\prime\prime} + \beta^2 y = 0$ avec ici
+        $W_{w_1;w_2}(t)
+        = 
+        \begin{vsmallmatrix}
+              \ee^{\lambda t}
+            & \ee^{- \lambda t}
+            \\
+              \lambda \ee^{\lambda t} 
+            & - \lambda\ee^{- \lambda t}
+        \end{vsmallmatrix}
+        = - 2 \lambda$.
+    \end{itemize}
+\end{remark}
+
+
+
+
+
+
+
+
+
+
+
+%    considérons le déterminant suivant défini sur $\RR$ où $t \in \RR$ et $w$ est une solution de $\harmodiffeq{\beta}$ sur $\RR$.
+%    \footnote{
+%        Ce choix vise à mettre en évidence une relation de dépendance linéaire entre les fonctions $w_1$, $w_2$ et $w$.
+%    }
+%    
+%    \noindent
+%    \kern-.75em\begin{stepcalc}[style=sar]
+%        W_{w_1;w_2;w}(t)
+%    \explnext{}
+%        \begin{vmatrix}
+%              w_1(t)
+%            & w_2(t)
+%            & w(t)
+%            \\
+%              w_1^{\,\prime}(t) 
+%            & w_2^{\,\prime}(t)
+%            & w^{\,\prime}(t)
+%            \\
+%              w_1^{\,\prime\prime}(t)
+%            & w_2^{\,\prime\prime}(t)
+%            & w^{\,\prime\prime}(t)
+%         \end{vmatrix}
+%    \explnext{}
+%        \begin{vmatrix}
+%              w_1(t)
+%            & w_2(t)
+%            & w(t)
+%            \\
+%              w_1^{\,\prime}(t)
+%            & w_2^{\,\prime}(t)
+%            & w^{\,\prime}(t)
+%            \\
+%              - \beta^2 w_1(t)
+%            & - \beta^2 w_2(t)
+%            & - \beta^2 w(t)
+%         \end{vmatrix}
+%    \explnext{}
+%         0
+%    \end{stepcalc}
+%    
+%    \vspace{-\medskipamount}
+%    \noindent
+%    Malheureusement, ceci nous donne juste que
+%    $\forall t \in \RR$, les vecteurs
+%    $\big( w_1(t) ; w_1^{\,\prime} (t) ; w_1^{\,\prime\prime}(t) \big)$,
+%    $\big( w_2(t) ; w_2^{\,\prime} (t) ; w_2^{\,\prime\prime}(t) \big)$
+%    et
+%    $\big( w(t) ; w^{\,\prime} (t) ; w^{\,\prime\prime}(t) \big)$
+%    sont linéairement dépendants.
+%    Or, nous souhaitons une relation de dépendance linéaire sur les fonctions elles-même, et non \frquote{point par point} comme nous venons de le découvrir.
+%
