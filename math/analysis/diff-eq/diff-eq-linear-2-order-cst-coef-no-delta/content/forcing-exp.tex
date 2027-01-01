@@ -1,66 +1,66 @@
-XXXX
+Pour $f: t \mapsto \ee^{r t}$, il est évident de considérer $p: t \mapsto k(t) \ee^{rt}$, car $\ee^{rt}$ restera lors de la dérivation.
+En adaptant les calculs au début de la preuve du fait \ref{R-homo-2}, nous obtenons :
+$k^{\,\prime\prime} + ( 2 r + a ) k^{\,\prime} + ( r^2 + a r + b ) k = 1$.
+Trois cas sont possibles.
+%
+\begin{itemize}
+    \item \textbf{\boldmath Cas 1: $r$ est une racine double de $\textbf{Ec}_{a,b}$.}
+    
+    \noindent
+    Comme $r^2 + a r + b = 0 = 2 r + a$, nous avons $k^{\,\prime\prime}(t) = 1$ sur $\KK$, et $k: t \mapsto \frac12 t^2$ convient.
+    
+    
+    \item \textbf{\boldmath Cas 2: $r$ est une racine simple de $\textbf{Ec}_{a,b}$.}
+    
+    \noindent
+    Comme $r^2 + a r + b = 0$ et $2 r + a \neq 0$,
+    le fait \ref{forcing-cst} donne la solution $k: t \mapsto \frac{1}{2 r + a} t$.
 
 
-%Pour $f: t \mapsto c$, nous pouvons deviner une solution particulière via les deux cas suivants.
-%%
-%\begin{itemize}
-%    \item \textbf{\boldmath Cas 1: $r_1 = r_2 = 0$.}
-%
-%    \smallskip
-%    \begin{stepcalc}[style=sar]
-%          \displaystyle
-%          \int_{0}^{t} \int_{0}^{x} f(u) {\ee}^{-r_2 u} {\ee}^{(r_2 - r_1) x} du \, dx
-%    \explnext{}
-%          \displaystyle
-%          c \int_{0}^{t} \int_{0}^{x} du \, dx
-%    \explnext{}
-%          \displaystyle
-%          c \int_{0}^{t} x dx
-%    \explnext{}
-%          \displaystyle
-%          c \dfrac{t^2}{2}
-%    \end{stepcalc}
-%    \smallskip
-%    
-%    Nous obtenons la solutions particulière
-%    $w: t \mapsto \frac{c}{2} t^2$.
-%
-%    \item \textbf{\boldmath Cas 2: $r_1 = r_2$ et $r_1 \neq 0$.}
-%
-%    \smallskip
-%    \begin{stepcalc}[style=sar]
-%          \displaystyle
-%          \int_{0}^{t} \int_{0}^{x} f(u) {\ee}^{-r_2 u} {\ee}^{(r_2 - r_1) x} du \, dx
-%    \explnext{}
-%          \displaystyle
-%          c \int_{0}^{t} \int_{0}^{x} {\ee}^{-r_1 u} du \, dx
-%    \explnext{}
-%          \displaystyle
-%          c \int_{0}^{t} \dfrac{1}{r_1} \big( 1 - {\ee}^{-r_1 x} \big) dx
-%    \explnext{}
-%          \displaystyle
-%          \dfrac{c}{r_1} \big( t + \dfrac{1}{r_1} ( {\ee}^{-r_1 t} - 1 ) \big)
-%    \explnext{}
-%          \displaystyle
-%          \dfrac{c}{r_1} t + \dfrac{c}{r_1^2} {\ee}^{-r_1 t} - \dfrac{c}{r_1^2}
-%    \end{stepcalc}
-%    \smallskip
-%    
-%    Nous obtenons la solutions particulière
-%    $w: t \mapsto \frac{c}{r_1^2} \big( 1 + (r_1 t - 1 ) \ee^{r_1 t} \big)$.
-%
-%
-%    \item \textbf{\boldmath Cas 3: $r_1 \neq r_2$ et $r_2 \neq 0$.}
-%    
-%    XXXX
-%\end{itemize}
-%
-%
-%Ceci donne le fait ci-après.
-%
-%\begin{fact} \label{non-homo-1-cst}
-%    Si $c \in \KK$,
-%    les solutions sur $\KK$ de $\fulldiffeq{a}{c}$ sont de la forme
-%    $y(t) = k \ee^{-at} + \frac{c}{a}$
-%     avec $k \in \KK$ une constante.
-%\end{fact}
+    \item \textbf{\boldmath Cas 3: $r$ n'est pas une racine de $\textbf{Ec}_{a,b}$.}
+    
+    \noindent
+    Comme $r^2 + a r + b \neq 0$,
+    le fait \ref{forcing-cst} donne la solution $k: t \mapsto \frac{1}{r^2 + a r + b}$.
+\end{itemize}
+
+
+Le fait suivant résume notre découverte.
+
+\begin{fact} \label{forcing-exp}
+    $\fulldiffeq{a}{\ee^{r t}}$ admet sur $\KK$ l'une des solutions suivantes.
+    %
+    \begin{enumerate}
+        \item Si $r$ est une racine double de $\textbf{Ec}_{a,b}$,
+        alors $p: t \mapsto \frac12 t^2 \ee^{r t}$ convient.
+
+        \item Si $r$ est une racine simple de $\textbf{Ec}_{a,b}$,
+        alors $p: t \mapsto \frac{1}{2 r + a} t \ee^{r t}$ convient.
+        
+        \item Si $r$ est une racine double de $\textbf{Ec}_{a,b}$,
+        alors $p: t \mapsto \frac{1}{r^2 + a r + b} \ee^{r t}$ convient.
+    \end{enumerate}
+\end{fact}
+
+
+\begin{remark}
+    Guidés par les faits \ref{non-homo-2-C} et \ref{non-homo-2-R}, calculons
+    $i(t) = \ee^{r_1 t} \int_{0}^{t} \int_{0}^{x} {\ee}^{(r - r_2) u} {\ee}^{(r_2 - r_1) x} du \, dx$.
+    %
+    \begin{enumerate}
+        \item Si $r = r_1 = r_2$, alors
+        $ i(t) 
+        = \ee^{r t} \int_{0}^{t} \int_{0}^{x} du \, dx
+        = \frac12 t^2 \ee^{r t}$.
+
+        \item Si $r = r_1 \neq r_2$, alors nous avons:
+        
+        \begin{stepcalc}[style=sar]
+            i(t)
+        \explnext{}
+            \ee^{r t} \int_{0}^{t} \int_{0}^{x} {\ee}^{(r - r_2) u} {\ee}^{(r_2 - r_1) x} du \, dx
+        \explnext{}
+            BBB
+        \end{stepcalc}
+    \end{enumerate}
+\end{remark}
