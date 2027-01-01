@@ -1,0 +1,66 @@
+XXXX
+
+
+%Pour $f: t \mapsto c$, nous pouvons deviner une solution particulière via les deux cas suivants.
+%%
+%\begin{itemize}
+%    \item \textbf{\boldmath Cas 1: $r_1 = r_2 = 0$.}
+%
+%    \smallskip
+%    \begin{stepcalc}[style=sar]
+%          \displaystyle
+%          \int_{0}^{t} \int_{0}^{x} f(u) {\ee}^{-r_2 u} {\ee}^{(r_2 - r_1) x} du \, dx
+%    \explnext{}
+%          \displaystyle
+%          c \int_{0}^{t} \int_{0}^{x} du \, dx
+%    \explnext{}
+%          \displaystyle
+%          c \int_{0}^{t} x dx
+%    \explnext{}
+%          \displaystyle
+%          c \dfrac{t^2}{2}
+%    \end{stepcalc}
+%    \smallskip
+%    
+%    Nous obtenons la solutions particulière
+%    $w: t \mapsto \frac{c}{2} t^2$.
+%
+%    \item \textbf{\boldmath Cas 2: $r_1 = r_2$ et $r_1 \neq 0$.}
+%
+%    \smallskip
+%    \begin{stepcalc}[style=sar]
+%          \displaystyle
+%          \int_{0}^{t} \int_{0}^{x} f(u) {\ee}^{-r_2 u} {\ee}^{(r_2 - r_1) x} du \, dx
+%    \explnext{}
+%          \displaystyle
+%          c \int_{0}^{t} \int_{0}^{x} {\ee}^{-r_1 u} du \, dx
+%    \explnext{}
+%          \displaystyle
+%          c \int_{0}^{t} \dfrac{1}{r_1} \big( 1 - {\ee}^{-r_1 x} \big) dx
+%    \explnext{}
+%          \displaystyle
+%          \dfrac{c}{r_1} \big( t + \dfrac{1}{r_1} ( {\ee}^{-r_1 t} - 1 ) \big)
+%    \explnext{}
+%          \displaystyle
+%          \dfrac{c}{r_1} t + \dfrac{c}{r_1^2} {\ee}^{-r_1 t} - \dfrac{c}{r_1^2}
+%    \end{stepcalc}
+%    \smallskip
+%    
+%    Nous obtenons la solutions particulière
+%    $w: t \mapsto \frac{c}{r_1^2} \big( 1 + (r_1 t - 1 ) \ee^{r_1 t} \big)$.
+%
+%
+%    \item \textbf{\boldmath Cas 3: $r_1 \neq r_2$ et $r_2 \neq 0$.}
+%    
+%    XXXX
+%\end{itemize}
+%
+%
+%Ceci donne le fait ci-après.
+%
+%\begin{fact} \label{non-homo-1-cst}
+%    Si $c \in \KK$,
+%    les solutions sur $\KK$ de $\fulldiffeq{a}{c}$ sont de la forme
+%    $y(t) = k \ee^{-at} + \frac{c}{a}$
+%     avec $k \in \KK$ une constante.
+%\end{fact}

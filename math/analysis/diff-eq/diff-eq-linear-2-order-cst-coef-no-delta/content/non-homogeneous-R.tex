@@ -1,0 +1,24 @@
+Comme pour le cas homogène,
+si $(r_1 ; r_2) \in \RR^2$, la démarche de la section précédente reste valable dans $\RR$.
+Lorsque $(r_1;r_2) \in (\CC - \RR)^2$, nous nous contenterons de passer via les parties réelles et imaginaires qui commutent avec la dérivation.
+\footnote{
+    Si besoin, voir la section sur un 2\up{d} membre de type \frquote{fonction trigonométrique simple} dans \cite{bal}.
+}
+
+
+\begin{fact} \label{non-homo-2-R} 
+    Si $f$ est dérivable sur $\RR$, les solutions sur $\CC$ de $\ddiffeq{a}{b}{f}$ sont de la forme
+    $y(t)= h(t) + p(t)$
+    où $h$ est une solution de $\hddiffeq{a}{b}$, et $p$ peut être de l'une des formes suivantes.
+    %
+    \begin{enumerate}
+        \item Si $(r_1 ; r_2) \in \RR^2$,
+        $p: t \mapsto \ee^{r_1 t} \int_{0}^{t} \int_{0}^{x} f(u) {\ee}^{-r_2 u} {\ee}^{(r_2 - r_1) x} du \, dx$
+        convient.
+
+        \item Si $(r_1 ; r_2) \in (\CC - \RR)^2$,
+        $p: t \mapsto \Re \big( \ee^{r_1 t} \int_{0}^{t} \int_{0}^{x} f(u) {\ee}^{-r_2 u} {\ee}^{(r_2 - r_1) x} du \, dx \big)$
+        convient, tout comme
+        $p: t \mapsto \Im \big( \ee^{r_1 t} \int_{0}^{t} \int_{0}^{x} f(u) {\ee}^{-r_2 u} {\ee}^{(r_2 - r_1) x} du \, dx \big)$.
+    \end{enumerate}    
+\end{fact}

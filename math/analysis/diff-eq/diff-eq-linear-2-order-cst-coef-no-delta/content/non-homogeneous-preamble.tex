@@ -1,0 +1,36 @@
+Les faits suivants se justifient immédiatement
+\footnote{
+    Noter que
+    $(y_2 - y_1)^{\,\prime\prime} + a (y_2 - y_1)^{\,\prime} + b (y_2 - y_1) = f - f = 0$
+    si $y_1$ et $y_2$ sont deux solutions de $\ddiffeqN{a}{b}{f}$.
+}.
+Appliqués aux cas particuliers qui suivent, ils permettent d'en traiter d'autres par combinaison linéaire, à une solution de $\hddiffeq{a}{b}$ près.
+
+
+\begin{fact}[Structure de plan affine] \label{single-sol}
+    Sur $\KK$, pour tout couple de solutions $y_1$ et $y_2$ de $\ddiffeqN{a}{b}{f}$,
+    il existe $h$ une solution de $\hddiffeqN{a}{b}$ telle que
+    $y_2(t) = y_1(t) + h(t)$ sur $\KK$.
+\end{fact}
+
+
+\begin{fact}[Proportionnalité] \label{proportion}
+    Pour $c \in \KK^{*}$, les affirmations suivantes sont équivalentes.
+    %
+    \begin{enumerate}
+        \item $p$ est une solution de $\ddiffeqN{a}{b}{f}$ sur $\KK$.
+        
+        \item $c p$ est une solution de $\ddiffeqN{a}{b}{\,cf}$ sur $\KK$.
+    \end{enumerate}
+\end{fact}
+
+
+\begin{fact}[Superposition] \label{superposition}
+    Sur $\KK$, 
+    si $y_1$ et $y_2$ sont des solutions de $\ddiffeqN{a}{b}{f}$ et $\ddiffeqN{a}{b}{\,g}$ respectivement,
+    alors
+    $(y_1 + y_2)$ est une solution de $\ddiffeqN{a}{b}{f+g}$.
+\end{fact}
+
+
+

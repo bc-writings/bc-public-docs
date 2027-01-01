@@ -1,0 +1,66 @@
+Nous avons les équivalences logiques suivantes.
+
+\begin{stepcalc}[style=ar*, ope=\iff]
+    \forall t \in \CC,
+    w^{\,\prime\prime}(t) + a w^{\,\prime}(t) + b w(t) = 0
+\explnext{}
+    \forall t \in \CC,
+    r^2 \ee^{rt} + a r \ee^{rt} + b \ee^{rt} = 0
+\explnext*{$\forall t \in \CC$, $\ee^{rt}\neq 0$.}{}
+    r^2 + a r + b = 0
+\end{stepcalc}
+
+
+Comme $r_1 + r_2 = -a$ et $r_1 r_2 = b$,
+\footnote{
+    Ces deux relations sont immédiates à obtenir en développant $(r - r_1)(r - r_2)$.
+}
+nous obtenons, sur $\CC$, les équivalences logiques suivantes.
+
+\begin{stepcalc}[style=ar*, ope=\iff]
+    w^{\,\prime\prime} + a w^{\,\prime} + b w = 0
+\explnext{}
+    w^{\,\prime\prime} - (r_1 + r_2) w^{\,\prime} + r_1 r_2 w = 0
+\explnext{}
+    w^{\,\prime\prime} - r_1 w^{\,\prime} - r_2 w^{\,\prime} + r_1 r_2 w = 0
+\explnext{}
+    \big( w^{\,\prime} - r_1 w \big)^{\,\prime} - r_2  \big( w^{\,\prime} - r_1 w \big) = 0
+\explnext{$z = w^{\,\prime} - r_1 w$}
+    z^{\,\prime} - r_2  z = 0
+\explnext{Cf. les équations d'ordre 1.}
+    \text{$\forall t \in \CC$, 
+    $z(t) = c e^{r_2 t}$
+    avec $c \in \CC$ une constante.}
+\explnext{}
+    \text{$\forall t \in \CC$, 
+    $w^{\,\prime}(t) - r_1 w(t) = c e^{r_2 t}$
+    avec $c \in \CC$ une constante.}
+\end{stepcalc}
+
+
+La dernière assertion équivaut à l'alternative suivante où $k \in \CC$ est une autre constante (cf. les équations d'ordre 1).
+
+\begin{enumerate}
+    \item Si $r_1 = r_2$,
+    $w(t) = \big( k  + c t \big) \ee^{r_1 t}$.
+
+    \item Si $r_1 \neq r_2$,
+    $w(t) = \big( k  + \frac{c}{- r_1 + r_2} \ee^{(- r_1 + r_2) t} \big) \ee^{r_1 t}$,
+    c'est-à-dire
+    $w(t) = k \ee^{r_1 t} + \frac{c}{r_2 - r_1} \ee^{r_2 t}$.
+\end{enumerate}
+
+
+Nous arrivons au fait suivant.
+
+\begin{fact} \label{C-homo-2}
+    Les solutions sur $\CC$ de $\hddiffeq{a}{b}$ sont de l'une des deux formes suivantes où $(k_1 ; k_2) \in \CC^2$ est un couple de constantes.
+    
+    \begin{enumerate}
+        \item Si $r_1 = r_2$,
+        $y(t) = \big( k_1  + k_2 t \big) \ee^{r_1 t}$.
+
+        \item Si $r_1 \neq r_2$,
+        $y(t) = k_1 \ee^{r_1 t} + k_2 \ee^{r_2 t}$.
+    \end{enumerate}
+\end{fact}
