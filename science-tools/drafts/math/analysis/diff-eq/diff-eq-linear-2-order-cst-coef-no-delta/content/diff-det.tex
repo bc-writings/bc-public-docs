@@ -1,4 +1,4 @@
-Pour des fonctions $a$, $b$, $c$ et $d$ dérivables sur $\RR$, nous considérons le déterminant suivant.
+Pour des fonctions $a$, $b$, $c$ et $d$ dérivables sur $\KK$, nous considérons le déterminant suivant.
 \[
     \setproba{D}(t)
     =
@@ -10,22 +10,298 @@ Pour des fonctions $a$, $b$, $c$ et $d$ dérivables sur $\RR$, nous considérons
 \]
 
 
-Etudions la dérivabilité de $\setproba{D}$.
-Pour $(t;h) \in \RR^2$, nosu avons:
+Brutalement, nous avons:
 
-\begin{stepcalc}[style=ar*]
-    \setproba{D}(t+h) - \setproba{D}(t)
-% ----------
+\begin{stepcalc}[style=sar]
+    \setproba{D}^{\,\prime}
+\explnext{}
+    \big( a d - b c \big)^{\,\prime}
+\explnext{}
+    a^{\,\prime} d + a d^{\,\prime} - b^{\,\prime} c - b c^{\,\prime}
+\explnext{}
+    (a^{\,\prime} d - b^{\,\prime} c) + (a d^{\,\prime} - b c^{\,\prime})
 \explnext{}
     \begin{vmatrix}
-        a(t+h) & b(t+h)
+        a^{\,\prime} & b^{\,\prime}
         \\
-        c(t+h) & d(t+h)
+        c & d
     \end{vmatrix}
-    -
+    +
     \begin{vmatrix}
+        a & b
+        \\
+        c^{\,\prime} & d^{\,\prime}
+    \end{vmatrix}
+\end{stepcalc}
+
+
+Sans difficulté, nous avons obtenu le résultat suivant.
+
+\begin{fact} \label{diff-det-2}
+    Pour toutes fonctions $a$, $b$, $c$ et $d$ dérivables sur $\KK$,
+    la fonction 
+    $\setproba{D}: t \mapsto
+    \begin{vsmallmatrix}
         a(t) & b(t)
         \\
         c(t) & d(t)
-    \end{vmatrix}
-\end{stepcalc}
+    \end{vsmallmatrix}$
+    est dérivable sur $\KK$ avec
+    $\setproba{D}^{\,\prime}: t \mapsto
+    \begin{vsmallmatrix}
+        a^{\,\prime}(t) & b^{\,\prime}(t)
+        \\
+        c(t) & d(t)
+    \end{vsmallmatrix}
+    +
+    \begin{vsmallmatrix}
+        a(t) & b(t)
+        \\
+        c^{\,\prime}(t) & d^{\,\prime}(t)
+    \end{vsmallmatrix}$.
+\end{fact}
+
+
+\begin{remark}
+    Nous avons aussi
+    $\setproba{D}^{\,\prime}: t \mapsto
+    \begin{vsmallmatrix}
+        a^{\,\prime}(t) & b(t)
+        \\
+        c^{\,\prime}(t) & d(t)
+    \end{vsmallmatrix}
+    +
+    \begin{vsmallmatrix}
+        a(t) & b^{\,\prime}(t)
+        \\
+        c(t) & d^{\,\prime}(t)
+    \end{vsmallmatrix}$
+    via 
+    $(a^{\,\prime} d - b c^{\,\prime}) + (a d^{\,\prime} - b^{\,\prime} c)$.
+\end{remark}
+
+
+Via la formule de Sarrus
+$\begin{vsmallmatrix}
+    a & b & c
+    \\
+    d & e & f
+    \\
+    g & \underline{h} & i
+\end{vsmallmatrix}
+=
+(aei + bfg + cd\underline{h}) - (gec + \underline{h}fa + idb)$,
+il est possible d'étendre le fait \ref{diff-det-2} à la dimension $3$, mais cela devient pénible.
+De plus, le passage aux dimensions $n > 3$ demande d'être plus subtile.
+Pour généraliser, il suffit d'opérer classiquement comme suit où $n = 3$ n'est pas une hypothèse bloquante pour le cas général $n \geq 2$.
+
+\begin{itemize}
+    \item Interprétons
+    $\begin{vsmallmatrix}
+        a & b & c
+        \\
+        d & e & f
+        \\
+        g & \underline{h} & i
+    \end{vsmallmatrix}$
+    comme une fonction $\setgeo{d}$ sur les matrices lignes
+    $L_1 = 
+    \begin{pmatrix}
+        a & b & c
+    \end{pmatrix}$,
+    $L_2 = 
+    \begin{pmatrix}
+        d & e & f
+    \end{pmatrix}$
+    et 
+    $L_3 = 
+    \begin{pmatrix}
+        g & \underline{h} & i
+    \end{pmatrix}$.
+
+
+    \item Nous notons ensuite
+    $L_1^{\,\prime}(t) = 
+    \begin{pmatrix}
+        a^{\,\prime}(t) & b^{\,\prime}(t) & c^{\,\prime}(t)
+    \end{pmatrix}$,
+    $L_3^{\,\prime}(t) = 
+    \begin{pmatrix}
+        d^{\,\prime}(t) & e^{\,\prime}(t) & f^{\,\prime}(t)
+    \end{pmatrix}$
+    et 
+    $L_3^{\,\prime}(t) = 
+    \begin{pmatrix}
+        g^{\,\prime}(t) & \underline{h}^{\,\prime}(t) & i^{\,\prime}(t)
+    \end{pmatrix}$.
+    %
+    Il immédiat de vérifier que pour $j \in \setgene{1;2;3}$, nous avons:
+    $L_j^{\,\prime}(t) = \limit{\Big( \frac{1}{h} \big( L_j(t+h) - L_j(t) \big) \Big)}{h}{0}$.
+
+
+    \item Nous allons utiliser la multilinéarité du déterminant et aussi son antisymétrie qui a pour conséquence qu'un déterminant avec deux lignes égales est nul.
+    Pour $(t,h) \in \KK \times \KK^{*}$ et $j \in \setgene{1;2;3}$, nous posons 
+    $h_j = L_j(t+h)$,
+    $t_j = L_j(t)$
+    et
+    $\delta_j = h_j - t_j$.
+    Nous avons alors ce qui suit.
+    \footnote{
+        Noter la similarité avec la preuve de la formule de dérivation d'un produit via le taux d'accroissement.
+    }
+    
+    \noindent
+    \kern-.75em\begin{stepcalc}[style=ar*]
+        \setproba{D}(t+h) - \setproba{D}(t)
+    % ----------
+    \explnext{}
+          \setgeo{d}\big( h_1 ; h_2 ; h_3 \big)
+        - \setgeo{d}\big( t_1 ; t_2 ; t_3 \big)
+    % ----------
+    \explnext{}
+          \setgeo{d}\big( \delta_1 + t_1 ; \delta_2 + t_2 ; \delta_3 + t_3 \big)
+        - \setgeo{d}\big( t_1 ; t_2 ; t_3 \big)
+    % ----------
+    \explnext*{Règle de calculs similaire \\ à la distribution.}{}
+          \setgeo{d}\big( \delta_1 ; \delta_2 ; \delta_3 \big)
+        + \setgeo{d}\big( \delta_1 ; \delta_2 ; t_3 \big)
+        + \setgeo{d}\big( \delta_1 ; t_2 ; \delta_3 \big)
+        + \setgeo{d}\big( \delta_1 ; t_2 ; t_3 \big)
+    \explnext[]{} 
+        \quad {}
+        + \setgeo{d}\big( t_1 ; \delta_2 ; \delta_3 \big)
+        + \setgeo{d}\big( t_1 ; \delta_2 ; t_3 \big)
+        + \setgeo{d}\big( t_1 ; t_2 ; \delta_3 \big)
+        + \setgeo{d}\big( t_1 ; t_2 ; t_3 \big)
+    \explnext[]{} 
+        \quad {}
+        - \setgeo{d}\big( t_1 ; t_2 ; t_3 \big)
+    % ----------
+    \explnext{}
+          \setgeo{d}\big( \delta_1 ; t_2 ; t_3 \big)
+        + \setgeo{d}\big( t_1 ; \delta_2 ; t_3 \big)
+        + \setgeo{d}\big( t_1 ; t_2 ; \delta_3 \big)
+    \explnext[]{} 
+        \quad {}
+        + \setgeo{d}\big( t_1 ; \delta_2 ; \delta_3 \big)
+        + \setgeo{d}\big( \delta_1 ; t_2 ; \delta_3 \big)
+        + \setgeo{d}\big( \delta_1 ; \delta_2 ; t_3 \big)
+    \explnext[]{} 
+        \quad {}
+        + \setgeo{d}\big( \delta_1 ; \delta_2 ; \delta_3 \big)
+    \end{stepcalc}
+    
+    \vspace{-\medskipamount}
+    \noindent
+    Dès lors, notant
+    $\tau_j = \frac{1}{h} \delta_j = \frac{1}{h} \big( L_j(t+h) - L_j(t)\big)$,
+    nous obtenons:
+    
+    \noindent
+    \kern-.75em\begin{stepcalc}[style=ar*]
+        \frac{1}{h} \big( \setproba{D}(t+h) - \setproba{D}(t) \big)
+    % ----------
+    \explnext{}
+          \setgeo{d}\big( \tau_1 ; t_2 ; t_3 \big)
+        + \setgeo{d}\big( t_1 ; \tau_2 ; t_3 \big)
+        + \setgeo{d}\big( t_1 ; t_2 ; \tau_3 \big)
+    \explnext[]{} 
+        \quad {}
+        + \setgeo{d}\big( t_1 ; \tau_2 ; \delta_3 \big)
+        + \setgeo{d}\big( \tau_1 ; t_2 ; \delta_3 \big)
+        + \setgeo{d}\big( \tau_1 ; \delta_2 ; t_3 \big)
+    \explnext[]{} 
+        \quad {}
+        + \setgeo{d}\big( \tau_1 ; \delta_2 ; \delta_3 \big)
+    \end{stepcalc}
+
+
+    \vspace{-\medskipamount}
+    \item Comme pour $j \in \setgene{1;2;3}$,
+    $\limit{( \delta_j )}{h}{0} = \limit{\big( L_j(t+h) - L_j(t) \big)}{h}{0} =
+    \begin{pmatrix}
+        0 & 0 & 0
+    \end{pmatrix}$,
+    en faisant tendre $h$ vers $0$; nous obtenons la formule espérée.
+    
+    \noindent
+    \kern-.75em\begin{stepcalc}[style=sar]
+        \setproba{D}^{\,\prime}(t)
+    % ----------
+    \explnext{}
+          \setgeo{d}\big( L_1^{\,\prime}(t) ; L_2(t) ; L_3(t) \big)
+        + \setgeo{d}\big( L_1(t) ; L_2^{\,\prime}(t) ; L_3(t) \big)
+        + \setgeo{d}\big( L_1(t) ; L_2(t) ; L_3^{\,\prime}(t) \big)
+    % ----------
+    \explnext{}
+        \begin{vmatrix}
+            a^{\,\prime}(t) & b^{\,\prime}(t) & c^{\,\prime}(t)
+            \\
+            d(t) & e(t) & f(t)
+            \\
+            g(t) & h(t) & i(t)
+        \end{vmatrix}
+        +
+        \begin{vmatrix}
+            a(t) & b(t) & c(t)
+            \\
+            d^{\,\prime}(t) & e^{\,\prime}(t) & f^{\,\prime}(t)
+            \\
+            g(t) & h(t) & i(t)
+        \end{vmatrix}
+        +
+        \begin{vmatrix}
+            a(t) & b(t) & c(t)
+            \\
+            d(t) & e(t) & f(t)
+            \\
+            g^{\,\prime}(t) & h^{\,\prime}(t) & i^{\,\prime}(t)
+        \end{vmatrix}
+    \end{stepcalc}
+
+
+    \vspace{-\medskipamount}
+    \item En raisonnant via les colonnes, nous avons aussi:
+
+    \noindent
+    \kern-.75em\begin{stepcalc}[style=sar]
+        \setproba{D}^{\,\prime}(t)
+    % ----------
+    \explnext{}
+        \begin{vmatrix}
+            a^{\,\prime}(t) & b(t) & c(t)
+            \\
+            d^{\,\prime}(t) & e(t) & f(t)
+            \\
+            g^{\,\prime}(t) & h(t) & i(t)
+        \end{vmatrix}
+        +
+        \begin{vmatrix}
+            a(t) & b^{\,\prime}(t) & c(t)
+            \\
+            d(t) & e^{\,\prime}(t) & f(t)
+            \\
+            g(t) & h^{\,\prime}(t) & i(t)
+        \end{vmatrix}
+        +
+        \begin{vmatrix}
+            a(t) & b(t) & c^{\,\prime}(t)
+            \\
+            d(t) & e(t) & f^{\,\prime}(t)
+            \\
+            g(t) & h(t) & i^{\,\prime}(t)
+        \end{vmatrix}
+    \end{stepcalc}
+\end{itemize}
+
+
+Généraliser ce qui précède étant facile, nous obtenons le résultat classique suivant.
+
+\begin{fact} \label{diff-det-n}
+    Soit $\setproba{D}$ une fonction telle que 
+    $\forall t \in \KK$, $\setproba{D}(t)$ est le déterminant d'une matrice dont chacune des entrées est une fonction dérivable sur $\KK$.
+    Sous ces hypothèses, $\setproba{D}$ est dérivable sur $\KK$, et $\forall t \in \KK$, $\setproba{D}^{\,\prime}(t)$ peut se calculer de deux façons:
+    $\setproba{D}^{\,\prime}(t)$ est la somme des déterminants obtenus en dérivant tour à tour une seule ligne (ou une seule colonne) à la fois, tout en laissant les autres inchangées.
+\end{fact}
+
+
