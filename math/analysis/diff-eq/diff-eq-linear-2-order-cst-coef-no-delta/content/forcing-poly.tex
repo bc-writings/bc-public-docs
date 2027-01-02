@@ -1,6 +1,13 @@
 Soit $P \in \polysetdeg{\KK}{n}$.
 Commençons par le cas complexe ($\KK = \CC$).
-A la vue des faits \ref{stable-sets:homo-1-std} et \ref{stable-sets:homo-1-integral}, nous devons traiter à part le cas où l'une des racines est nulle.
+%
+Comme dans la preuve du fait \ref{homo-2-C}, nous allons chercher à passer via deux équations linéaires d'ordre $1$.
+A la vue des faits
+\ref{stable-sets:poly-int},
+\ref{stable-sets:exp-minus-a},
+\ref{stable-sets:exp-not-minus-a},
+et
+\ref{stable-sets:poly-trig}, nous devons traiter à part le cas où l'une des racines est nulle.
 
 \begin{itemize}
     \item Supposons $r_1 r_2 = 0$.
@@ -11,7 +18,7 @@ A la vue des faits \ref{stable-sets:homo-1-std} et \ref{stable-sets:homo-1-integ
     $w^{\,\prime\prime} + a w^{\,\prime} = P$
     avec $a \neq 0$.
     %
-    Comme $\polysetdeg{\CC}{n}$ est stable relativement à $\hdiffeq{a}$,
+    Comme $\polysetdeg{\CC}{n}$ est stable relativement à $\hdiffeq{a}$ sur $\KK$ (voir le fait \ref{stable-sets:exp-minus-a}),
     il existe
     $Q \in \polysetdeg{\CC}{n}$ tel que $w^{\,\prime}: t \mapsto Q(t)$.
     Une intégration donne
@@ -27,7 +34,7 @@ A la vue des faits \ref{stable-sets:homo-1-std} et \ref{stable-sets:homo-1-integ
     si, et seulement si,
     $z^{\,\prime} - r_2  z = P$ où $z = w^{\,\prime} - r_1 w$.
 
-    \item $\polysetdeg{\CC}{n}$ étant stable relativement à $y^{\,\prime} - r_2 y = 0$ où $r_2 \neq 0$ (voir le fait \ref{stable-sets:homo-1-std}),
+    \item $\polysetdeg{\CC}{n}$ étant stable relativement à $y^{\,\prime} - r_2 y = 0$ où $r_2 \neq 0$ (voir le fait \ref{stable-sets:exp-minus-a}),
     il existe $Q \in \polysetdeg{\CC}{n}$ telle que $z: t \mapsto Q(t)$,
     d'où $w^{\,\prime} - r_1 w = Q$.
 
@@ -46,7 +53,7 @@ Passons au cas réel ($\KK = \RR$).
     Le cas complexe donne
     $R_c \in \polysetdeg{\CC}{n}$ telle que $w: t \mapsto R_c(t)$ convienne sur $\CC$,
     donc il suffit de considérer
-    \mbox{$w: t \mapsto \Re\big( R_c(t) \big)$}.
+    \mbox{$w: t \mapsto \Re\big( R_c(t) \big)$} sur $\RR$.
     Nécessairement,
     $\deg w = \deg P$ (il suffit de comparer les coefficients dominants des membres de l'équation différentielle).
     \footnote{
@@ -55,20 +62,20 @@ Passons au cas réel ($\KK = \RR$).
 \end{itemize}
 
 
-Ce qui précède se résume dans l'unique fait suivant en se souvenant que $b = r_1 r_2$ an joutant le cas dégénéré $(a;b) = (0;0)$ (que nous excluons par hypothèse).
+Ce qui précède se résume dans l'unique fait suivant en se souvenant que $b = r_1 r_2$.
 
 
 \begin{fact} \label{forcing-poly}
-    $\fullddiffeq{a}{b}{P}$, où $P \in \polyset{\KK}$,
-    admet sur $\KK$ une solution $R \in \polyset{\KK}$.
+    Si $P \in \polysetdeg{\KK}{n}$,
+    $\fullddiffeq{a}{b}{P}$ admet sur $\KK$ une solution $R \in \polyset{\KK}$.
     Plus précisément, nous avons:
     %
     \begin{enumerate}
-        \item Si $(a;b) = (0;0)$, alors $\deg R = \deg P + 2$.
+        \item Si $(a;b) = (0;0)$, alors $\deg R = n + 2$.
 
-        \item Si $b = 0$, alors $\deg R = \deg P + 1$.
+        \item Si $a \neq 0$ et $b = 0$, alors $\deg R = n + 1$.
 
-        \item Si $b \neq 0$, alors $\deg R = \deg P$.
+        \item Si $b \neq 0$, alors $\deg R = n$.
     \end{enumerate}
 \end{fact}
 

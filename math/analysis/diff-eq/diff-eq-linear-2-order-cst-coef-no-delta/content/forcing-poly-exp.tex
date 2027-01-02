@@ -5,19 +5,19 @@ $k^{\,\prime\prime} + ( 2 r + a ) k^{\,\prime} + ( r^2 + a r + b ) k = P$.
 Dès lors, le fait \ref{forcing-poly} donne directement le résultat suivant.
 
 \begin{fact} \label{forcing-poly-exp}
-    $\fullddiffeq{a}{b}{P(t) \ee^{r t}}$, où $P \in \polyset{\KK}$,
-    admet sur $\KK$ une solution du type $t \mapsto R(t) \ee^{r t}$ où $R \in \polyset{\KK}$.
+    Si $P \in \polysetdeg{\KK}{n}$,
+    $\fullddiffeq{a}{b}{P(t) \ee^{r t}}$ admet sur $\KK$ une solution du type $t \mapsto R(t) \ee^{r t}$ où $R \in \polyset{\KK}$.
     Plus précisément, nous avons:
     %
     \begin{enumerate}
         \item Si $r$ est une racine double de $\textbf{Ec}_{a,b}$,
-        alors $\deg R = \deg P + 2$.
+        alors $\deg R = n + 2$.
 
         \item Si $r$ est une racine simple de $\textbf{Ec}_{a,b}$,
-        alors $\deg R = \deg P + 1$.
+        alors $\deg R = n + 1$.
 
         \item Si $r$ n'est pas une racine de $\textbf{Ec}_{a,b}$,
-        alors $\deg R = \deg P$.
+        alors $\deg R = n$.
     \end{enumerate}
 \end{fact}
 
@@ -32,11 +32,15 @@ Dès lors, le fait \ref{forcing-poly} donne directement le résultat suivant.
     $y^{\,\prime\prime} - 4 y = (3 + 16 t) \ee^{2 t}$.
     Dans ce cas,
     le fait précédent donne une solution du type 
-    $p: t \mapsto R(t) \ee^{2 t}$ où $R \in \polysetdeg{\KK}{2}$.
-    Posant $R: t \mapsto A t^2 + B t + C$, nous obtenons, via $k^{\,\prime\prime} + ( 2 r + a ) k^{\,\prime} + ( r^2 + a r + b ) k = P$:
+    $p: t \mapsto R(t) \ee^{2 t}$ où $R \in \polysetdeg{\KK}{2}$,
+    puisque $2$ est une racine simple de $r^2 - 4$.
+    Posant $R: t \mapsto A t^2 + B t + C$, nous obtenons:
 
     \medskip\noindent
     \kern-.75em\begin{stepcalc}[style=ar*, ope={\iff}]
+        \forall t \in \KK,
+          p^{\,\prime\prime}(t) - 4 p(t) = (3 + 16 t) \ee^{2 t}
+    \explnext*{$k^{\,\prime\prime} + ( 2 r + a ) k^{\,\prime} + ( r^2 + a r + b ) k = P$}{}
         \forall t \in \KK,
           R^{\,\prime\prime}(t) +  4 R^{\,\prime}(t) = 3 + 16 t
     \explnext{}

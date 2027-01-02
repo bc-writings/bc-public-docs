@@ -32,10 +32,12 @@ $y(t) - p(t) = k \ee^{-at}$,
 c'est-à-dire
 $y(t) = k \ee^{-at} + \ee^{-a t} \, \int_{0}^{t} f(x) \ee^{a x} dx$ sur $\KK$
 avec $k \in \KK$ une constante (cf le fait \ref{homo-1}).
-Nous aboutissons au fait général suivant.
+Nous aboutissons au fait général suivant
+(ci-dessous, le cas $a = 0$ est immédiat).
 
 \begin{fact} \label{non-homo-1}
-    Si $f$ est dérivable sur $\KK$, les solutions sur $\KK$ de $\diffeq{a}{f}$ sont de la forme
-    $y(t) = \big( k  + \int_{0}^{t} f(x) \ee^{a x} dx \big) \ee^{-at} $
+    Si $a \in \KK$ et $f$ est dérivable sur $\KK$,
+    les solutions de $\fulldiffeq{a}{f}$ sur $\KK$ sont du type
+    $t \mapsto \big( k  + \int_{0}^{t} f(x) \ee^{a x} dx \big) \ee^{-at}$
     avec $k \in \KK$ une constante.
 \end{fact}

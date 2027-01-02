@@ -4,9 +4,18 @@ on devine la solution $t \mapsto \frac{1}{a}$.
     Via le fait \ref{non-homo-1}, on peut aussi noter que
     $\int_{0}^{t} \ee^{a x} dx = \frac{1}{a} \big( \ee^{a t} - 1 \big)$.
 }
-Nous obtenons le fait suivant.
+Nous obtenons le fait suivant
+(ci-dessous, le cas $a = 0$ est immédiat).
 
 \begin{fact} \label{forcing-cst}
-    $p: t \mapsto \frac{1}{a}$
-    est une solution sur $\KK$ de $\fulldiffeq{a}{1}$.
+    \leavevmode
+    \begin{enumerate}
+        \item Si $a = 0$,
+        $p: t \mapsto t$
+        est une solution de $y^{\,\prime} = 1$ sur $\KK$.
+
+        \item Si $a \in \KK^{*}$,
+        $p: t \mapsto \frac{1}{a}$
+        est une solution de $\fulldiffeq{a}{1}$ sur $\KK$.
+    \end{enumerate}
 \end{fact}

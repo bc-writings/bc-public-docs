@@ -9,20 +9,7 @@ Nous avons alors les implications logiques suivantes sur $\KK$.
     k^{\,\prime}(t) + (a + r) k(t) = 1
 \end{stepcalc}
 
-Deux cas sont possibles.
-%
-\begin{itemize}
-    \item \textbf{\boldmath Cas 1: $r = - a$.}
-    Comme $k^{\,\prime}(t) = 1$ sur $\KK$,
-    $k: t \mapsto t$ convient.
-
-
-    \item \textbf{\boldmath Cas 2: $r \neq - a$.}
-    Le fait \ref{forcing-cst} donne la solution $k: t \mapsto \frac{1}{a + r}$.
-\end{itemize}
-
-
-Nous aboutissons au fait suivant.
+Le fait \ref{forcing-cst} appliqué à $(a + r)$ donne le résultat suivant.
 
 \begin{fact} \label{forcing-exp}
     \leavevmode
@@ -32,7 +19,7 @@ Nous aboutissons au fait suivant.
         $p: t \mapsto t \ee^{-at}$
         est une solution sur $\KK$ de $\fulldiffeq{a}{\ee^{-a t}}$.
 
-        \item Si $r \in \KK$ et $r \neq -a$, alors
+        \item Si $r \in \KK$ avec $r \neq -a$,
         $p: t \mapsto \frac{1}{a + r} \ee^{r t} $
         est une solution sur $\KK$ de $\fulldiffeq{a}{\ee^{r t}}$.
     \end{enumerate}

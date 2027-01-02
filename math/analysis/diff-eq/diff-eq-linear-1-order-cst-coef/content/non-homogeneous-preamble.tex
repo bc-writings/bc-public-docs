@@ -2,13 +2,15 @@ Les faits suivants se justifient immédiatement (au besoin, voir le fait \ref{no
 Appliqués aux cas particuliers qui suivent, ils permettent d'en traiter d'autres par combinaison linéaire, à un multiple de $e^{-at}$ près.
 
 \begin{fact}[Structure de droite affine] \label{single-sol}
-    Sur $\KK$, pour tout couple de solutions $y_1$ et $y_2$ de $\diffeqN{a}{f}$, il existe $k \in \KK$ tel que
-    $y_2(t) = y_1(t) + k \ee^{-at}$.
+    Si $a \in \KK$,
+    pour $y_1$ et $y_2$ des solutions de $\diffeqN{a}{f}$ sur $\KK$,
+    il existe $k \in \KK$ tel que $y_2(t) = y_1(t) + k \ee^{-at}$.
 \end{fact}
 
 
 \begin{fact}[Proportionnalité] \label{proportion}
-    Pour $c \in \KK^{*}$, les affirmations suivantes sont équivalentes.
+    Si $(a ; c) \in \KK \times \KK^{*}$,
+    les affirmations suivantes sont équivalentes.
     %
     \begin{enumerate}
         \item $p$ est une solution de $\diffeqN{a}{f}$ sur $\KK$.
@@ -19,8 +21,7 @@ Appliqués aux cas particuliers qui suivent, ils permettent d'en traiter d'autre
 
 
 \begin{fact}[Superposition] \label{superposition}
-    Sur $\KK$,
-    si $y_1$ et $y_2$ sont de solution de $\diffeqN{a}{f}$ et $\diffeqN{a}{g}$ respectivement,
-    alors
-    $(y_1 + y_2)$ est une solution de $\diffeqN{a}{f+g}$.
+    Si $a \in \KK$,
+    pour $y_1$ et $y_2$ des solutions sur $\KK$ de $\diffeqN{a}{f}$ et $\diffeqN{a}{g}$ respectivement,
+    $(y_1 + y_2)$ est une solution de $\diffeqN{a}{f+g}$ sur $\KK$.
 \end{fact}

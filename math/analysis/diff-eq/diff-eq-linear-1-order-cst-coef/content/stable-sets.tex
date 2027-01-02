@@ -7,7 +7,7 @@ Nous allons préciser ceci pour conclure ce document.
 
 
 \begin{defi}
-    Un ensemble $\setproba{F}$ de fonctions de $\KK$ dans $\KK$ sera dit stable relativement à $\hdiffeq{a}$ si la propriété suivante est satisfaite.
+    Un ensemble $\setproba{F}$ de fonctions de $\KK$ dans $\KK$ sera dit stable relativement à $\hdiffeq{a}$ sur $\KK$, si la propriété suivante est satisfaite.
     \[
         \forall f \in \setproba{F},
         \exists p \in \setproba{F}
@@ -16,59 +16,59 @@ Nous allons préciser ceci pour conclure ce document.
 \end{defi}
 
 
-Les faits cités ci-dessus nous donnent le résultat suivant.
+Les faits cités ci-dessus nous donnent les résultats suivants.
+
 
 \begin{fact}
-    Pour
-    $n \in \NN$,
-    $\omega \in \RRs$ et
-    $r \in \KK$, $r \neq -a$,
-    les ensembles suivants sont stables relativement à $\hdiffeq{a}$.
+    L'ensemble $\polyset{\KK}$ est stable relativement à $\textbf{Ed}_{\mkern1mu 0}: y^{\,\prime} = 0$ sur $\KK$.
+\end{fact}
+
+
+\begin{fact}
+    Soit $(a ; n) \in \KK^{*} \times \NN$
+    
+    Les ensembles suivants sont stables relativement à $\hdiffeq{a}$ sur $\KK$.
     %
     \begin{enumerate}
-        \item $\setproba*{P}{n}
-             = \setgene{t \mapsto P(t), P \in \polysetdeg{\KK}{n}}$
-
-        \item $\setproba*{E}{n}
-             = \setgene{t \mapsto P(t) \ee^{rt}, P \in \polysetdeg{\KK}{n}}$
+        \item $\polysetdeg{\KK}{n}$
 
         \item $\setproba{E}
-             = \setgene{t \mapsto P(t) \ee^{- at}, P \in \polyset{\KK}}$
+             = \setgene{
+                    t \mapsto P(t) \ee^{- at}, P \in \polyset{\KK}
+               }$
 
              \noindent
              Ici, la dérivée du polynôme \frquote{solution} est égale au polynôme \frquote{2\up{d} membre}.
-
-        \item $\setproba*{T}{n}
-             = \setgene{t \mapsto P_1(t) \cos(\omega t) + P_2(t) \sin(\omega t), P_1 \in \polysetdeg{\RR}{\leq n} \text{ et } P_2 \in \polysetdeg{\RR}{\leq n}}$
-
-             \noindent
-             Ici, on suppose $a \in \RR$ et on considère $\hdiffeq{a}$ uniquement sur $\RR$.
     \end{enumerate}
 \end{fact}
 
-
-Les techniques classiques d'intégration donne aussi le fait suivant (utile à l'étude des équations différentielles linéaires à coefficient constant du 2\ieme\ ordre).
 
 \begin{fact}
-    Pour
-    $n \in \NN$,
-    $\omega \in \RRs$ et
-    $r \in \KK^{*}$,
-    les ensembles suivants sont stables relativement à $\textbf{Ed}_{\mkern1mu 0}: y^{\,\prime} = 0$.
-    %
-    \begin{enumerate}
-        \item $\polyset{\KK}$
-
-             \noindent
-             Ici, la dérivée du polynôme solution est égale au polynôme 2\up{d} membre.
-
-        \item $\setproba*{E}{n}
-             = \setgene{t \mapsto P(t) \ee^{rt}, P \in \polysetdeg{\KK}{n}}$
-
-        \item $\setproba*{T}{n}
-             = \setgene{t \mapsto P_1(t) \cos(\omega t) + P_2(t) \sin(\omega t), P_1 \in \polysetdeg{\RR}{\leq n} \text{ et } P_2 \in \polysetdeg{\RR}{\leq n}}$
-
-             \noindent
-             Ici, on considère $\textbf{Ed}_{\mkern1mu 0}: y^{\,\prime} = 0$ uniquement sur $\RR$.
-    \end{enumerate}
+    Soit $(a ; r; n) \in \KK \times \KK \times \NN$ avec $r \neq -a$.
+    
+    L'ensemble $\setproba*{E}{n}$ ci-dessous est stable relativement à $\hdiffeq{a}$ sur $\KK$.
+    \[
+          \setproba*{E}{n}
+        = \setgene{
+                t \mapsto P(t) {\ee}^{rt},
+                P \in \polysetdeg{\KK}{n}
+          }
+    \]
 \end{fact}
+
+
+\begin{fact}
+    Soit $(a ; n; \omega) \in \RR \times \NN \times \RRs$.
+    
+    L'ensemble $\setproba*{T}{n}$ ci-dessous est stable relativement à $\hdiffeq{a}$ sur $\RR$.
+    \[
+          \setproba*{T}{n}
+        = \setgene{
+                t \mapsto P_1(t) \cos(\omega t) + P_2(t) \sin(\omega t), 
+                P_1 \in \polysetdeg{\RR}{\leq n}
+                \text{ et }
+                P_2 \in \polysetdeg{\RR}{\leq n}
+          }
+    \]
+\end{fact}
+

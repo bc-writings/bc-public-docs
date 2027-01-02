@@ -78,7 +78,7 @@ $ \frac{(-1)^{n-j}}{a^{n-j+1}}
 nous aboutissons au fait suivant.
 
 \begin{fact} \label{forcing-power}
-    Si $n \in \NN$, alors
+    Si $(a ; n) \in \KK^{*} \times \NN$,
     $p: t \mapsto - \dsum_{j=0}^{n} \frac{n!}{j!}  \big( \frac{-1}{a} \big)^{n+1-j} t^j$
     est une solution sur $\KK$ de $\fulldiffeq{a}{t^n}$.
 \end{fact}
@@ -110,11 +110,19 @@ nous aboutissons au fait suivant.
 
 
 Pour les polynômes, le fait \ref{forcing-power} est trop coûteux en calculs pour être utile en pratique, aussi bien pour un humain que pour un ordinateur.
-Par contre, ce fait a pour conséquence la proposition très pratique suivante.
+Par contre, ce fait a pour conséquence la proposition très pratique suivante
+(ci-dessous, le cas $a = 0$ est immédiat).
 
 \begin{fact} \label{forcing-poly}
-    Si $P \in \polyset{\KK}$, alors
-    $\fulldiffeq{a}{P(t)}$ admet sur $\KK$ une solution du type $Q \in \polysetdeg{\KK}{\deg P}$.
+    Soit $P \in \polysetdeg{\KK}{n}$.
+    %
+    \begin{enumerate}
+        \item Si $a = 0$,
+        $y^{\,\prime} = P$ admet sur $\KK$ une solution du type $Q \in \polysetdeg{\KK}{n + 1}$ avec $Q^{\,\prime} = P$.
+
+        \item Si $a \in \KK^{*}$,
+        $\fulldiffeq{a}{P}$ admet sur $\KK$ une solution du type $Q \in \polysetdeg{\KK}{n}$.
+    \end{enumerate}
 \end{fact}
 
 
@@ -178,9 +186,12 @@ Ceci nous conduit aux équivalences logiques suivantes.
 D'un point de vue algorithmique, et aussi humain, la résolution du système de Cramer précédent est plus efficace que l'emploi répété de la formule du fait \ref{forcing-power}. Ceci mérite d'être exhibé.
 
 \begin{fact} \label{forcing-poly:syst}
-    Soit $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$.
-
-    Notons $Q(t) = \dsum_{k=0}^{n} \beta_k t^k$ où les coefficients $\beta_k$ vérifient le système de Cramer suivant.
+    Soient $a \in \KK^{*}$ et $P \in \polysetdeg{\KK}{n}$. 
+    
+    Notons 
+    $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$
+    et
+    $Q(t) = \dsum_{k=0}^{n} \beta_k t^k$ où les coefficients $\beta_k$ vérifient le système de Cramer suivant.
     \[
     \begin{cases}
         \phantom{(k + 1) \beta_{k+1} + {}}

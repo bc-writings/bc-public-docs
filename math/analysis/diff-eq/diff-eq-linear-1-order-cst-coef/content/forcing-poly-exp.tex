@@ -1,6 +1,7 @@
-Commençons avec $f: t \mapsto t^n {\ee}^{r t}$ où $n \in \NNs$,
-nous avons deux cas puisque
-$i(t) = \int_{0}^{t} x^n {\ee}^{(a + r) x} dx$.
+Commençons avec $f: t \mapsto t^n {\ee}^{r t}$ où $n \in \NNs$.
+Puisque
+$i(t) = \int_{0}^{t} x^n {\ee}^{(a + r) x} dx$,
+nous avons deux cas où $a = 0$ est possible.
 %
 \begin{itemize}
     \item \textbf{\boldmath Cas 1: $r = - a$.}
@@ -21,14 +22,13 @@ Ceci donne le fait suivant qui généralise les faits \ref{forcing-cst}, \ref{fo
 
 %\newpage
 \begin{fact} \label{forcing-power-exp}
-    \leavevmode
+    Soit $(a ; n) \in \KK \times \NN$.
 
     \begin{enumerate}
-        \item Si $n \in \NN$, alors
-        $p: t \mapsto \frac{t^{n+1}}{n+1} \ee^{-at}$
+        \item $p: t \mapsto \frac{t^{n+1}}{n+1} \ee^{-at}$
         est une solution sur $\KK$ de $\fulldiffeq{a}{t^n \ee^{- a t}}$.
 
-        \item Si $n \in \NN$, $r \in \KK$ et $r \neq -a$, alors
+        \item Si $r \in \KK$ avec $r \neq -a$,
         $p: t \mapsto - \Big( \dsum_{j=0}^{n} \frac{n!}{j!} \big( \frac{-1}{a+r} \big)^{n+1-j} t^j \Big) \ee^{r t}$
         est une solution sur $\KK$ de $\fulldiffeq{a}{t^n \ee^{r t}}$.
     \end{enumerate}
@@ -96,21 +96,29 @@ Via les faits \ref{forcing-poly} et \ref{forcing-poly:syst},
 nous arrivons aux deux propositions suivantes.
 
 \begin{fact} \label{forcing-poly-exp}
-    $\fulldiffeq{a}{P(t) \ee^{r t}}$, où $P \in \polyset{\KK}$, admet sur $\KK$ une solution $Q \in \polyset{\KK}$.
-    De plus, nous avons:
+    Si $a \in \KK$ et $P \in \polyset{\KK}$,    
+    $\fulldiffeq{a}{P(t) \ee^{r t}}$ admet sur $\KK$ une solution du type
+    $t \mapsto Q(t) \ee^{r t}$ où $Q \in \polyset{\KK}$.
+    Plus précisément, nous avons:
     %
     \begin{enumerate}
-        \item Si $r = -a$, alors il suffit d'avoir $Q^{\,\prime} = P$.
+        \item Si $r = -a$, alors $Q^{\,\prime} = P$.
 
-        \item Si $r \neq -a$, alors nécessairement $\deg(Q) = \deg(P)$.
+        \item Si $r \neq -a$, alors $\deg(Q) = \deg(P)$.
     \end{enumerate}
 \end{fact}
 
 
 \begin{fact} \label{forcing-poly-exp:syst}
-    Soient $r \in \KK$, $r \neq -a$, et $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$.
-
-    Notons $Q(t) = \dsum_{k=0}^{n} \beta_k t^k$ où les coefficients $\beta_k$ vérifient le système de Cramer suivant.
+    Soient
+    $(a ; r) \in \KK^2$ avec $r \neq -a$
+    et
+    $P \in \polysetdeg{\KK}{n}$.
+    
+    Notons 
+    $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$
+    et
+    $Q(t) = \dsum_{k=0}^{n} \beta_k t^k$ où les coefficients $\beta_k$ vérifient le système de Cramer suivant.
     \[
     \begin{cases}
         \phantom{(k + 1) \beta_{k+1} + {}}

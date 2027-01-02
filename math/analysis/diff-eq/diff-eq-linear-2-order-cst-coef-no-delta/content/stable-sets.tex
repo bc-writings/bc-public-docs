@@ -27,56 +27,55 @@ Pour ce faire, nous nous limiterons à une classe simple de 2\up{ds} membres.
 Les faits suivants, extraits de \cite{bal}, vont nous être d'une grande aide.
 
 
-\begin{fact} \label{stable-sets:homo-1-std}
-    Pour
-    $\alpha \in \KK^{*}$,
-    $n \in \NN$,
-    $\omega \in \RRs$ et
-    $r \in \KK$, $r \neq -\alpha$,
-    les ensembles suivants sont stables relativement à $\hdiffeq{\alpha}$.
+\begin{fact} \label{stable-sets:poly-int}
+    L'ensemble $\polyset{\KK}$ est stable relativement à $\textbf{Ed}_{\mkern1mu 0}: y^{\,\prime} = 0$ sur $\KK$.
+\end{fact}
+
+
+\begin{fact} \label{stable-sets:exp-minus-a}
+    Soit $(a ; n) \in \KK^{*} \times \NN$
+    
+    Les ensembles suivants sont stables relativement à $\hdiffeq{a}$ sur $\KK$.
     %
     \begin{enumerate}
-        \item $\setproba*{P}{n}
-             = \setgene{t \mapsto P(t), P \in \polysetdeg{\KK}{n}}$
-
-        \item $\setproba*{E}{n}
-             = \setgene{t \mapsto P(t) \ee^{rt}, P \in \polysetdeg{\KK}{n}}$
+        \item $\polysetdeg{\KK}{n}$
 
         \item $\setproba{E}
-             = \setgene{t \mapsto P(t) \ee^{- \alpha t}, P \in \polyset{\KK}}$
+             = \setgene{
+                    t \mapsto P(t) \ee^{- at}, P \in \polyset{\KK}
+               }$
 
              \noindent
              Ici, la dérivée du polynôme \frquote{solution} est égale au polynôme \frquote{2\up{d} membre}.
-
-        \item $\setproba*{T}{n}
-             = \setgene{t \mapsto P_1(t) \cos(\omega t) + P_2(t) \sin(\omega t), P_1 \in \polysetdeg{\RR}{\leq n} \text{ et } P_2 \in \polysetdeg{\RR}{\leq n}}$
-
-             \noindent
-             Ici, on suppose $\alpha \in \RR$ et on considère $\hdiffeq{\alpha}$ uniquement sur $\RR$.
     \end{enumerate}
 \end{fact}
 
 
-\begin{fact} \label{stable-sets:homo-1-integral}
-    Pour
-    $n \in \NN$,
-    $\omega \in \RRs$ et
-    $r \in \KK^{*}$,
-    les ensembles suivants sont stables relativement à $\textbf{Ed}_{\mkern1mu 0}: y^{\,\prime} = 0$.
-    %
-    \begin{enumerate}
-        \item $\polyset{\KK}$
+\begin{fact}\label{stable-sets:exp-not-minus-a}
+    Soit $(a ; r; n) \in \KK \times \KK \times \NN$ avec $r \neq -a$.
+    
+    L'ensemble $\setproba*{E}{n}$ ci-dessous est stable relativement à $\hdiffeq{a}$ sur $\KK$.
+    \[
+          \setproba*{E}{n}
+        = \setgene{
+                t \mapsto P(t) {\ee}^{rt},
+                P \in \polysetdeg{\KK}{n}
+          }
+    \]
+\end{fact}
 
-             \noindent
-             Ici, la dérivée du polynôme solution est égale au polynôme 2\up{d} membre.
 
-        \item $\setproba*{E}{n}
-             = \setgene{t \mapsto P(t) \ee^{rt}, P \in \polysetdeg{\KK}{n}}$
-
-        \item $\setproba*{T}{n}
-             = \setgene{t \mapsto P_1(t) \cos(\omega t) + P_2(t) \sin(\omega t), P_1 \in \polysetdeg{\RR}{\leq n} \text{ et } P_2 \in \polysetdeg{\RR}{\leq n}}$
-
-             \noindent
-             Ici, on considère $\textbf{Ed}_{\mkern1mu 0}: y^{\,\prime} = 0$ uniquement sur $\RR$.
-    \end{enumerate}
+\begin{fact}\label{stable-sets:poly-trig}
+    Soit $(a ; n; \omega) \in \RR \times \NN \times \RRs$.
+    
+    L'ensemble $\setproba*{T}{n}$ ci-dessous est stable relativement à $\hdiffeq{a}$ sur $\RR$.
+    \[
+          \setproba*{T}{n}
+        = \setgene{
+                t \mapsto P_1(t) \cos(\omega t) + P_2(t) \sin(\omega t), 
+                P_1 \in \polysetdeg{\RR}{\leq n}
+                \text{ et }
+                P_2 \in \polysetdeg{\RR}{\leq n}
+          }
+    \]
 \end{fact}
