@@ -16,8 +16,11 @@ Nous allons préciser ceci pour conclure ce document.
 \end{defi}
 
 
-\begin{example}
-    Les faits cités ci-dessus donnent que, pour $n \in \NN$, $\omega \in \RRs$ et $r \in \KK$, $r \neq -a$, les ensembles suivants sont stables relativement à $\hdiffeq{a}$.
+Les faits cités ci-dessus nous donnent le résultat suivant.
+
+
+\begin{fact}
+    Pour $n \in \NN$, $\omega \in \RRs$ et $r \in \KK$, $r \neq -a$, les ensembles suivants sont stables relativement à $\hdiffeq{a}$.
     %
     \begin{enumerate}
         \item $\setproba*{P}{n} 
@@ -26,11 +29,17 @@ Nous allons préciser ceci pour conclure ce document.
         \item $\setproba*{E}{n} 
              = \setgene{t \mapsto P(t) \ee^{rt}, P \in \polysetdeg{\KK}{n}}$
              
+        \item $\setproba{E} 
+             = \setgene{t \mapsto P(t) \ee^{- at}, P \in \polyset{\KK}}$
+             
+             \noindent
+             Ici, le polynôme \frquote{solution} peut être choisi égal à la dérivée du polynôme \frquote{2\up{d} membre}.
+             
         \item $\setproba*{T}{n} 
              = \setgene{t \mapsto P_1(t) \cos(\omega t) + P_2(t) \sin(\omega t), P_1 \in \polysetdeg{\RR}{\leq n} \text{ et } P_2 \in \polysetdeg{\RR}{\leq n}}$
              
              \noindent
              Ici, on considère $\hdiffeq{a}$ uniquement sur $\RR$.
     \end{enumerate}
-\end{example}
+\end{fact}
     

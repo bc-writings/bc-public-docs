@@ -1,0 +1,56 @@
+L'étude d'autres 2\up{ds} membres simples nécessite de raisonner autrement, car l'emploi de
+$\ee^{r_1 t} \int_{0}^{t} \int_{0}^{x} {\ee}^{(r - r_2) u} {\ee}^{(r_2 - r_1) x} du \, dx$
+n'est pas toujours efficace, comme le montre la remarque \ref{forcing-exp:painful-calc}.
+Pour ce faire, nous nous limiterons à une classe simple de 2\up{ds} membres.
+
+
+\begin{defi}
+    Un ensemble $\setproba{F}$ de fonctions de $\KK$ dans $\KK$ sera dit stable relativement à $\hddiffeq{a}{b}$ si la propriété suivante est satisfaite.
+    \[
+        \forall f \in \setproba{F},
+        \exists p \in \setproba{F}
+        \text{ telle que $p$ soit une solution sur $\KK$ de $\ddiffeq{a}{b}{f}$.}
+    \]
+\end{defi}
+
+
+\begin{defi}
+    Un ensemble $\setproba{F}$ de fonctions de $\KK$ dans $\KK$ sera dit stable relativement à $\hdiffeq{a}$ si la propriété suivante est satisfaite.
+    \[
+        \forall f \in \setproba{F},
+        \exists p \in \setproba{F}
+        \text{ telle que $p$ soit une solution sur $\KK$ de $\diffeq{a}{f}$.}
+    \]
+\end{defi}
+
+
+Le fait suivant, extrait de \cite{bal}, va nous être d'une grande aide.
+
+\begin{fact} \label{homo-1:stable-sets}
+    Pour
+    $\alpha \in \KK^{*}$, 
+    $n \in \NN$, 
+    $\omega \in \RRs$ et 
+    $r \in \KK$, $r \neq - \alpha$,
+    les ensembles suivants sont stables relativement à $\hdiffeq{\alpha}$.
+    %
+    \begin{enumerate}
+        \item $\setproba*{P}{n} 
+             = \setgene{t \mapsto P(t), P \in \polysetdeg{\KK}{n}}$
+             
+        \item $\setproba*{E}{n} 
+             = \setgene{t \mapsto P(t) \ee^{rt}, P \in \polysetdeg{\KK}{n}}$
+             
+        \item $\setproba{E} 
+             = \setgene{t \mapsto P(t) \ee^{- \alpha t}, P \in \polyset{\KK}}$
+             
+             \noindent
+             Ici, le polynôme \frquote{solution} peut être choisi égal à la dérivée du polynôme \frquote{2\up{d} membre}.
+             
+        \item $\setproba*{T}{n} 
+             = \setgene{t \mapsto P_1(t) \cos(\omega t) + P_2(t) \sin(\omega t), P_1 \in \polysetdeg{\RR}{\leq n} \text{ et } P_2 \in \polysetdeg{\RR}{\leq n}}$
+             
+             \noindent
+             Ici, on considère $\hdiffeq{\alpha}$ uniquement sur $\RR$.
+    \end{enumerate}
+\end{fact}

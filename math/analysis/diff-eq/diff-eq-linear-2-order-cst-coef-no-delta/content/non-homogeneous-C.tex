@@ -1,7 +1,8 @@
 Adaptons la technique du cas homogène complexe.
 Sur $\CC$, nous avons les implications logiques suivantes.
 
-\begin{stepcalc}[style=ar*, ope=\implies]
+\medskip\noindent
+\kern-.75em\begin{stepcalc}[style=ar*, ope=\implies]
     w^{\,\prime\prime} + a w^{\,\prime} + b w = f
 \explnext*{$z = w^{\,\prime} - r_1 w$}{}
     z^{\,\prime} - r_2 z = f
@@ -15,7 +16,8 @@ Sur $\CC$, nous avons les implications logiques suivantes.
 
 {\small(suite des implications)}
 
-\begin{stepcalc}[style=ar*, ope=\implies]
+\medskip\noindent
+\kern-.75em\begin{stepcalc}[style=ar*, ope=\implies]
     \text{$\forall t \in \CC$, 
     $w^{\,\prime}(t) - r_1 w(t) = {\ee}^{r_2 t} \int_{0}^{t} f(x) {\ee}^{-r_2 x} dx$}
 \explnext*{$F(t) = {\ee}^{r_2 t} \int_{0}^{t} f(x) {\ee}^{-r_2 x} dx$}{}
@@ -28,11 +30,12 @@ Sur $\CC$, nous avons les implications logiques suivantes.
 
 Il est aisé de remonter les calculs précédents pour valider que
 $w: t \mapsto {\ee}^{r_1 t} \int_{0}^{t} F(x) {\ee}^{-r_1 x} dx$
-vérifie $w^{\,\prime\prime} + a w^{\,\prime} + b w = f$.
-Pour $F: t \mapsto {\ee}^{r_2 t} \int_{0}^{t} f(x) {\ee}^{-r_2 x} dx$,
-nous avons ensuite:
+vérifie $w^{\,\prime\prime} + a w^{\,\prime} + b w = f$ lorsque
+$F: t \mapsto {\ee}^{r_2 t} \int_{0}^{t} f(x) {\ee}^{-r_2 x} dx$.
+Nous avons aussi:
 
-\begin{stepcalc}[style=sar]
+\medskip\noindent
+\kern-.75em\begin{stepcalc}[style=sar]
       \displaystyle
       \int_{0}^{t} F(x) {\ee}^{-r_1 x} dx
 \explnext{}
@@ -47,7 +50,7 @@ nous avons ensuite:
 Nous obtenons le fait suivant donnant une solution dans le cas général, mais qui n'est pas toujours utile dans la pratique.
 
 \begin{fact} \label{non-homo-2-C} 
-    Si $f$ est dérivable sur $\CC$, les solutions sur $\CC$ de $\ddiffeq{a}{b}{f}$ sont de la forme
+    Si $f$ est dérivable sur $\CC$, les solutions de $\ddiffeq{a}{b}{f}$ sur $\CC$ sont de la forme
     $ y(t)
     = h(t)
     + \ee^{r_1 t} \int_{0}^{t} \int_{0}^{x} f(u) {\ee}^{-r_2 u} {\ee}^{(r_2 - r_1) x} du \, dx$

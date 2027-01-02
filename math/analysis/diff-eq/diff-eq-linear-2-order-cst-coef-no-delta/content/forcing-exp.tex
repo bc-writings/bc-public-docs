@@ -25,10 +25,10 @@ Trois cas sont possibles.
 \end{itemize}
 
 
-Le fait suivant résume notre découverte.
+Le fait suivant résume nos découvertes.
 
 \begin{fact} \label{forcing-exp}
-    $\fulldiffeq{a}{\ee^{r t}}$ admet sur $\KK$ l'une des solutions suivantes.
+    $\fullddiffeq{a}{b}{\ee^{r t}}$ admet sur $\KK$ l'une des solutions suivantes.
     %
     \begin{enumerate}
         \item Si $r$ est une racine double de $\textbf{Ec}_{a,b}$,
@@ -45,20 +45,21 @@ Le fait suivant résume notre découverte.
 
 \begin{remark}
     Il est aisé de retenir les formules précédentes en procédant comme suit.
-    En partant du bas, lorsque l'on remonte, ...
     %
     \begin{itemize}
-        \item on augmente de $1$ la multiplicité de $r$ en tant que racine de $\textbf{Ec}_{a,b}$,
+        \item Partir du dernier cas, puis en remontant,
 
-        \item on dérive le dénominateur en partant du polynôme caractéristique,
+        \item augmenter de $1$ la multiplicité de $r$ en tant que racine de $\textbf{Ec}_{a,b}$, en partant de $0$,
+
+        \item dériver le dénominateur, en partant du polynôme caractéristique,
         
-        \item on augmente de $1$ l'exposant de $t$ en partant de $t^0$.
+        \item augmenter de $1$ l'exposant de $t$, en partant de $t^0$.
     \end{itemize}
     
 \end{remark}
 
 
-\begin{remark}
+\begin{remark} \label{forcing-exp:painful-calc}
     Guidés par les faits \ref{non-homo-2-C} et \ref{non-homo-2-R}, calculons
     $\ee^{r_1 t} \int_{0}^{t} \int_{0}^{x} {\ee}^{(r - r_2) u} {\ee}^{(r_2 - r_1) x} du \, dx$.
     Cela nous amène à effectuer des calculs fastidieux, qui prennent toutefois tout leur sens au regard d’une approche purement informatique, dont la généralisation aux ordres $n > 2$ reste envisageable.
@@ -75,7 +76,7 @@ Le fait suivant résume notre découverte.
         \item \label{forcing-exp:single-root}
         Si $r = r_2 \neq r_1$, notant $\delta = r - r_1$, alors nous avons:
         
-        \noindent
+        \medskip\noindent
         \kern-.75em\begin{stepcalc}[style=ar*]
             \displaystyle
             {\ee}^{r_1 t} \int_{0}^{t} \int_{0}^{x} {\ee}^{\delta x} du \, dx
@@ -107,7 +108,7 @@ Le fait suivant résume notre découverte.
         
         \vspace{-\medskipamount}
         \noindent
-        Ce qui suit nous donne la solution $\frac{1}{2 r + a} t \ee^{r t}$ dans tous les cas. 
+        Ce qui suit nous donne la solution $t \mapsto \frac{1}{2 r + a} t \ee^{r t}$ dans tous les cas. 
 
         \begin{itemize}
             \item $r_1 + r_2 = -a$ donne ici $r_1 = - a - r$, puis $\delta = 2r + a$.
@@ -123,7 +124,7 @@ Le fait suivant résume notre découverte.
             \item Si $(r_1 ; r_2) \in (\CC - \RR)^2$, alors
         $ \frac{1}{\delta^2} \big( {\ee}^{(\alpha + \ii \beta) t} - {\ee}^{(\alpha - \ii \beta) t} \big)
         = \frac{1}{\delta^2} {\ee}^{\alpha t} \ii \sin(\beta t)$
-        nous donne, par passage à la partie réelle, la solution réelle $\frac{1}{2 r + a} t \ee^{r t}$ dans le cas réel.
+        nous donne, par passage à la partie réelle, la solution $t \mapsto \frac{1}{2 r + a} t \ee^{r t}$ dans le cas réel.
         \end{itemize}
 
 
@@ -137,9 +138,9 @@ Le fait suivant résume notre découverte.
 
 
         \item Si $r \neq r_1$ et $r_1 = r_2$, alors $r_1 \in \KK$, car $2 r_1 = r_1 + r_2 = a$.
-        Notant $\delta = r - r_1$, nous avons ensuite:
+        Notant $\delta = r - r_1$, de sorte que $\delta^2 = (r - r_1)^2 = r^2 + a r + b$, nous avons ensuite:
         
-        \noindent
+        \medskip\noindent
         \kern-.75em\begin{stepcalc}[style=ar*]
             \displaystyle
             {\ee}^{r_1 t} \int_{0}^{t} \int_{0}^{x} {\ee}^{\delta u} du \, dx
@@ -153,7 +154,7 @@ Le fait suivant résume notre découverte.
                 \big( {\ee}^{\delta t} - 1 \big)
             -
             \frac{1}{\delta} t {\ee}^{r_1 t}
-        \explnext{}
+        \explnext*{$\delta + r_1 = r$}{}
             \displaystyle
             \frac{1}{\delta^2} {\ee}^{r t}
             -
@@ -165,7 +166,7 @@ Le fait suivant résume notre découverte.
         Selon les faits \ref{C-homo-2} et \ref{R-homo-2}, nous pouvons ignorer
         $t \mapsto \big ( \frac{1}{\delta^2} + \frac{1}{\delta} t \big) {\ee}^{r_1 t}$
         qui est une solution du cas homogène.
-        Comme $\delta^2 = (r - r_1)^2 = r^2 + a r + b$, nous retrouvons la solution $\frac{1}{r^2 + a r + b} \ee^{r t}$.
+        Donc, nous retrouvons la solution $t \mapsto \frac{1}{r^2 + a r + b} \ee^{r t}$.
 
 
 % ----------------------- %
@@ -173,7 +174,7 @@ Le fait suivant résume notre découverte.
 
         \item Si $r \neq r_1$, $r \neq r_2$ et $r_1 \neq r_2$, notant $\delta_j = r - r_j$ et et $\delta_{21} = r_2 - r_1$, alors nous avons:
         
-        \noindent
+        \medskip\noindent
         \kern-.75em\begin{stepcalc}[style=ar*]
             \displaystyle
             {\ee}^{r_1 t} \int_{0}^{t} \int_{0}^{x} {\ee}^{\delta_2 u} {\ee}^{\delta_{21} x} du \, dx
@@ -181,7 +182,7 @@ Le fait suivant résume notre découverte.
             \displaystyle
             {\ee}^{r_1 t} \int_{0}^{t} \frac{1}{\delta_2} 
                 \big( {\ee}^{\delta_2 x} - 1 \big) {\ee}^{\delta_{21} x} dx
-        \explnext*{$\delta_2 + \delta_{21} = r - r_2 + r _2 - r_1 = \delta_1$}{}
+        \explnext*{$\delta_2 + \delta_{21} = r - r_2 + r_2 - r_1 = \delta_1$}{}
             \displaystyle
             \frac{1}{\delta_2} {\ee}^{r_1 t} \int_{0}^{t} 
                 \big( {\ee}^{\delta_1 x} - {\ee}^{\delta_{21} x} \big) dx
@@ -192,7 +193,7 @@ Le fait suivant résume notre découverte.
             -
             \frac{1}{\delta_{21} \delta_2} {\ee}^{r_1 t}
                 \big( {\ee}^{\delta_{21} t} - 1 \big)
-        \explnext{}
+        \explnext*{$r_1 + \delta_{21} = r_2$}{}
             \displaystyle
               \frac{1}{\delta_1 \delta_2} 
                 \big( {\ee}^{r t} - {\ee}^{r_1 t} \big)
@@ -206,7 +207,7 @@ Le fait suivant résume notre découverte.
         $p: t \mapsto
           \frac{1}{\delta_1 \delta_2} \big( {\ee}^{r t} - {\ee}^{r_1 t} \big)
         - \frac{1}{\delta_{21} \delta_2} \big( {\ee}^{r_2 t} - {\ee}^{r_1 t} \big)$
-        est une solution. 
+        est une solution dans le cas complexe. 
 %
 %        \noindent
 %        De même, en posant $\delta_{12} = r_1 - r_2$, et en échangeant les rôles des racines, nous avons une autre solution
@@ -217,7 +218,7 @@ Le fait suivant résume notre découverte.
 %            \big( {\ee}^{r_1 t} - {\ee}^{r_2 t} \big)$. 
 %        
 %        \noindent
-        Ce qui suit nous permet de retrouver la solution $\frac{1}{r^2 + a r + b} \ee^{r t}$. 
+        Ce qui suit nous permet de retrouver la solution $t \mapsto \frac{1}{r^2 + a r + b} \ee^{r t}$ dans tous les cas. 
 
         \begin{itemize}
             \item
@@ -227,18 +228,20 @@ Le fait suivant résume notre découverte.
 
             \item Comme pour le point \ref{forcing-exp:single-root} ci-dessus, le seul cas problématique est celui de racines complexes non réelles lorsque $\KK = \RR$.
             Donc, à partir de maintenant, nous supposons que $(r_1 ; r_2) \in (\CC - \RR)^2$ et $\KK = \RR$.
+            Ceci nous amène à étudier $t \mapsto \Re\big( p(t) \big)$.
 
             \item Comme $r \in \RR$ et $r_2 = \overline{r_1}$, nous avons
             $\delta_1 \delta_2 \in \RR$,
+            $\overline{\delta_1} = \delta_2$
             et
             $\overline{\delta_{21}} = - \delta_{21}$.
 
-            \item Comme $\delta_1 \delta_2 \in \RR$, nous avons:
+            \item Ensuite nous avons sur $\RR$:
         
-            \noindent
+            \medskip\noindent
             \kern-.75em\begin{stepcalc}[style=ar*]
                 \Re \big( \frac{1}{\delta_1 \delta_2} \big( {\ee}^{r t} - {\ee}^{r_1 t} \big) \big)
-            \explnext{}
+            \explnext*{$(r;\delta_1 \delta_2) \in \RR^2$}{}
                 \frac{1}{\delta_1 \delta_2} \Big( {\ee}^{r t} - \Re \big( {\ee}^{r_1 t} \big) \Big)
             \explnext{}
                   \frac{1}{\delta_1 \delta_2} {\ee}^{r t}
@@ -249,15 +252,17 @@ Le fait suivant résume notre découverte.
             \noindent
             Or, selon le fait \ref{R-homo-2}, 
             $t: \mapsto \frac{1}{\delta_1 \delta_2} {\ee}^{\alpha t} \cos(\beta t)$
-            est une solution du cas homogène, donc nous pouvons l'ignorer.
+            est une solution du cas homogène, donc nous pouvons l'ignorer sur $\RR$.
 
             \item Enfin,
             $z(t) = \frac{1}{\delta_{21} \delta_2} \big( {\ee}^{r_2 t} - {\ee}^{r_1 t} \big)$ vérifie:
         
-            \noindent
+            \medskip\noindent
             \kern-.75em\begin{stepcalc}[style=ar*]
                 z(t) + \overline{z(t)}
-            \explnext{}
+            \explnext*{$\overline{r_1} = r_2$, %
+                       $\overline{\delta_1} = \delta_2$ %
+                    et $\overline{\delta_{21}} = - \delta_{21}$.}{}
                 \frac{1}{\delta_{21} \delta_2} \big( {\ee}^{r_2 t} - {\ee}^{r_1 t} \big) 
                 -
                 \frac{1}{\delta_{21} \delta_1} \big( {\ee}^{r_1 t} - {\ee}^{r_2 t} \big)
@@ -267,7 +272,7 @@ Le fait suivant résume notre découverte.
                 \big( {\ee}^{r_1 t} - {\ee}^{r_2 t} \big)
             \explnext*{$k = \frac{1}{\delta_1} + \frac{1}{\delta_2}$ est un réel, car $\overline{k} =k$.}{}
                 \frac{k}{\ii \beta}
-                {\ee}^{\alpha t} 2 \ii \sin(\beta t)
+                2 \ii {\ee}^{\alpha t} \sin(\beta t)
             \explnext{}
                 \frac{2 k}{\beta}
                 {\ee}^{\alpha t} \sin(\beta t)
@@ -275,8 +280,8 @@ Le fait suivant résume notre découverte.
             
             \vspace{-\medskipamount}
             \noindent
-            De nouveau, le fait \ref{R-homo-2} permet d'ignorer 
-            $t \mapsto \Re\big( z(t) \big)$.
+            De nouveau, comme $k \in \RR$, le fait \ref{R-homo-2} permet d'ignorer 
+            $t \mapsto \Re\big( z(t) \big)$ sur $\RR$.
         \end{itemize}
     \end{enumerate}
 \end{remark}

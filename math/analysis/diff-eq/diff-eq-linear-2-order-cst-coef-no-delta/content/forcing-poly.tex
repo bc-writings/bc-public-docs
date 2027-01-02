@@ -1,0 +1,64 @@
+Soit $P \in \polysetdeg{\KK}{n}$.
+Commençons par le cas complexe ($\KK = \CC$).
+
+    \newpage
+    
+\begin{itemize}
+    \item Comme dans la preuve du fait \ref{C-homo-2},
+    $w^{\,\prime\prime} + a w^{\,\prime} + b w = P$
+    si, et seulement si,
+    $z^{\,\prime} - r_2  z = P$ où $z = w^{\,\prime} - r_1 w$.
+
+    \item $\polysetdeg{\CC}{n}$ étant stable relativement à $y^{\,\prime} - r_2 y = 0$ (voir le fait \ref{homo-1:stable-sets}), 
+    il existe $Q \in \polysetdeg{\CC}{n}$ tel que $z: t \mapsto Q(t)$,
+    d'où $w^{\,\prime} - r_1 w = Q$.
+
+
+    \item $\polysetdeg{\CC}{n}$ étant stable relativement à $y^{\,\prime} - r_1 y = 0$, 
+    il existe $R \in \polysetdeg{\CC}{n}$ tel que $w: t \mapsto R(t)$.
+\end{itemize}
+
+
+Passons au cas réel ($\KK = \RR$).
+
+\begin{itemize}
+    \item Lorsque $(r_1;r_2) \in \RR^2$, le cas complexe se transpose au cas réel par stabilité de $\polysetdeg{\CC}{n}$.
+    
+    
+    \newpage
+    
+    Dans \cite{bal}, il est montré que les coefficients de $Q$ (de $R$) sont les solutions d'un système de Cramer dont les coefficients des inconnues sont 
+    soit entiers, 
+    soit égaux à $(-r_1)$ (à $(-r_2)$),
+    tandis que ceux de la partie constante sont les coefficients de $P$ (de $Q$).
+    \footnote{
+        Nous avons une méthode constructive très simple permettant de calculer $Q$, puis $R$.
+    }
+    Donc, l
+    
+    \item Si $(r_1;r_2) \in (\CC - \RR)^2$, alors $t \mapsto \Re\big( R(t) \big)$ nous donne sur $\RR$ une solution du type
+    $p: t \mapsto R_1(t) \cos(\beta t) + R_2(t) \sin(\beta t)$
+    avec $R_1 \in \polysetdeg{\RR}{\leq n}$ et $R_2 \in \polysetdeg{\RR}{\leq n}$.
+    \footnote{
+        Il suffit de développer $\Re(R) = \frac12 (R + \overline{R})$.
+    }
+\end{itemize}
+
+
+Nous obtenons les deux faits suivants.
+
+
+\begin{fact} \label{forcing-poly:K-roots}
+    Soit $P \in \polysetdeg{\KK}{n}$.
+    Si $(r_1;r_2) \in \KK^2$,
+    alors $\ddiffeq{a}{b}{P}$ admet une solution du type $t \mapsto R(t)$
+    avec $R \in \polysetdeg{\KK}{n}$.
+\end{fact}
+
+
+\begin{fact} \label{forcing-poly:C-roots-for-R}
+    Soit $P \in \polysetdeg{\RR}{n}$.
+    Si $(r_1;r_2) \in (\CC - \RR)^2$,
+    alors $\ddiffeq{a}{b}{P}$ admet une solution du type $t \mapsto R_1(t) \cos(\beta t) + R_2(t) \sin(\beta t)$
+    avec $R_1 \in \polysetdeg{\RR}{\leq n}$ et $R_2 \in \polysetdeg{\RR}{\leq n}$.
+\end{fact}
