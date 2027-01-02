@@ -24,14 +24,15 @@ Pour ce faire, nous nous limiterons à une classe simple de 2\up{ds} membres.
 \end{defi}
 
 
-Le fait suivant, extrait de \cite{bal}, va nous être d'une grande aide.
+Les faits suivants, extraits de \cite{bal}, vont nous être d'une grande aide.
 
-\begin{fact} \label{homo-1:stable-sets}
-    Pour
-    $\alpha \in \KK^{*}$, 
+
+\begin{fact} \label{stable-sets:homo-1-std}
+    Pour 
+    $\alpha \in \KK^{*}$,
     $n \in \NN$, 
     $\omega \in \RRs$ et 
-    $r \in \KK$, $r \neq - \alpha$,
+    $r \in \KK$, $r \neq -\alpha$,
     les ensembles suivants sont stables relativement à $\hdiffeq{\alpha}$.
     %
     \begin{enumerate}
@@ -45,12 +46,37 @@ Le fait suivant, extrait de \cite{bal}, va nous être d'une grande aide.
              = \setgene{t \mapsto P(t) \ee^{- \alpha t}, P \in \polyset{\KK}}$
              
              \noindent
-             Ici, le polynôme \frquote{solution} peut être choisi égal à la dérivée du polynôme \frquote{2\up{d} membre}.
+             Ici, la dérivée du polynôme \frquote{solution} est égale au polynôme \frquote{2\up{d} membre}.
              
         \item $\setproba*{T}{n} 
              = \setgene{t \mapsto P_1(t) \cos(\omega t) + P_2(t) \sin(\omega t), P_1 \in \polysetdeg{\RR}{\leq n} \text{ et } P_2 \in \polysetdeg{\RR}{\leq n}}$
              
              \noindent
-             Ici, on considère $\hdiffeq{\alpha}$ uniquement sur $\RR$.
+             Ici, on suppose $\alpha \in \RR$ et on considère $\hdiffeq{\alpha}$ uniquement sur $\RR$.
+    \end{enumerate}
+\end{fact}
+
+
+\begin{fact} \label{stable-sets:homo-1-inegral}
+    Pour
+    $n \in \NN$, 
+    $\omega \in \RRs$ et 
+    $r \in \KK^{*}$,
+    les ensembles suivants sont stables relativement à $\textbf{Ed}_{\mkern1mu 0}: y^{\,\prime} = 0$.
+    %
+    \begin{enumerate}
+        \item $\polyset{\KK}$
+             
+             \noindent
+             Ici, la dérivée du polynôme solution est égale au polynôme 2\up{d} membre.
+             
+        \item $\setproba*{E}{n} 
+             = \setgene{t \mapsto P(t) \ee^{rt}, P \in \polysetdeg{\KK}{n}}$
+             
+        \item $\setproba*{T}{n} 
+             = \setgene{t \mapsto P_1(t) \cos(\omega t) + P_2(t) \sin(\omega t), P_1 \in \polysetdeg{\RR}{\leq n} \text{ et } P_2 \in \polysetdeg{\RR}{\leq n}}$
+             
+             \noindent
+             Ici, on considère $\textbf{Ed}_{\mkern1mu 0}: y^{\,\prime} = 0$ uniquement sur $\RR$.
     \end{enumerate}
 \end{fact}

@@ -114,14 +114,13 @@ Par contre, ce fait a pour conséquence la proposition très pratique suivante.
 
 \begin{fact} \label{forcing-poly}
     Si $P \in \polyset{\KK}$, alors
-    $\fulldiffeq{a}{P(t)}$ admet sur $\KK$ une solution du type $p: t \mapsto Q(t)$
-    avec $Q \in \polyset{\KK}$ de même degré que $P$.
+    $\fulldiffeq{a}{P(t)}$ admet sur $\KK$ une solution du type $Q \in \polysetdeg{\KK}{\deg P}$.
 \end{fact}
 
 
 \begin{example}
     Exhibons une solution de $\fulldiffeq{a}{1 + 3 t^2}$.
-    Nous savons qu'il en existe une du type $p: t \mapsto Q(t)$ avec $Q \in \polyset{\KK}$ de degré $2$.
+    Le fait précédent donne une solution du type $Q \in \polysetdeg{\KK}{2}$.
     Posant $Q: t \mapsto A t^2 + B t + C$, nous obtenons:
 
     \begin{stepcalc}[style=ar*, ope={\iff}]
@@ -144,7 +143,7 @@ Par contre, ce fait a pour conséquence la proposition très pratique suivante.
     \end{stepcalc}
     
     Donc,
-    $p: t \mapsto \frac{1}{a^3} ( a^2 + 6 - 6 a t + 3 a^2 t^2 )$.
+    $Q: t \mapsto \frac{1}{a^3} ( a^2 + 6 - 6 a t + 3 a^2 t^2 )$.
 \end{example}
 
 
@@ -153,7 +152,7 @@ Par contre, ce fait a pour conséquence la proposition très pratique suivante.
 Nous allons généraliser ce qui précède à $\fulldiffeq{a}{P(t)}$ lorsque
 $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$.
 
-Nous savons qu'il existe une solution de la forme $p: t \mapsto Q(t)$ avec $Q(t) = \dsum_{k=0}^{n} \beta_k t^k$ où $\beta_n \neq 0$.
+Nous savons qu'il existe une solution $Q$ avec $Q(t) = \dsum_{k=0}^{n} \beta_k t^k$ où $\beta_n \neq 0$.
 
 Ceci nous conduit aux équivalences logiques suivantes.
 
@@ -191,7 +190,7 @@ D'un point de vue algorithmique, et aussi humain, la résolution du système de 
     \end{cases}
     \]
     
-    La fonction $p: t \mapsto Q(t)$ est une solution de $\fulldiffeq{a}{P(t)}$ sur $\KK$.
+    La fonction polynomiale $Q$ est une solution de $\fulldiffeq{a}{P(t)}$ sur $\KK$.
 \end{fact}
 
 
