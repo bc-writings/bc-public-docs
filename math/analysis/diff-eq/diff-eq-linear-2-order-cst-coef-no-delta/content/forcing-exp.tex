@@ -113,7 +113,7 @@ Le fait suivant résume notre découverte.
             \item $r_1 + r_2 = -a$ donne ici $r_1 = - a - r$, puis $\delta = 2r + a$.
 
             \item Comme $\frac{1}{\delta^2} \big( {\ee}^{r_1 t} - {\ee}^{r t} \big)$ est du type $k_1 \ee^{r_1 t} + k_2 \ee^{r_2 t}$ avec $(k_1 ; k_2) \in \RR^2$,
-            nous avons en plus une solution du cas homogène, a priori sur $\CC$, selon le fait \ref{C-homo-2}.
+            nous avons en trop une solution du cas homogène, a priori sur $\CC$, selon le fait \ref{C-homo-2}.
             La structure de plan affine des solutions, voir le fait \ref{single-sol}, permet d'ignorer
             $\frac{1}{\delta^2} \big( {\ee}^{r_1 t} - {\ee}^{r t} \big)$
             dans le cas complexe.
@@ -122,7 +122,7 @@ Le fait suivant résume notre découverte.
 
             \item Si $(r_1 ; r_2) \in (\CC - \RR)^2$, alors
         $ \frac{1}{\delta^2} \big( {\ee}^{(\alpha + \ii \beta) t} - {\ee}^{(\alpha - \ii \beta) t} \big)
-        = \frac{1}{\delta^2} {\ee}^{\alpha} \ii \sin(\beta t)$
+        = \frac{1}{\delta^2} {\ee}^{\alpha t} \ii \sin(\beta t)$
         nous donne, par passage à la partie réelle, la solution réelle $\frac{1}{2 r + a} t \ee^{r t}$ dans le cas réel.
         \end{itemize}
 
@@ -204,10 +204,8 @@ Le fait suivant résume notre découverte.
         \noindent
         Donc,
         $p: t \mapsto
-          \frac{1}{\delta_1 \delta_2} 
-            \big( {\ee}^{r t} - {\ee}^{r_1 t} \big)
-        - \frac{1}{\delta_{21} \delta_2}
-            \big( {\ee}^{r_2 t} - {\ee}^{r_1 t} \big)$
+          \frac{1}{\delta_1 \delta_2} \big( {\ee}^{r t} - {\ee}^{r_1 t} \big)
+        - \frac{1}{\delta_{21} \delta_2} \big( {\ee}^{r_2 t} - {\ee}^{r_1 t} \big)$
         est une solution. 
 %
 %        \noindent
@@ -228,34 +226,57 @@ Le fait suivant résume notre découverte.
             = r^2 + a r + b$
 
             \item Comme pour le point \ref{forcing-exp:single-root} ci-dessus, le seul cas problématique est celui de racines complexes non réelles lorsque $\KK = \RR$.
-            Supposons donc que $(r_1 ; r_2) \in (\CC - \RR)^2$ et $\KK = \RR$.
-            Comme $r \in \RR$ et $r_2 = \overline{r_1}$, nous avons
+            Donc, à partir de maintenant, nous supposons que $(r_1 ; r_2) \in (\CC - \RR)^2$ et $\KK = \RR$.
+
+            \item Comme $r \in \RR$ et $r_2 = \overline{r_1}$, nous avons
             $\delta_1 \delta_2 \in \RR$,
             et
             $\overline{\delta_{21}} = - \delta_{21}$.
-%            et
-%            $\overline{\delta_1} = \delta_{2}$.
-            Ceci permet de calculer $\Re \big( p(t) \big)$ comme suit.
+
+            \item Comme $\delta_1 \delta_2 \in \RR$, nous avons:
         
             \noindent
             \kern-.75em\begin{stepcalc}[style=ar*]
-                2 \Re \big( p(t) \big)
+                \Re \big( \frac{1}{\delta_1 \delta_2} \big( {\ee}^{r t} - {\ee}^{r_1 t} \big) \big)
             \explnext{}
-                p(t) + \overline{p(t)}
+                \frac{1}{\delta_1 \delta_2} \Big( {\ee}^{r t} - \Re \big( {\ee}^{r_1 t} \big) \Big)
             \explnext{}
-                  \frac{1}{\delta_1 \delta_2} \big( {\ee}^{r t} - {\ee}^{r_1 t} \big)
-                - \frac{1}{\delta_{21}} \cdot \frac{1}{\delta_2} \big( {\ee}^{r_2 t} - {\ee}^{r_1 t} \big)
-                + \frac{1}{\delta_1 \delta_2} \big( {\ee}^{r t} - \overline{\, {\ee}^{r_1 t} \,} \big)
-                + \frac{1}{\delta_{21}} \cdot \overline{\, \frac{1}{\delta_2} \big( {\ee}^{r_2 t} - {\ee}^{r_1 t} \big) \,}
+                  \frac{1}{\delta_1 \delta_2} {\ee}^{r t}
+                - \frac{1}{\delta_1 \delta_2} {\ee}^{\alpha t} \cos(\beta t)
             \end{stepcalc}
+            
+            \vspace{-\medskipamount}
+            \noindent
+            Or, selon le fait \ref{R-homo-2}, 
+            $t: \mapsto \frac{1}{\delta_1 \delta_2} {\ee}^{\alpha t} \cos(\beta t)$
+            est une solution du cas homogène, donc nous pouvons l'ignorer.
 
-
-
-
-
-
-
-            \item XXXXXXXXXXXXX
+            \item Enfin,
+            $z(t) = \frac{1}{\delta_{21} \delta_2} \big( {\ee}^{r_2 t} - {\ee}^{r_1 t} \big)$ vérifie:
+        
+            \noindent
+            \kern-.75em\begin{stepcalc}[style=ar*]
+                z(t) + \overline{z(t)}
+            \explnext{}
+                \frac{1}{\delta_{21} \delta_2} \big( {\ee}^{r_2 t} - {\ee}^{r_1 t} \big) 
+                -
+                \frac{1}{\delta_{21} \delta_1} \big( {\ee}^{r_1 t} - {\ee}^{r_2 t} \big)
+            \explnext{}
+                - \frac{1}{\delta_{21}}
+                \big( \frac{1}{\delta_1} + \frac{1}{\delta_2} \big)
+                \big( {\ee}^{r_1 t} - {\ee}^{r_2 t} \big)
+            \explnext*{$k = \frac{1}{\delta_1} + \frac{1}{\delta_2}$ est un réel, car $\overline{k} =k$.}{}
+                \frac{k}{\ii \beta}
+                {\ee}^{\alpha t} 2 \ii \sin(\beta t)
+            \explnext{}
+                \frac{2 k}{\beta}
+                {\ee}^{\alpha t} \sin(\beta t)
+            \end{stepcalc}
+            
+            \vspace{-\medskipamount}
+            \noindent
+            De nouveau, le fait \ref{R-homo-2} permet d'ignorer 
+            $t \mapsto \Re\big( z(t) \big)$.
         \end{itemize}
     \end{enumerate}
 \end{remark}
