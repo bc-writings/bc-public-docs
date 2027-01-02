@@ -1,4 +1,4 @@
-Comme pour les fonctions trigonométriques simples, nous nous limitons au cas réel en cherchant des solutions sur $\RR$ de $\fulldiffeq{a}{P(t) \cos(\omega t)}$ et $\fulldiffeq{a}{P(t) \sin(\omega t)}$ lorsque 
+Comme pour les fonctions trigonométriques simples, nous nous limitons au cas réel en cherchant des solutions sur $\RR$ de $\fulldiffeq{a}{P(t) \cos(\omega t)}$ et $\fulldiffeq{a}{P(t) \sin(\omega t)}$ lorsque
 $(a;\omega) \in \RRs \times \RRs$
 et
 $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$ et $\big( \alpha_k )_{0 \leq k \leq n} \subset \RR$.
@@ -7,7 +7,7 @@ $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$ et $\big( \alpha_k )
     \item Commençons par étudier $\fulldiffeq{a}{P(t) \cos(\omega t)}$.
 
 
-    \item Le fait \ref{forcing-poly-exp-syst} donne une solution 
+    \item Le fait \ref{forcing-poly-exp:syst} donne une solution
     $p_1: t \mapsto Q_c(t) \ee^{\ii \omega t}$
     de $\fulldiffeq{a}{P(t) \ee^{\ii \omega t}}$ sur $\CC$
     où $Q_c(t) = \dsum_{k=0}^{n} \beta_{k} t^k$,
@@ -45,21 +45,21 @@ $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$ et $\big( \alpha_k )
 Nous aboutissons aux deux faits suivants.
 
 
-\begin{fact} \label{forcing-poly-trig-real-form}
+\begin{fact} \label{forcing-poly-trig}
     Soit
     $(a;\omega) \in \RRs \times \RRs$
-    et 
+    et
     $P \in \polyset{\RR}$ de degré $n$.
     %
     \begin{enumerate}
-        \item Il existe $Q_1 \in \polyset{\RR}$ et $Q_2 \in \polyset{\RR}$ de degré au plus $n$ telles que 
+        \item Il existe $Q_1 \in \polyset{\RR}$ et $Q_2 \in \polyset{\RR}$ de degré au plus $n$ telles que
         $\fulldiffeq{a}{P(t) \cos(\omega t)}$ admet
         $p: t \mapsto Q_1(t) \cos(\omega t) + Q_2(t) \sin(\omega t)$
         comme solution sur $\RR$.
 
 
-        \item Il existe $R_1 \in \polyset{\RR}$ et $R_2 \in \polyset{\RR}$ de degré au plus $n$ telles que 
-        $\fulldiffeq{a}{P(t) \sin(\omega t)}$ admet 
+        \item Il existe $R_1 \in \polyset{\RR}$ et $R_2 \in \polyset{\RR}$ de degré au plus $n$ telles que
+        $\fulldiffeq{a}{P(t) \sin(\omega t)}$ admet
         $p: t \mapsto R_1(t) \cos(\omega t) + R_2(t) \sin(\omega t)$
         comme solution sur $\RR$.
     \end{enumerate}
@@ -67,12 +67,12 @@ Nous aboutissons aux deux faits suivants.
 
 
 %\newpage
-\begin{fact} \label{forcing-poly-trig-syst}
+\begin{fact} \label{forcing-poly-trig:syst}
     Soit
     $(a;\omega) \in \RRs \times \RRs$
-    et 
+    et
     $P(t) = \dsum_{k=0}^{n} \alpha_k t^k$ où $\alpha_n \neq 0$ et $\big( \alpha_k )_{0 \leq k \leq n} \subset \RR$.
-    
+
     Notons $Q_c(t) = \dsum_{k=0}^{n} \beta_{k} t^k$ où les coefficients complexes vérifiant le système de Cramer suivant.%
     \[
     \begin{cases}
@@ -82,7 +82,7 @@ Nous aboutissons aux deux faits suivants.
         \,\,\,\text{pour $k \in \ZintervalC{0}{n-1}$}
     \end{cases}
     \]
-    
+
     Nous avons alors:
     %
     \begin{enumerate}
@@ -97,56 +97,56 @@ Nous aboutissons aux deux faits suivants.
 
 \begin{remark}
     La forme \frquote{développée} du système ci-dessus se retient très facilement:
-    voir la remarque \ref{forcing-poly-syst-explained} en remplaçant $a$ par $(a + \ii \omega)$.
+    voir la remarque \ref{forcing-poly:syst-explained} en remplaçant $a$ par $(a + \ii \omega)$.
 \end{remark}
 
 
-\begin{example} \label{forcing-poly-trig-exa}
+\begin{example} %\label{forcing-poly-trig:exa}
     Etudions $\fulldiffeq{3}{(1 + t^2) \cos t}$ sur $\RR$.
-    Le fait \ref{forcing-poly-trig-syst} nous conduit aux équivalences logiques suivantes.
-    
+    Le fait \ref{forcing-poly-trig:syst} nous conduit aux équivalences logiques suivantes.
+
 
     \begin{stepcalc}[style=ar*, ope={\iff}]
         \systeme{% Un petit hack!
                         (3 + \ii) \beta_2 = 1,
-            2 \beta_2 + (3 + \ii) \beta_1 = 0,    
+            2 \beta_2 + (3 + \ii) \beta_1 = 0,
             \beta_1   + (3 + \ii) \beta_0 = 1
         }
     \explnext{}
         \systeme{
             \beta_2 = \frac{1}{10} (3 - \ii),
-            \beta_1 = - \frac{2}{100} (3 - \ii)^2,    
+            \beta_1 = - \frac{2}{100} (3 - \ii)^2,
             \beta_0 = \frac{1}{10} (3 - \ii) + \frac{2}{1000} (3 - \ii)^3
         }
     \explnext{}
         \systeme{
             \beta_2 = \frac{1}{10} (3 - \ii),
-            \beta_1 = \frac{1}{100} (-16 + 12 \ii),    
+            \beta_1 = \frac{1}{100} (-16 + 12 \ii),
             \beta_0 = \frac{1}{10} (3 - \ii) + \frac{1}{1000} (36 - 52 \ii)
         }
     \explnext{}
         \systeme{
             \beta_2 = \frac{1}{10} (3 - \ii),
-            \beta_1 = \frac{1}{100} (-16 + 12 \ii),    
+            \beta_1 = \frac{1}{100} (-16 + 12 \ii),
             \beta_0 = \frac{1}{1000} (336 - 152 \ii)
         }
     \end{stepcalc}
 
     Donc $Q_c(t) = \frac{1}{1000} \big( (300 - 100 \ii) t^2 + (-160 + 120 \ii) t + (336 - 152 \ii) \big)$.
-    
+
     \smallskip
-    
+
     Pour $t \in \RR$, nous avons ensuite:
-    
+
     \begin{stepcalc}[style=ar*]
         1000 \big( Q_c(t) \ee^{\ii t} + \overline{Q_c(t) \ee^{\ii t}} \big)
     % ----
     \explnext{}
           \big( (300 - 100 \ii) t^2 + (-160 + 120 \ii) t + (336 - 152 \ii) \big) \ee^{\ii t}
-    \explnext[]{} 
+    \explnext[]{}
         \quad {}
           + \big(
-              (300 - 100 \ii) t^2 + (-160 - 120 \ii) t + (336 + 152 \ii) 
+              (300 - 100 \ii) t^2 + (-160 - 120 \ii) t + (336 + 152 \ii)
           \big) \ee^{- \ii t}
     % ----
     \explnext{}
@@ -159,18 +159,18 @@ Nous aboutissons aux deux faits suivants.
     est une solution particulière sur $\RR$ de
     $\fulldiffeq{3}{(1 + t^2) \cos t}$.
     Le calcul suivant permet de vérifier qu'aucune erreur n'a été commise ci-dessus.
-    
+
     \begin{stepcalc}[style=ar*]
         1000 p^{\,\prime}(t) - 1000(1 + t^2) \cos t
     % ----
     \explnext{}
             (600 t - 160) \cos t
           + (- 300 t^2 + 160 t - 336) \sin t
-    \explnext[]{} 
-        \quad {} 
+    \explnext[]{}
+        \quad {}
           + (200 t - 120) \sin t
           + (100 t^2 - 120 t + 152) \cos t
-    \explnext[]{} 
+    \explnext[]{}
         \quad {}
           + (- 1000 t^2 - 1000) \cos t
     % ----
@@ -187,6 +187,6 @@ Nous aboutissons aux deux faits suivants.
     \explnext{}
               - 3 \times 1000 p(t)
     \end{stepcalc}
-        
+
     Bien que fastidieux, les calculs précédents restent humainement acceptables.
 \end{example}

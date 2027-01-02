@@ -9,16 +9,16 @@ Pour ce faire, reprenons une idée de \cite{perrin} en notant les équivalences 
        \\ (un choix naturel, car $\ee^{rt}$ reste lors des dérivations)}
     \forall t \in \RR,
       ( r^2 k(t) + 2 r k^{\,\prime}(t) + k^{\,\prime\prime}(t) ) \ee^{rt}
-\explnext[]{} 
+\explnext[]{}
     \phantom{\forall t \in \RR,}
     \quad {}
       + a ( r k(t) + k^{\,\prime}(t) ) \ee^{rt}
       + b k \ee^{rt} = 0
 \explnext{}
     \forall t \in \RR,
-    \big( 
+    \big(
           k^{\,\prime\prime}(t)
-        + ( 2 r + a ) k^{\,\prime}(t) 
+        + ( 2 r + a ) k^{\,\prime}(t)
         + ( r^2 + a r + b ) k(t)
     \big)
     \ee^{rt} = 0
@@ -28,7 +28,7 @@ Pour ce faire, reprenons une idée de \cite{perrin} en notant les équivalences 
 
 Le choix $r = - \frac{a}{2} = \frac{r_1 + r_2}{2} = \alpha$ élimine le terme en $k^{\,\prime}$ et donne les conséquences suivantes.%
 \footnote{
-    Pour celles et ceux qui insultent la géométrie, il est intéressant de se souvenir que 
+    Pour celles et ceux qui insultent la géométrie, il est intéressant de se souvenir que
     $\setgeo{D}: x = - \frac{a}{2}$
     est l'axe de symétrie de la parabole
     $\setgeo{P}: y = x^2 + a x + b$.
@@ -51,12 +51,12 @@ Le choix $r = - \frac{a}{2} = \frac{r_1 + r_2}{2} = \alpha$ élimine le terme en
     \explnext{}
         \beta^2
     \end{stepcalc}
-    
-    
+
+
     \item Nous devons résoudre $\harmodiffeq{\beta}$ sur $\RR$.
 
-    
-    \item Selon les dérivées usuelles, 
+
+    \item Selon les dérivées usuelles,
     $w_1: t \mapsto \cos(\beta t)$
     et
     $w_2: t \mapsto \sin(\beta t)$
@@ -73,19 +73,19 @@ Le choix $r = - \frac{a}{2} = \frac{r_1 + r_2}{2} = \alpha$ élimine le terme en
     }
     \[
         W_{w_j;w}(t)
-        = 
+        =
         \begin{vmatrix}
               w_j(t)
             & w(t)
             \\
-              w_j^{\,\prime}(t) 
+              w_j^{\,\prime}(t)
             & w^{\,\prime}(t)
         \end{vmatrix}
     \]
-    
+
     \vspace{-\medskipamount}
     \noindent
-    Selon le fait \ref{diff-det-2} de l'annexe page \pageref{diff-det}, nous avons:
+    Selon le fait \ref{diff-det:dim-2} de l'annexe page \pageref{diff-det}, nous avons:
 
     \noindent
     \kern-.75em\begin{stepcalc}[style=sar]
@@ -130,12 +130,12 @@ Le choix $r = - \frac{a}{2} = \frac{r_1 + r_2}{2} = \alpha$ élimine le terme en
     \explnext{}
         0
     \end{stepcalc}
-    
+
     \vspace{-\medskipamount}
     \noindent
     Donc, pour  $j \in \setgene{1;2}$,
     $W_{w_j;w}: t \mapsto c_j$ où $c_j \in \RR$ est une constante.
-    
+
 
     \item D'autre part, un calcul direct nous donne:
 
@@ -147,7 +147,7 @@ Le choix $r = - \frac{a}{2} = \frac{r_1 + r_2}{2} = \alpha$ élimine le terme en
               w_1(t)
             & w_2(t)
             \\
-              w_1^{\,\prime}(t) 
+              w_1^{\,\prime}(t)
             & w_2^{\,\prime}(t)
         \end{vmatrix}
     \explnext{}
@@ -163,13 +163,13 @@ Le choix $r = - \frac{a}{2} = \frac{r_1 + r_2}{2} = \alpha$ élimine le terme en
     \explnext{}
         \beta
     \end{stepcalc}
-    
+
     \vspace{-\medskipamount}
     \noindent
     Donc,
     $W_{w_1;w_2}: t \mapsto \beta$ où $\beta \in \RRs$.
-    
-    
+
+
     \item Par transposition, $\forall t \in \RR$, la matrice
     $\begin{psmallmatrix}
           w_1(t)
@@ -272,9 +272,9 @@ Le choix $r = - \frac{a}{2} = \frac{r_1 + r_2}{2} = \alpha$ élimine le terme en
 
 Nous aboutissons au fait suivant.
 
-\begin{fact} \label{R-homo-2}
+\begin{fact} \label{homo-2-R}
     Les solutions sur $\RR$ de $\hddiffeq{a}{b}$ sont de l'une des trois formes suivantes où $(k_1 ; k_2) \in \RR^2$ est un couple de constantes.
-    
+
     \begin{enumerate}
         \item Si $r_1 = r_2$, donc $r_1 \in \RR$,
         $y(t) = \big( k_1  + k_2 t \big) \ee^{r_1 t}$.
@@ -297,7 +297,7 @@ Nous aboutissons au fait suivant.
     %
     Nous savons que $p: t \mapsto k_1 \cos(\beta t) + k_2 \sin(\beta t)$ est une solution où $(k_1 ; k_2) \in \RR^2$ est un couple de constantes.
     Considérons alors $w$ une solution quelconque.
-    Il est immédiat que 
+    Il est immédiat que
     $p: t \mapsto w(0) \cos(\beta t) + \frac{w^{\,\prime}(0)}{\beta} \sin(\beta t)$
     est une solution  vérifiant
     $p(0) = w(0)$ et $p^{\,\prime}(0) = w^{\,\prime}(0)$.
@@ -307,7 +307,7 @@ Nous aboutissons au fait suivant.
     $w: t \mapsto w(0) \cos(\beta t) + \frac{w^{\,\prime}(0)}{\beta} \sin(\beta t)$
     est de la forme $k_1 \cos(\beta t) + k_2 \sin(\beta t)$.
     Ceci achève la résolution de $\harmodiffeqN{\beta}$ sur $\RR$.
-    
+
 %    \newpage
     \medskip\noindent
     \kern-.75em\begin{stepcalc}[style=ar*, ope=\implies]
@@ -320,10 +320,10 @@ Nous aboutissons au fait suivant.
     \explnext{}
         \big( (h^{\,\prime}) ^2 + d^2 h^2 \big)^{\,\prime} = 0
 %    \end{stepcalc}
-%    
+%
 %    \noindent
 %    {\small (\emph{suite des implications})}
-%    
+%
 %    \noindent
 %    \kern-.75em\begin{stepcalc}[style=ar*, ope=\implies]
 %        \big( (h^{\,\prime}) ^2 + d^2 h^2 \big)^{\,\prime} = 0
@@ -355,12 +355,12 @@ Nous aboutissons au fait suivant.
         La fin de la preuve mime celle que nous avons faite avec
         $\cos(\beta t)$ et $\sin(\beta t)$ pour résoudre $y^{\,\prime\prime} + \beta^2 y = 0$ avec ici
         $W_{w_1;w_2}(t)
-        = 
+        =
         \begin{vsmallmatrix}
               \ee^{\lambda t}
             & \ee^{- \lambda t}
             \\
-              \lambda \ee^{\lambda t} 
+              \lambda \ee^{\lambda t}
             & - \lambda\ee^{- \lambda t}
         \end{vsmallmatrix}
         = - 2 \lambda$.
@@ -381,7 +381,7 @@ Nous aboutissons au fait suivant.
 %    \footnote{
 %        Ce choix vise à mettre en évidence une relation de dépendance linéaire entre les fonctions $w_1$, $w_2$ et $w$.
 %    }
-%    
+%
 %    \noindent
 %    \kern-.75em\begin{stepcalc}[style=sar]
 %        W_{w_1;w_2;w}(t)
@@ -391,7 +391,7 @@ Nous aboutissons au fait suivant.
 %            & w_2(t)
 %            & w(t)
 %            \\
-%              w_1^{\,\prime}(t) 
+%              w_1^{\,\prime}(t)
 %            & w_2^{\,\prime}(t)
 %            & w^{\,\prime}(t)
 %            \\
@@ -416,7 +416,7 @@ Nous aboutissons au fait suivant.
 %    \explnext{}
 %         0
 %    \end{stepcalc}
-%    
+%
 %    \vspace{-\medskipamount}
 %    \noindent
 %    Malheureusement, ceci nous donne juste que

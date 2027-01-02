@@ -1,24 +1,24 @@
 Pour $f: t \mapsto \ee^{r t}$, il est évident de considérer $p: t \mapsto k(t) \ee^{rt}$, car $\ee^{rt}$ restera lors de la dérivation.
-En adaptant les calculs au début de la preuve du fait \ref{R-homo-2}, nous obtenons :
+En adaptant les calculs au début de la preuve du fait \ref{homo-2-R}, nous obtenons :
 $k^{\,\prime\prime} + ( 2 r + a ) k^{\,\prime} + ( r^2 + a r + b ) k = 1$.
 Trois cas sont possibles.
 %
 \begin{itemize}
     \item \textbf{\boldmath Cas 1: $r$ est une racine double de $\textbf{Ec}_{a,b}$.}
-    
+
     \noindent
     Comme $r^2 + a r + b = 0 = 2 r + a$, nous avons $k^{\,\prime\prime}(t) = 1$ sur $\KK$, et $k: t \mapsto \frac12 t^2$ convient.
-    
-    
+
+
     \item \textbf{\boldmath Cas 2: $r$ est une racine simple de $\textbf{Ec}_{a,b}$.}
-    
+
     \noindent
     Comme $r^2 + a r + b = 0$ et $2 r + a \neq 0$,
     le fait \ref{forcing-cst} donne la solution $k: t \mapsto \frac{1}{2 r + a} t$.
 
 
     \item \textbf{\boldmath Cas 3: $r$ n'est pas une racine de $\textbf{Ec}_{a,b}$.}
-    
+
     \noindent
     Comme $r^2 + a r + b \neq 0$,
     le fait \ref{forcing-cst} donne la solution $k: t \mapsto \frac{1}{r^2 + a r + b}$.
@@ -36,7 +36,7 @@ Le fait suivant résume nos découvertes.
 
         \item Si $r$ est une racine simple de $\textbf{Ec}_{a,b}$,
         alors $p: t \mapsto \frac{1}{2 r + a} t \ee^{r t}$ convient.
-        
+
         \item Si $r$ n'est pas une racine de $\textbf{Ec}_{a,b}$,
         alors $p: t \mapsto \frac{1}{r^2 + a r + b} \ee^{r t}$ convient.
     \end{enumerate}
@@ -52,10 +52,10 @@ Le fait suivant résume nos découvertes.
         \item augmenter de $1$ la multiplicité de $r$ en tant que racine de $\textbf{Ec}_{a,b}$, en partant de $0$,
 
         \item dériver le dénominateur, en partant du polynôme caractéristique,
-        
+
         \item augmenter de $1$ l'exposant de $t$, en partant de $t^0$.
     \end{itemize}
-    
+
 \end{remark}
 
 
@@ -75,7 +75,7 @@ Le fait suivant résume nos découvertes.
 
         \item \label{forcing-exp:single-root}
         Si $r = r_2 \neq r_1$, notant $\delta = r - r_1$, alors nous avons:
-        
+
         \medskip\noindent
         \kern-.75em\begin{stepcalc}[style=ar*]
             \displaystyle
@@ -105,21 +105,21 @@ Le fait suivant résume nos découvertes.
               \frac{1}{\delta} t {\ee}^{r t}
             + \frac{1}{\delta^2} \big( {\ee}^{r_1 t} - {\ee}^{r t} \big)
         \end{stepcalc}
-        
+
         \vspace{-\medskipamount}
         \noindent
-        Ce qui suit nous donne la solution $t \mapsto \frac{1}{2 r + a} t \ee^{r t}$ dans tous les cas. 
+        Ce qui suit nous donne la solution $t \mapsto \frac{1}{2 r + a} t \ee^{r t}$ dans tous les cas.
 
         \begin{itemize}
             \item $r_1 + r_2 = -a$ donne ici $r_1 = - a - r$, puis $\delta = 2r + a$.
 
             \item Comme $\frac{1}{\delta^2} \big( {\ee}^{r_1 t} - {\ee}^{r t} \big)$ est du type $k_1 \ee^{r_1 t} + k_2 \ee^{r_2 t}$ avec $(k_1 ; k_2) \in \RR^2$,
-            nous avons en trop une solution du cas homogène, a priori sur $\CC$, selon le fait \ref{C-homo-2}.
+            nous avons en trop une solution du cas homogène, a priori sur $\CC$, selon le fait \ref{homo-2-C}.
             La structure de plan affine des solutions, voir le fait \ref{single-sol}, permet d'ignorer
             $\frac{1}{\delta^2} \big( {\ee}^{r_1 t} - {\ee}^{r t} \big)$
             dans le cas complexe.
-        
-            \item Si $(r_1 ; r_2) \in \RR^2$, cette solution du cas homogène l'est sur $\RR$, donc nous pouvons aussi l'ignorer dans le cas réel. 
+
+            \item Si $(r_1 ; r_2) \in \RR^2$, cette solution du cas homogène l'est sur $\RR$, donc nous pouvons aussi l'ignorer dans le cas réel.
 
             \item Si $(r_1 ; r_2) \in (\CC - \RR)^2$, alors
         $ \frac{1}{\delta^2} \big( {\ee}^{(\alpha + \ii \beta) t} - {\ee}^{(\alpha - \ii \beta) t} \big)
@@ -139,7 +139,7 @@ Le fait suivant résume nos découvertes.
 
         \item Si $r \neq r_1$ et $r_1 = r_2$, alors $r_1 \in \KK$, car $2 r_1 = r_1 + r_2 = a$.
         Notant $\delta = r - r_1$, de sorte que $\delta^2 = (r - r_1)^2 = r^2 + a r + b$, nous avons ensuite:
-        
+
         \medskip\noindent
         \kern-.75em\begin{stepcalc}[style=ar*]
             \displaystyle
@@ -163,7 +163,7 @@ Le fait suivant résume nos découvertes.
 
         \vspace{-\medskipamount}
         \noindent
-        Selon les faits \ref{C-homo-2} et \ref{R-homo-2}, nous pouvons ignorer
+        Selon les faits \ref{homo-2-C} et \ref{homo-2-R}, nous pouvons ignorer
         $t \mapsto \big ( \frac{1}{\delta^2} + \frac{1}{\delta} t \big) {\ee}^{r_1 t}$
         qui est une solution du cas homogène.
         Donc, nous retrouvons la solution $t \mapsto \frac{1}{r^2 + a r + b} \ee^{r t}$.
@@ -173,18 +173,18 @@ Le fait suivant résume nos découvertes.
 
 
         \item Si $r \neq r_1$, $r \neq r_2$ et $r_1 \neq r_2$, notant $\delta_j = r - r_j$ et et $\delta_{21} = r_2 - r_1$, alors nous avons:
-        
+
         \medskip\noindent
         \kern-.75em\begin{stepcalc}[style=ar*]
             \displaystyle
             {\ee}^{r_1 t} \int_{0}^{t} \int_{0}^{x} {\ee}^{\delta_2 u} {\ee}^{\delta_{21} x} du \, dx
         \explnext{}
             \displaystyle
-            {\ee}^{r_1 t} \int_{0}^{t} \frac{1}{\delta_2} 
+            {\ee}^{r_1 t} \int_{0}^{t} \frac{1}{\delta_2}
                 \big( {\ee}^{\delta_2 x} - 1 \big) {\ee}^{\delta_{21} x} dx
         \explnext*{$\delta_2 + \delta_{21} = r - r_2 + r_2 - r_1 = \delta_1$}{}
             \displaystyle
-            \frac{1}{\delta_2} {\ee}^{r_1 t} \int_{0}^{t} 
+            \frac{1}{\delta_2} {\ee}^{r_1 t} \int_{0}^{t}
                 \big( {\ee}^{\delta_1 x} - {\ee}^{\delta_{21} x} \big) dx
         \explnext{}
             \displaystyle
@@ -195,30 +195,30 @@ Le fait suivant résume nos découvertes.
                 \big( {\ee}^{\delta_{21} t} - 1 \big)
         \explnext*{$r_1 + \delta_{21} = r_2$}{}
             \displaystyle
-              \frac{1}{\delta_1 \delta_2} 
+              \frac{1}{\delta_1 \delta_2}
                 \big( {\ee}^{r t} - {\ee}^{r_1 t} \big)
             - \frac{1}{\delta_{21} \delta_2}
                 \big( {\ee}^{r_2 t} - {\ee}^{r_1 t} \big)
         \end{stepcalc}
-        
+
         \vspace{-\medskipamount}
         \noindent
         Donc,
         $p: t \mapsto
           \frac{1}{\delta_1 \delta_2} \big( {\ee}^{r t} - {\ee}^{r_1 t} \big)
         - \frac{1}{\delta_{21} \delta_2} \big( {\ee}^{r_2 t} - {\ee}^{r_1 t} \big)$
-        est une solution dans le cas complexe. 
+        est une solution dans le cas complexe.
 %
 %        \noindent
 %        De même, en posant $\delta_{12} = r_1 - r_2$, et en échangeant les rôles des racines, nous avons une autre solution
 %        $p_2: t \mapsto
-%          \frac{1}{\delta_1 \delta_2} 
+%          \frac{1}{\delta_1 \delta_2}
 %            \big( {\ee}^{r t} - {\ee}^{r_2 t} \big)
 %        - \frac{1}{\delta_{12} \delta_1}
-%            \big( {\ee}^{r_1 t} - {\ee}^{r_2 t} \big)$. 
-%        
+%            \big( {\ee}^{r_1 t} - {\ee}^{r_2 t} \big)$.
+%
 %        \noindent
-        Ce qui suit nous permet de retrouver la solution $t \mapsto \frac{1}{r^2 + a r + b} \ee^{r t}$ dans tous les cas. 
+        Ce qui suit nous permet de retrouver la solution $t \mapsto \frac{1}{r^2 + a r + b} \ee^{r t}$ dans tous les cas.
 
         \begin{itemize}
             \item
@@ -237,7 +237,7 @@ Le fait suivant résume nos découvertes.
             $\overline{\delta_{21}} = - \delta_{21}$.
 
             \item Ensuite nous avons sur $\RR$:
-        
+
             \medskip\noindent
             \kern-.75em\begin{stepcalc}[style=ar*]
                 \Re \big( \frac{1}{\delta_1 \delta_2} \big( {\ee}^{r t} - {\ee}^{r_1 t} \big) \big)
@@ -247,23 +247,23 @@ Le fait suivant résume nos découvertes.
                   \frac{1}{\delta_1 \delta_2} {\ee}^{r t}
                 - \frac{1}{\delta_1 \delta_2} {\ee}^{\alpha t} \cos(\beta t)
             \end{stepcalc}
-            
+
             \vspace{-\medskipamount}
             \noindent
-            Or, selon le fait \ref{R-homo-2}, 
+            Or, selon le fait \ref{homo-2-R},
             $t: \mapsto \frac{1}{\delta_1 \delta_2} {\ee}^{\alpha t} \cos(\beta t)$
             est une solution du cas homogène, donc nous pouvons l'ignorer sur $\RR$.
 
             \item Enfin,
             $z(t) = \frac{1}{\delta_{21} \delta_2} \big( {\ee}^{r_2 t} - {\ee}^{r_1 t} \big)$ vérifie:
-        
+
             \medskip\noindent
             \kern-.75em\begin{stepcalc}[style=ar*]
                 z(t) + \overline{z(t)}
             \explnext*{$\overline{r_1} = r_2$, %
                        $\overline{\delta_1} = \delta_2$ %
                     et $\overline{\delta_{21}} = - \delta_{21}$.}{}
-                \frac{1}{\delta_{21} \delta_2} \big( {\ee}^{r_2 t} - {\ee}^{r_1 t} \big) 
+                \frac{1}{\delta_{21} \delta_2} \big( {\ee}^{r_2 t} - {\ee}^{r_1 t} \big)
                 -
                 \frac{1}{\delta_{21} \delta_1} \big( {\ee}^{r_1 t} - {\ee}^{r_2 t} \big)
             \explnext{}
@@ -277,12 +277,11 @@ Le fait suivant résume nos découvertes.
                 \frac{2 k}{\beta}
                 {\ee}^{\alpha t} \sin(\beta t)
             \end{stepcalc}
-            
+
             \vspace{-\medskipamount}
             \noindent
-            De nouveau, comme $k \in \RR$, le fait \ref{R-homo-2} permet d'ignorer 
+            De nouveau, comme $k \in \RR$, le fait \ref{homo-2-R} permet d'ignorer
             $t \mapsto \Re\big( z(t) \big)$ sur $\RR$.
         \end{itemize}
     \end{enumerate}
 \end{remark}
-

@@ -1,37 +1,37 @@
 Soit $P \in \polysetdeg{\KK}{n}$.
 Commençons par le cas complexe ($\KK = \CC$).
-A la vue des faits \ref{stable-sets:homo-1-std} et \ref{stable-sets:homo-1-inegral}, nous devons traiter à part le cas où l'une des racines est nulle.
+A la vue des faits \ref{stable-sets:homo-1-std} et \ref{stable-sets:homo-1-integral}, nous devons traiter à part le cas où l'une des racines est nulle.
 
 \begin{itemize}
     \item Supposons $r_1 r_2 = 0$.
     %
-    Dans ce cas, 
+    Dans ce cas,
     $w^{\,\prime\prime} + a w^{\,\prime} + b w = P$
     devient
     $w^{\,\prime\prime} + a w^{\,\prime} = P$
     avec $a \neq 0$.
     %
     Comme $\polysetdeg{\CC}{n}$ est stable relativement à $\hdiffeq{a}$,
-    il existe 
+    il existe
     $Q \in \polysetdeg{\CC}{n}$ tel que $w^{\,\prime}: t \mapsto Q(t)$.
     Une intégration donne
     $R \in \polysetdeg{\CC}{n+1}$ telle que $w: t \mapsto R(t)$ convienne.
 
 
     \item Pour les points suivants, nous supposons avoir $r_1 r_2 \neq 0$.
-    
-    
+
+
     \newpage
-    \item Comme dans la preuve du fait \ref{C-homo-2},
+    \item Comme dans la preuve du fait \ref{homo-2-C},
     $w^{\,\prime\prime} + a w^{\,\prime} + b w = P$
     si, et seulement si,
     $z^{\,\prime} - r_2  z = P$ où $z = w^{\,\prime} - r_1 w$.
 
-    \item $\polysetdeg{\CC}{n}$ étant stable relativement à $y^{\,\prime} - r_2 y = 0$ où $r_2 \neq 0$ (voir le fait \ref{stable-sets:homo-1-std}), 
+    \item $\polysetdeg{\CC}{n}$ étant stable relativement à $y^{\,\prime} - r_2 y = 0$ où $r_2 \neq 0$ (voir le fait \ref{stable-sets:homo-1-std}),
     il existe $Q \in \polysetdeg{\CC}{n}$ telle que $z: t \mapsto Q(t)$,
     d'où $w^{\,\prime} - r_1 w = Q$.
 
-    \item $\polysetdeg{\CC}{n}$ étant stable relativement à $y^{\,\prime} - r_1 y = 0$ où $r_1 \neq 0$, 
+    \item $\polysetdeg{\CC}{n}$ étant stable relativement à $y^{\,\prime} - r_1 y = 0$ où $r_1 \neq 0$,
     il existe $R \in \polysetdeg{\CC}{n}$ telle que $w: t \mapsto R(t)$ convienne.
 \end{itemize}
 
@@ -40,8 +40,8 @@ Passons au cas réel ($\KK = \RR$).
 
 \begin{itemize}
     \item Lorsque $(r_1;r_2) \in \RR^2$, le cas complexe se transpose directement.
-    
-    
+
+
     \item Supposons $(r_1;r_2) \in (\CC - \RR)^2$, et par conséquent $r_1 r_2 \neq 0$.
     Le cas complexe donne
     $R_c \in \polysetdeg{\CC}{n}$ telle que $w: t \mapsto R_c(t)$ convienne sur $\CC$,
@@ -51,20 +51,21 @@ Passons au cas réel ($\KK = \RR$).
     $\deg w = \deg P$ (il suffit de comparer les coefficients dominants des membres de l'équation différentielle).
     \footnote{
         A priori, le coefficient dominant de $R_c$ pourrait être un imaginaire pur.
-    } 
+    }
 \end{itemize}
 
 
-Ce qui précède se résume dans l'unique fait suivant en se souvenant que $b = r_1 r_2$.
+Ce qui précède se résume dans l'unique fait suivant en se souvenant que $b = r_1 r_2$ an joutant le cas dégénéré $(a;b) = (0;0)$ (que nous excluons par hypothèse).
 
 
 \begin{fact} \label{forcing-poly}
-    Soit $P \in \polysetdeg{\KK}{n}$.
-    $\ddiffeq{a}{b}{P}$ admet une solution du type $t \mapsto R(t)$
-    avec $R \in \polyset{\KK}$.
+    $\fullddiffeq{a}{b}{P}$, où $P \in \polyset{\KK}$,
+    admet sur $\KK$ une solution $R \in \polyset{\KK}$.
     Plus précisément, nous avons:
     %
     \begin{enumerate}
+        \item Si $(a;b) = (0;0)$, alors $\deg R = \deg P + 2$.
+
         \item Si $b = 0$, alors $\deg R = \deg P + 1$.
 
         \item Si $b \neq 0$, alors $\deg R = \deg P$.
@@ -76,13 +77,13 @@ Ce qui précède se résume dans l'unique fait suivant en se souvenant que $b = 
     Résolvons
     $y^{\,\prime\prime} - y^{\,\prime} - 2 y = 5 - 4 t^2$.
     Dans ce cas,
-    le fait précédent donne une solution du type $Q \in \polysetdeg{\KK}{2}$.
-    Posant $Q: t \mapsto A t^2 + B t + C$, nous obtenons:
+    le fait précédent donne une solution du type $R \in \polysetdeg{\KK}{2}$.
+    Posant $R: t \mapsto A t^2 + B t + C$, nous obtenons:
 
     \medskip\noindent
     \kern-.75em\begin{stepcalc}[style=ar*, ope={\iff}]
         \forall t \in \KK,
-          Q^{\,\prime\prime}(t) - Q^{\,\prime}(t) - 2 Q(t)
+          R^{\,\prime\prime}(t) - R^{\,\prime}(t) - 2 R(t)
         = 5 - 4 t^2
     \explnext{}
         \forall t \in \KK,
@@ -100,22 +101,7 @@ Ce qui précède se résume dans l'unique fait suivant en se souvenant que $b = 
         \text{ et }
         C = \frac{1}{2}
     \end{stepcalc}
-    
+
     Donc,
-    $Q: t \mapsto \frac{1}{2} - 2 t + 2 t^2$.
+    $R: t \mapsto \frac{1}{2} - 2 t + 2 t^2$.
 \end{example}
-
-
-
-%
-%Résolvons
-%    $y^{\,\prime\prime} - y^{\,\prime} - 2 y = 5 - 4 t^2$
-%    en suivant la même démarche que dans la preuve du fait \ref{forcing-poly:K-roots}. 
-%    Dans ce cas, $r_1 = -1$ et $r_2 = 2$.
-%    Dans \cite{bal}, il est montré que les coefficients de $Q$ (de $R$) sont les solutions d'un système de Cramer dont les coefficients des inconnues sont 
-%    soit entiers, 
-%    soit égaux à $(-r_1)$ (à $(-r_2)$),
-%    tandis que ceux de la partie constante sont les coefficients de $P$ (de $Q$).
-%    \footnote{
-%        Nous avons une méthode constructive très simple permettant de calculer $Q$, puis $R$.
-%    }

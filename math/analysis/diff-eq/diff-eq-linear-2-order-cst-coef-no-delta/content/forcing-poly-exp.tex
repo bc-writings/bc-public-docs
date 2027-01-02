@@ -1,0 +1,99 @@
+Considérons $f: t \mapsto P(t) \ee^{r t}$ où $P \in \polysetdeg{\KK}{n}$.
+%
+Via $p: t \mapsto k(t) \ee^{rt}$, et les calculs au début de la preuve du fait \ref{homo-2-R}, nous obtenons :
+$k^{\,\prime\prime} + ( 2 r + a ) k^{\,\prime} + ( r^2 + a r + b ) k = P$.
+Dès lors, le fait \ref{forcing-poly} donne directement le résultat suivant.
+
+\begin{fact} \label{forcing-poly-exp}
+    $\fullddiffeq{a}{b}{P(t) \ee^{r t}}$, où $P \in \polyset{\KK}$,
+    admet sur $\KK$ une solution du type $t \mapsto R(t) \ee^{r t}$ où $R \in \polyset{\KK}$.
+    Plus précisément, nous avons:
+    %
+    \begin{enumerate}
+        \item Si $r$ est une racine double de $\textbf{Ec}_{a,b}$,
+        alors $\deg R = \deg P + 2$.
+
+        \item Si $r$ est une racine simple de $\textbf{Ec}_{a,b}$,
+        alors $\deg R = \deg P + 1$.
+
+        \item Si $r$ n'est pas une racine de $\textbf{Ec}_{a,b}$,
+        alors $\deg R = \deg P$.
+    \end{enumerate}
+\end{fact}
+
+
+\begin{remark}
+    Il est facile de retenir que $\deg R$ est égal à $\deg P$ augmenté de la multiplicité de $r$ en tant que racine de $\textbf{Ec}_{a,b}$. 
+\end{remark}
+
+
+\begin{example}
+    Résolvons
+    $y^{\,\prime\prime} - 4 y = (3 + 16 t) \ee^{2 t}$.
+    Dans ce cas,
+    le fait précédent donne une solution du type 
+    $p: t \mapsto R(t) \ee^{2 t}$ où $R \in \polysetdeg{\KK}{2}$.
+    Posant $R: t \mapsto A t^2 + B t + C$, nous obtenons, via $k^{\,\prime\prime} + ( 2 r + a ) k^{\,\prime} + ( r^2 + a r + b ) k = P$:
+
+    \medskip\noindent
+    \kern-.75em\begin{stepcalc}[style=ar*, ope={\iff}]
+        \forall t \in \KK,
+          R^{\,\prime\prime}(t) +  4 R^{\,\prime}(t) = 3 + 16 t
+    \explnext{}
+        \forall t \in \KK,
+          2 A +  4 (2 A t + B) = 3 + 16 t
+    \explnext*{$\KK$ est un corps commutatif infini.}{}
+        \systeme{
+                  8 A = 16,
+            2 A + 4 B = 3
+        }
+    \explnext{}
+        A = 2,
+        B = - \frac{1}{4}
+        \text{ et $C$ quelconque}
+    \end{stepcalc}
+
+    Donc,
+    $p: t \mapsto ( - \frac{1}{4} t + 2 t^2 ) \ee^{2 t}$ convient.
+    %
+    Le calcul suivant permet de vérifier qu'aucune erreur n'a été commise ci-dessus.
+
+    \medskip\noindent
+    \kern-.75em\begin{stepcalc}[style=ar*,]
+        p^{\,\prime\prime}(t) - (3 + 16 t) \ee^{2 t}
+    % ----
+    \explnext{}
+        \big( 
+            ( - \frac{1}{4} t + 2 t^2 ) \ee^{2 t} 
+        \big)^{\,\prime\prime}
+        -
+        (3 + 16 t) \ee^{2 t}
+    % ----
+    \explnext{}
+        \big( 
+            ( 
+                - \frac{1}{4} + 4 t 
+                - \frac{1}{2} t + 4 t^2
+            ) \ee^{2 t} 
+        \big)^{\,\prime}
+        -
+        (3 + 16 t) \ee^{2 t}
+    % ----
+    \explnext*{$- \frac{1}{4} + 4 t - \frac{1}{2} t + 4 t^2%
+              = - \frac{1}{4} + \frac{7}{2} t + 4 t^2$}{}
+        ( 
+              \frac{7}{2} + 8 t
+            - \frac{1}{2} + 7 t + 8 t^2  
+        ) \ee^{2 t}
+        -
+        (3 + 16 t) \ee^{2 t}
+    % ----
+    \explnext{}
+        ( - 1 + 8t^2) \ee^{2 t}
+    % ----
+    \explnext{}
+        4 p(t)
+    \end{stepcalc}
+\end{example}
+
+
